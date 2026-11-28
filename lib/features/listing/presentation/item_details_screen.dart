@@ -55,6 +55,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
   late final TextEditingController _conditionNotes;
   late final TextEditingController _price;
   late final TextEditingController _quantity;
+  late final TextEditingController _packageWeight;
+  late final TextEditingController _packageLength;
+  late final TextEditingController _packageBreadth;
+  late final TextEditingController _packageHeight;
 
   ItemDetailsController get _controller =>
       ref.read(itemDetailsControllerProvider(widget.args).notifier);
@@ -68,6 +72,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
     _conditionNotes = TextEditingController(text: draft.conditionNotes);
     _price = TextEditingController(text: draft.price);
     _quantity = TextEditingController(text: draft.quantity);
+    _packageWeight = TextEditingController(text: draft.packageWeightKg);
+    _packageLength = TextEditingController(text: draft.packageLengthCm);
+    _packageBreadth = TextEditingController(text: draft.packageBreadthCm);
+    _packageHeight = TextEditingController(text: draft.packageHeightCm);
   }
 
   @override
@@ -77,6 +85,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
     _conditionNotes.dispose();
     _price.dispose();
     _quantity.dispose();
+    _packageWeight.dispose();
+    _packageLength.dispose();
+    _packageBreadth.dispose();
+    _packageHeight.dispose();
     super.dispose();
   }
 
@@ -370,6 +382,54 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
     );
   }
 
+  /// The packed weight and size a courier needs (US-122), asked only for a category that can be
+  /// delivered. Stacked, so the fields stay readable on a narrow screen with large text.
+  List<Widget> _packageFields(AppLocalizations l10n, Set<DetailsField> hints) {
+    const decimal = TextInputType.numberWithOptions(decimal: true);
+    final allowed = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
+    return [
+      _Section(
+        label: l10n.itemPackageHeading,
+        icon: Icons.inventory_2_outlined,
+        child: Text(l10n.itemPackageHelp, style: AppTextStyles.hint),
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      AppTextField(
+        controller: _packageWeight,
+        label: l10n.itemPackageWeightLabel,
+        keyboardType: decimal,
+        inputFormatters: allowed,
+        onChanged: _controller.setPackageWeight,
+      ),
+      _Hint(show: hints.contains(DetailsField.packageWeight), text: l10n.itemPackageWeightInvalid),
+      const SizedBox(height: AppSpacing.sm),
+      AppTextField(
+        controller: _packageLength,
+        label: l10n.itemPackageLengthLabel,
+        keyboardType: decimal,
+        inputFormatters: allowed,
+        onChanged: _controller.setPackageLength,
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      AppTextField(
+        controller: _packageBreadth,
+        label: l10n.itemPackageBreadthLabel,
+        keyboardType: decimal,
+        inputFormatters: allowed,
+        onChanged: _controller.setPackageBreadth,
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      AppTextField(
+        controller: _packageHeight,
+        label: l10n.itemPackageHeightLabel,
+        keyboardType: decimal,
+        inputFormatters: allowed,
+        onChanged: _controller.setPackageHeight,
+      ),
+      _Hint(show: hints.contains(DetailsField.packageSize), text: l10n.itemPackageSizeInvalid),
+    ];
+  }
+
   /// Everything below the category once its form is known.
   List<Widget> _form(
     AppLocalizations l10n,
@@ -582,6 +642,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
                 ),
               ),
               _Hint(show: hints.contains(DetailsField.quantity), text: l10n.itemQuantityInvalid),
+            ],
+            if (schema.deliveryEligible) ...[
+              const SizedBox(height: AppSpacing.md),
+              ..._packageFields(l10n, hints),
             ],
             const SizedBox(height: AppSpacing.sm),
             _InfoCard.note(text: l10n.itemPriceNote),

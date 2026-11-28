@@ -4178,7 +4178,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cartTermsDelivery =>
-      'मैं सहमत हूँ कि यह वस्तु JustQlic के डिलीवरी पार्टनर द्वारा मेरे चुने हुए पते पर पहुँचाई जाएगी। दिखाया गया शिपिंग शुल्क और तारीख अनुमानित हैं और पता गलत या अधूरा होने पर बदल सकते हैं। वस्तु मिलने की पुष्टि करने तक मेरा भुगतान एस्क्रो में सुरक्षित रहेगा।';
+      'मैं सहमत हूँ कि यह वस्तु JustQlic के डिलीवरी पार्टनर द्वारा मेरे चुने हुए पते पर पहुँचाई जाएगी, और इसके लिए मेरा नाम, फ़ोन नंबर और डिलीवरी का पता कूरियर के साथ साझा किया जाएगा। दिखाया गया शिपिंग शुल्क और तारीख अनुमानित हैं और पता गलत या अधूरा होने पर बदल सकते हैं। वस्तु मिलने की पुष्टि करने तक मेरा भुगतान एस्क्रो में सुरक्षित रहेगा।';
 
   @override
   String get cartTermsPickupNow =>
@@ -4216,6 +4216,74 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cartErrorShippingChangedGeneric => 'शिपिंग शुल्क बदल गया है। कृपया देख लें';
+
+  @override
+  String get cartDeliveryCouriersHeading => 'कोई कूरियर चुनें';
+
+  @override
+  String get cartDeliverySortPrice => 'सबसे सस्ता पहले';
+
+  @override
+  String get cartDeliverySortSpeed => 'सबसे तेज़ पहले';
+
+  @override
+  String get cartCourierCheapest => 'सबसे सस्ता';
+
+  @override
+  String get cartCourierFastest => 'सबसे तेज़';
+
+  @override
+  String cartCourierOption(String name, String cost, String date) {
+    return '$name, $cost, $date तक पहुँचेगा';
+  }
+
+  @override
+  String cartCourierOptionNoDate(String name, String cost) {
+    return '$name, $cost';
+  }
+
+  @override
+  String cartDeliverySummaryCourier(String courier, String cost, String date) {
+    return '$courier से डिलीवरी, $cost, $date तक';
+  }
+
+  @override
+  String get cartDeliveryNotAvailableItem => 'इस वस्तु की डिलीवरी उपलब्ध नहीं है';
+
+  @override
+  String get cartDeliveryNotAvailablePin =>
+      'इस पिनकोड पर डिलीवरी उपलब्ध नहीं है। कोई दूसरा पता आज़माएँ';
+
+  @override
+  String get cartErrorCourierGone => 'यह कूरियर अब उपलब्ध नहीं है। कृपया दूसरा चुनें';
+
+  @override
+  String get itemPackageHeading => 'पैक की गई वस्तु का आकार और वज़न';
+
+  @override
+  String get itemPackageHelp =>
+      'कूरियर बुक करने के लिए इस्तेमाल होता है। वस्तु को वैसे नापें जैसे वह पैक होगी।';
+
+  @override
+  String get itemPackageWeightLabel => 'वज़न (किग्रा)';
+
+  @override
+  String get itemPackageLengthLabel => 'लंबाई (सेमी)';
+
+  @override
+  String get itemPackageBreadthLabel => 'चौड़ाई (सेमी)';
+
+  @override
+  String get itemPackageHeightLabel => 'ऊँचाई (सेमी)';
+
+  @override
+  String get itemPackageWeightInvalid => '0.05 से 30 किग्रा के बीच वज़न लिखें';
+
+  @override
+  String get itemPackageSizeInvalid => 'हर तरफ़ 1 से 150 सेमी के बीच लिखें';
+
+  @override
+  String get itemPackageRequired => 'अपनी वस्तु का पैक किया हुआ वज़न और आकार लिखें';
 
   @override
   String get cartAddressTitle => 'नया पता';

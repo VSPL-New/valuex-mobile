@@ -70,6 +70,21 @@ void main() {
       );
     });
 
+    test('gives the courier-delivery codes their own text (US-122)', () {
+      expect(
+        cartErrorMessage(l10n, _error('ERROR_DELIVERY_NOT_AVAILABLE')),
+        'Delivery is not available for this item',
+      );
+      expect(
+        cartErrorMessage(l10n, _error('ERROR_PIN_NOT_SERVICEABLE')),
+        'Delivery is not available to this PIN code. Try another address',
+      );
+      expect(
+        cartErrorMessage(l10n, _error('ERROR_COURIER_NOT_AVAILABLE')),
+        'This courier is no longer available. Please choose another',
+      );
+    });
+
     test('falls back to the Buy Now texts and to a generic one for anything else', () {
       expect(cartErrorMessage(l10n, _error('ERROR_ITEM_RESERVED')), isNotEmpty);
       expect(cartErrorMessage(l10n, _error('ERROR_SOMETHING_NEW')), isNotEmpty);

@@ -152,6 +152,10 @@ class ListingSchema {
   final List<String> transactionIntents;
   final List<SchemaField> fields;
 
+  /// True when the category may be sent by courier: the form then asks for the packed weight and
+  /// size (US-122).
+  final bool deliveryEligible;
+
   const ListingSchema({
     required this.category,
     required this.profileCode,
@@ -159,6 +163,7 @@ class ListingSchema {
     required this.common,
     this.transactionIntents = const [],
     this.fields = const [],
+    this.deliveryEligible = false,
   });
 
   factory ListingSchema.fromJson(Map<String, dynamic> json) => ListingSchema(
@@ -166,6 +171,7 @@ class ListingSchema {
         profileCode: json['profileCode'] as String,
         group: json['group'] as String,
         common: CommonFields.fromJson(json['common'] as Map<String, dynamic>),
+        deliveryEligible: json['deliveryEligible'] as bool? ?? false,
         transactionIntents: [
           for (final intent in json['transactionIntents'] as List<dynamic>? ?? const [])
             intent as String,

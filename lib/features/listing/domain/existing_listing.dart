@@ -43,6 +43,8 @@ class ExistingListing {
     final category = json['category'];
     final categoryRef = category is Map<String, dynamic> ? CategoryRef.fromJson(category) : null;
     final attributes = json['attributes'];
+    final package = json['packageDetails'];
+    final packed = package is Map<String, dynamic> ? package : const <String, dynamic>{};
     return ExistingListing(
       listingId: json['listingId'] as String,
       status: json['status'] as String? ?? '',
@@ -63,9 +65,23 @@ class ExistingListing {
         negotiable: json['negotiable'] as bool?,
         buyNowEnabled: json['buyNowEnabled'] as bool? ?? true,
         quantity: ((json['quantity'] as num?)?.toInt() ?? 1).toString(),
+        packageWeightKg: _measureText(packed['weightKg']),
+        packageLengthCm: _measureText(packed['lengthCm']),
+        packageBreadthCm: _measureText(packed['breadthCm']),
+        packageHeightCm: _measureText(packed['heightCm']),
         attributes: attributes is Map<String, dynamic> ? {...attributes} : const {},
       ),
     );
+  }
+
+  /// A packed weight or side as the seller typed it: "1.5" and "30", without trailing zeros; blank when
+  /// the listing has none.
+  static String _measureText(Object? value) {
+    if (value is! num) return '';
+    final text = value.toString();
+    return text.contains('.')
+        ? text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '')
+        : text;
   }
 
   /// "1200" for whole rupees, "49.50" otherwise, the way the seller types it.

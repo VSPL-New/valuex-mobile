@@ -202,6 +202,53 @@ void main() {
         });
       });
 
+      test('sends the courier the buyer picked, and none when there is no list', () async {
+        answer((_) => FakeHttpAdapter.ok(lineJson(
+              'i1',
+              delivery: deliveryJson(
+                mode: 'DELIVERY',
+                addressId: 'a1',
+                cost: 75,
+                eta: '2026-11-25',
+                courierId: '103',
+                courierName: 'Xpressbees',
+              ),
+            )));
+
+        final line = await repository.chooseDelivery(
+          'i1',
+          mode: DeliveryMode.delivery,
+          addressId: 'a1',
+          expectedShippingCost: 75,
+          courierId: '103',
+          termsAccepted: true,
+        );
+
+        expect(adapter.requests.single.data, {
+          'mode': 'DELIVERY',
+          'addressId': 'a1',
+          'expectedShippingCost': 75,
+          'courierId': '103',
+          'termsAccepted': true,
+        });
+        expect(line.delivery.courierId, '103');
+        expect(line.delivery.courierName, 'Xpressbees');
+      });
+
+      test('surfaces a courier that is no longer available', () async {
+        answer((_) => FakeHttpAdapter.error(
+              409,
+              'ERROR_COURIER_NOT_AVAILABLE',
+              'This courier is no longer available',
+            ));
+
+        await expectLater(
+          repository.chooseDelivery('i1',
+              mode: DeliveryMode.delivery, addressId: 'a1', courierId: '103', termsAccepted: true),
+          throwsA(isA<ApiError>().having((e) => e.code, 'code', 'ERROR_COURIER_NOT_AVAILABLE')),
+        );
+      });
+
       test('surfaces a changed shipping cost with the new figure', () async {
         answer((_) => FakeHttpAdapter.error(
               409,

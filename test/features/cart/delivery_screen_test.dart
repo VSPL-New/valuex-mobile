@@ -75,6 +75,7 @@ void main() {
           addressId: any(named: 'addressId'),
           paymentOption: any(named: 'paymentOption'),
           expectedShippingCost: any(named: 'expectedShippingCost'),
+          courierId: any(named: 'courierId'),
           termsAccepted: any(named: 'termsAccepted'),
         )).thenAnswer((_) async => CartLine.fromJson(line));
     when(() => addressRepository.verify(any())).thenAnswer((_) async => true);
@@ -192,6 +193,7 @@ void main() {
             addressId: 'a1',
             paymentOption: null,
             expectedShippingCost: 60,
+            courierId: null,
             termsAccepted: true,
           )).called(1);
       verify(() => cart.get()).called(2);
@@ -280,6 +282,7 @@ void main() {
                 addressId: any(named: 'addressId'),
                 paymentOption: any(named: 'paymentOption'),
                 expectedShippingCost: any(named: 'expectedShippingCost'),
+                courierId: any(named: 'courierId'),
                 termsAccepted: any(named: 'termsAccepted'),
               ))
           .thenAnswer((_) async =>
@@ -345,6 +348,7 @@ void main() {
             addressId: null,
             paymentOption: PaymentOption.payNow,
             expectedShippingCost: null,
+            courierId: null,
             termsAccepted: true,
           )).called(1);
       expect(find.text('cart screen'), findsOneWidget);
@@ -370,6 +374,7 @@ void main() {
             addressId: null,
             paymentOption: PaymentOption.payAtPickup,
             expectedShippingCost: null,
+            courierId: null,
             termsAccepted: true,
           )).called(1);
     });
@@ -391,6 +396,7 @@ void main() {
             addressId: any(named: 'addressId'),
             paymentOption: any(named: 'paymentOption'),
             expectedShippingCost: any(named: 'expectedShippingCost'),
+            courierId: any(named: 'courierId'),
             termsAccepted: any(named: 'termsAccepted'),
           )).thenAnswer((_) async => throw _refusal('ERROR_NO_SELF_PICKUP'));
       await open(tester);
@@ -572,6 +578,231 @@ void main() {
       expect(find.text('New address'), findsNothing);
       expect(find.text('Arrives by Nov 27'), findsOneWidget);
       verify(() => cart.deliveryOptions('i1', addressId: 'a3')).called(1);
+    });
+  });
+
+  group('couriers (US-122)', () {
+    final couriers = [
+      courierJson('101', 'Delhivery', '60.00', '2026-11-27', cheapest: true),
+      courierJson('102', 'BlueDart', '90.00', '2026-11-25', fastest: true),
+    ];
+
+    setUp(() {
+      when(() => cart.deliveryOptions('i1', addressId: 'a1')).thenAnswer(
+        (_) async => optionsOf(cost: '60.00', eta: '2026-11-27', couriers: couriers),
+      );
+    });
+
+    Future<void> openDelivery(WidgetTester tester) async {
+      await open(tester);
+      await tester.tap(find.text('Delivery'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('lists the couriers, cheapest first, with their cost, day and label',
+        (tester) async {
+      await openDelivery(tester);
+
+      expect(find.text('Choose a courier'), findsOneWidget);
+      expect(find.text('Cheapest first'), findsOneWidget);
+      expect(find.text('Fastest first'), findsOneWidget);
+      expect(find.text('Delhivery'), findsOneWidget);
+      expect(find.text('BlueDart'), findsOneWidget);
+      expect(find.text('₹60 · Arrives by Nov 27'), findsOneWidget);
+      expect(find.text('₹90 · Arrives by Nov 25'), findsOneWidget);
+      expect(find.text('Cheapest'), findsOneWidget);
+      expect(find.text('Fastest'), findsOneWidget);
+      expect(find.text('Shipping ₹60'), findsNothing);
+      expect(
+        tester.getTopLeft(find.text('Delhivery')).dy,
+        lessThan(tester.getTopLeft(find.text('BlueDart')).dy),
+      );
+    });
+
+    testWidgets('saves the cheapest courier when the buyer picks none', (tester) async {
+      await openDelivery(tester);
+      await tickTerms(tester);
+      await save(tester);
+
+      verify(() => cart.chooseDelivery(
+            'i1',
+            mode: DeliveryMode.delivery,
+            addressId: 'a1',
+            paymentOption: null,
+            expectedShippingCost: 60,
+            courierId: '101',
+            termsAccepted: true,
+          )).called(1);
+    });
+
+    testWidgets('saves the courier the buyer picked with its cost', (tester) async {
+      await openDelivery(tester);
+
+      await tester.tap(find.text('BlueDart'));
+      await tester.pumpAndSettle();
+      await tickTerms(tester);
+      await save(tester);
+
+      verify(() => cart.chooseDelivery(
+            'i1',
+            mode: DeliveryMode.delivery,
+            addressId: 'a1',
+            paymentOption: null,
+            expectedShippingCost: 90,
+            courierId: '102',
+            termsAccepted: true,
+          )).called(1);
+    });
+
+    testWidgets('asks for the terms again when another courier is picked', (tester) async {
+      await openDelivery(tester);
+      await tickTerms(tester);
+      expect(saveEnabled(tester), isTrue);
+
+      await tester.tap(find.text('BlueDart'));
+      await tester.pumpAndSettle();
+
+      expect(saveEnabled(tester), isFalse);
+    });
+
+    testWidgets('puts the fastest courier first when asked', (tester) async {
+      await openDelivery(tester);
+
+      await tester.tap(find.text('Fastest first'));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getTopLeft(find.text('BlueDart')).dy,
+        lessThan(tester.getTopLeft(find.text('Delhivery')).dy),
+      );
+      await tester.tap(find.text('Cheapest first'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.text('Delhivery')).dy,
+        lessThan(tester.getTopLeft(find.text('BlueDart')).dy),
+      );
+    });
+
+    testWidgets('starts from the courier chosen before', (tester) async {
+      line = lineJson(
+        'i1',
+        delivery: deliveryJson(
+          mode: 'DELIVERY',
+          addressId: 'a1',
+          cost: 90,
+          eta: '2026-11-25',
+          courierId: '102',
+          courierName: 'BlueDart',
+        ),
+      );
+      when(() => cart.get()).thenAnswer((_) async => cartOf([
+            groupJson('s1', 'Asha K', [line]),
+          ]));
+      await open(tester);
+
+      await tickTerms(tester);
+      await save(tester);
+
+      verify(() => cart.chooseDelivery(
+            'i1',
+            mode: DeliveryMode.delivery,
+            addressId: 'a1',
+            paymentOption: null,
+            expectedShippingCost: 90,
+            courierId: '102',
+            termsAccepted: true,
+          )).called(1);
+    });
+
+    testWidgets('warns when the chosen courier costs more than the item', (tester) async {
+      when(() => cart.deliveryOptions('i1', addressId: 'a1')).thenAnswer(
+        (_) async => optionsOf(cost: '5000.00', eta: '2026-11-27', couriers: [
+          courierJson('101', 'Delhivery', '5000.00', '2026-11-27', cheapest: true),
+        ]),
+      );
+      await openDelivery(tester);
+
+      expect(find.text('Shipping costs more than this item'), findsOneWidget);
+    });
+
+    testWidgets('a courier without an estimated day shows only its cost', (tester) async {
+      when(() => cart.deliveryOptions('i1', addressId: 'a1')).thenAnswer(
+        (_) async => optionsOf(cost: '60.00', couriers: [
+          courierJson('101', 'Delhivery', '60.00', null, cheapest: true),
+        ]),
+      );
+      await openDelivery(tester);
+
+      expect(find.text('₹60'), findsOneWidget);
+      expect(find.textContaining('Arrives by'), findsNothing);
+    });
+
+    testWidgets('a courier that has gone is refused, the pick is cleared and the list reloaded',
+        (tester) async {
+      await openDelivery(tester);
+      await tester.tap(find.text('BlueDart'));
+      await tester.pumpAndSettle();
+      await tickTerms(tester);
+      when(() => cart.chooseDelivery(
+            any(),
+            mode: any(named: 'mode'),
+            addressId: any(named: 'addressId'),
+            paymentOption: any(named: 'paymentOption'),
+            expectedShippingCost: any(named: 'expectedShippingCost'),
+            courierId: any(named: 'courierId'),
+            termsAccepted: any(named: 'termsAccepted'),
+          )).thenAnswer((_) async => throw _refusal('ERROR_COURIER_NOT_AVAILABLE'));
+
+      await save(tester);
+
+      expect(
+          find.text('This courier is no longer available. Please choose another'), findsOneWidget);
+      expect(find.text('cart screen'), findsNothing);
+      expect(saveEnabled(tester), isFalse);
+      verify(() => cart.deliveryOptions('i1', addressId: 'a1')).called(2);
+    });
+
+    testWidgets('says why when the PIN code is not served', (tester) async {
+      when(() => cart.deliveryOptions('i1', addressId: 'a1')).thenAnswer(
+        (_) async => optionsOf(delivery: false, deliveryReason: DeliveryOffer.pinNotServiceable),
+      );
+      await openDelivery(tester);
+
+      expect(find.text('Delivery is not available to this PIN code. Try another address'),
+          findsOneWidget);
+      expect(find.text('Choose a courier'), findsNothing);
+      expect(saveEnabled(tester), isFalse);
+    });
+
+    testWidgets('says why when the item cannot be sent', (tester) async {
+      when(() => cart.deliveryOptions('i1')).thenAnswer(
+        (_) async => optionsOf(delivery: false, deliveryReason: DeliveryOffer.notAvailable),
+      );
+      await open(tester);
+
+      expect(find.text('Delivery is not available for this item'), findsOneWidget);
+    });
+
+    for (final locale in ['en', 'hi']) {
+      testWidgets('does not overflow at 320 px and 200 percent text in $locale', (tester) async {
+        await open(tester, locale: Locale(locale), textScale: 2, size: const Size(320, 2400));
+        await tester.tap(find.byType(InkWell).at(1));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('each courier is one button and the list meets the tap target guidelines',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      await openDelivery(tester);
+
+      expect(find.bySemanticsLabel('Delhivery, ₹60, arrives by Nov 27, Cheapest'), findsOneWidget);
+      expect(find.bySemanticsLabel('BlueDart, ₹90, arrives by Nov 25, Fastest'), findsOneWidget);
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
     });
   });
 

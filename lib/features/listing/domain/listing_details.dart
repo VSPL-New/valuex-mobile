@@ -33,6 +33,14 @@ class ListingDetailsRules {
   static const int maxPriceDecimals = 2;
   static const int minQuantity = 1;
   static const int maxQuantity = 1000;
+
+  /// The packed weight and size a courier needs (US-122, LLD C.4.1); the server checks the same limits.
+  static const double minWeightKg = 0.05;
+  static const double maxWeightKg = 30;
+  static const int maxWeightDecimals = 3;
+  static const double minSideCm = 1;
+  static const double maxSideCm = 150;
+  static const int maxSideDecimals = 1;
 }
 
 /// The common fields of the Item Details page. Category-specific fields are tracked by key.
@@ -45,7 +53,9 @@ enum DetailsField {
   price,
   negotiable,
   purchaseOption,
-  quantity
+  quantity,
+  packageWeight,
+  packageSize
 }
 
 /// What the seller has entered so far.
@@ -66,6 +76,13 @@ class ListingDetailsDraft {
   /// As typed; goods only.
   final String quantity;
 
+  /// The packed weight (kg) and size (cm) as typed, asked only for a category that can be delivered
+  /// (US-122).
+  final String packageWeightKg;
+  final String packageLengthCm;
+  final String packageBreadthCm;
+  final String packageHeightCm;
+
   /// Category-specific values by attribute key: text, option codes, numbers (as typed), booleans,
   /// ISO dates, lists and maps.
   final Map<String, Object?> attributes;
@@ -85,6 +102,10 @@ class ListingDetailsDraft {
     this.negotiable,
     this.buyNowEnabled = true,
     this.quantity = '1',
+    this.packageWeightKg = '',
+    this.packageLengthCm = '',
+    this.packageBreadthCm = '',
+    this.packageHeightCm = '',
     this.attributes = const {},
     this.locationState,
     this.locationArea,
@@ -100,6 +121,10 @@ class ListingDetailsDraft {
     bool? negotiable,
     bool? buyNowEnabled,
     String? quantity,
+    String? packageWeightKg,
+    String? packageLengthCm,
+    String? packageBreadthCm,
+    String? packageHeightCm,
     Map<String, Object?>? attributes,
     String? locationState,
     String? locationArea,
@@ -114,6 +139,10 @@ class ListingDetailsDraft {
       negotiable: negotiable ?? this.negotiable,
       buyNowEnabled: buyNowEnabled ?? this.buyNowEnabled,
       quantity: quantity ?? this.quantity,
+      packageWeightKg: packageWeightKg ?? this.packageWeightKg,
+      packageLengthCm: packageLengthCm ?? this.packageLengthCm,
+      packageBreadthCm: packageBreadthCm ?? this.packageBreadthCm,
+      packageHeightCm: packageHeightCm ?? this.packageHeightCm,
       attributes: attributes ?? this.attributes,
       locationState: locationState ?? this.locationState,
       locationArea: locationArea ?? this.locationArea,
@@ -142,6 +171,13 @@ class ListingDetailsDraft {
       if ((common?.negotiableVisible ?? false) && negotiable == false && !buyNowEnabled)
         DetailsField.purchaseOption,
       if ((common?.quantityVisible ?? false) && parsedQuantity == null) DetailsField.quantity,
+      if (schema?.deliveryEligible ?? false) ...[
+        if (parsedPackageWeightKg == null) DetailsField.packageWeight,
+        if (parsedPackageLengthCm == null ||
+            parsedPackageBreadthCm == null ||
+            parsedPackageHeightCm == null)
+          DetailsField.packageSize,
+      ],
     ];
   }
 
@@ -174,6 +210,34 @@ class ListingDetailsDraft {
     return value;
   }
 
+  /// The packed weight in kilograms, or null when it is empty, not a number, outside 0.05 to 30 or
+  /// has more than three decimals.
+  double? get parsedPackageWeightKg => _parseMeasure(
+        packageWeightKg,
+        ListingDetailsRules.minWeightKg,
+        ListingDetailsRules.maxWeightKg,
+        ListingDetailsRules.maxWeightDecimals,
+      );
+
+  double? get parsedPackageLengthCm => _parseSide(packageLengthCm);
+  double? get parsedPackageBreadthCm => _parseSide(packageBreadthCm);
+  double? get parsedPackageHeightCm => _parseSide(packageHeightCm);
+
+  static double? _parseSide(String text) => _parseMeasure(
+        text,
+        ListingDetailsRules.minSideCm,
+        ListingDetailsRules.maxSideCm,
+        ListingDetailsRules.maxSideDecimals,
+      );
+
+  static double? _parseMeasure(String text, double min, double max, int decimals) {
+    final typed = text.trim().replaceAll(',', '.');
+    if (!RegExp('^\\d+(\\.\\d{1,$decimals})?\$').hasMatch(typed)) return null;
+    final value = double.tryParse(typed);
+    if (value == null || value < min || value > max) return null;
+    return value;
+  }
+
   /// The values to send: only keys the category asks, numbers as numbers, blanks left out.
   Map<String, Object?> attributePayload(ListingSchema schema) {
     final payload = <String, Object?>{};
@@ -201,6 +265,12 @@ class ListingDetailsDraft {
       if (common.negotiableVisible) 'negotiable': negotiable,
       if (common.negotiableVisible) 'buyNowEnabled': buyNowEnabled,
       if (common.quantityVisible) 'quantity': parsedQuantity,
+      if (schema.deliveryEligible) ...{
+        'packageWeightKg': parsedPackageWeightKg,
+        'packageLengthCm': parsedPackageLengthCm,
+        'packageBreadthCm': parsedPackageBreadthCm,
+        'packageHeightCm': parsedPackageHeightCm,
+      },
       'attributes': attributePayload(schema),
       'location': city,
       if (locationArea != null) 'locationArea': locationArea!.trim(),

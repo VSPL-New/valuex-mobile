@@ -662,6 +662,70 @@ void main() {
       expect(find.text('Item Details'), findsOneWidget);
       await harness.dispose();
     });
+
+    group('packed weight and size (US-122)', () {
+      const args = ItemDetailsArgs(
+          listingId: 'l1', suggestion: AiSuggestion(id: 's', categoryCode: 'CAT-1'));
+      Finder measure(String label) =>
+          find.byWidgetPredicate((w) => w is TextField && w.decoration?.labelText == label);
+
+      testWidgets('are not asked for a category that cannot be delivered', (tester) async {
+        final harness = await open(tester, args: args);
+
+        expect(find.text('PACKED SIZE AND WEIGHT'), findsNothing);
+        expect(measure('Weight (kg)'), findsNothing);
+        await harness.dispose();
+      });
+
+      testWidgets('are asked for a deliverable category, and a wrong value is hinted',
+          (tester) async {
+        when(() => repository.listingSchema(any())).thenAnswer((_) async => deliverablePhoneSchema);
+        final harness = await open(tester, args: args);
+
+        expect(find.text('PACKED SIZE AND WEIGHT'), findsOneWidget);
+        expect(find.text('Used to book a courier. Measure the item as it will be packed.'),
+            findsOneWidget);
+        for (final label in ['Weight (kg)', 'Length (cm)', 'Breadth (cm)', 'Height (cm)']) {
+          expect(measure(label), findsOneWidget, reason: label);
+        }
+        expect(find.text('Enter a weight from 0.05 to 30 kg'), findsNothing);
+
+        await tester.enterText(measure('Weight (kg)'), '40');
+        await tester.enterText(measure('Length (cm)'), '200');
+        await harness.settle();
+        expect(find.text('Enter a weight from 0.05 to 30 kg'), findsOneWidget);
+        expect(find.text('Enter each side from 1 to 150 cm'), findsOneWidget);
+
+        await tester.enterText(measure('Weight (kg)'), '1.5');
+        await tester.enterText(measure('Length (cm)'), '30');
+        await tester.enterText(measure('Breadth (cm)'), '20');
+        await tester.enterText(measure('Height (cm)'), '10');
+        await harness.settle();
+        expect(find.text('Enter a weight from 0.05 to 30 kg'), findsNothing);
+        expect(find.text('Enter each side from 1 to 150 cm'), findsNothing);
+        await harness.dispose();
+      });
+
+      testWidgets('only digits and a decimal point can be typed', (tester) async {
+        when(() => repository.listingSchema(any())).thenAnswer((_) async => deliverablePhoneSchema);
+        final harness = await open(tester, args: args);
+
+        await tester.enterText(measure('Weight (kg)'), 'a1b.5');
+        await harness.settle();
+
+        expect(tester.widget<TextField>(measure('Weight (kg)')).controller!.text, '1.5');
+        await harness.dispose();
+      });
+
+      testWidgets('lay out without overflow at 2x text size', (tester) async {
+        when(() => repository.listingSchema(any())).thenAnswer((_) async => deliverablePhoneSchema);
+        final harness = await open(tester, args: args, textScale: 2);
+
+        expect(measure('Height (cm)'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await harness.dispose();
+      });
+    });
   });
 
   group('ItemDetailsController', () {

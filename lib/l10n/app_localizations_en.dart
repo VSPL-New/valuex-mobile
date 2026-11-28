@@ -4185,7 +4185,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cartTermsDelivery =>
-      'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.';
+      'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner, and that my name, phone number and delivery address are shared with the courier for this. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.';
 
   @override
   String get cartTermsPickupNow =>
@@ -4223,6 +4223,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cartErrorShippingChangedGeneric => 'Shipping cost has changed. Please review';
+
+  @override
+  String get cartDeliveryCouriersHeading => 'Choose a courier';
+
+  @override
+  String get cartDeliverySortPrice => 'Cheapest first';
+
+  @override
+  String get cartDeliverySortSpeed => 'Fastest first';
+
+  @override
+  String get cartCourierCheapest => 'Cheapest';
+
+  @override
+  String get cartCourierFastest => 'Fastest';
+
+  @override
+  String cartCourierOption(String name, String cost, String date) {
+    return '$name, $cost, arrives by $date';
+  }
+
+  @override
+  String cartCourierOptionNoDate(String name, String cost) {
+    return '$name, $cost';
+  }
+
+  @override
+  String cartDeliverySummaryCourier(String courier, String cost, String date) {
+    return 'Delivery by $courier, $cost, by $date';
+  }
+
+  @override
+  String get cartDeliveryNotAvailableItem => 'Delivery is not available for this item';
+
+  @override
+  String get cartDeliveryNotAvailablePin =>
+      'Delivery is not available to this PIN code. Try another address';
+
+  @override
+  String get cartErrorCourierGone => 'This courier is no longer available. Please choose another';
+
+  @override
+  String get itemPackageHeading => 'Packed size and weight';
+
+  @override
+  String get itemPackageHelp => 'Used to book a courier. Measure the item as it will be packed.';
+
+  @override
+  String get itemPackageWeightLabel => 'Weight (kg)';
+
+  @override
+  String get itemPackageLengthLabel => 'Length (cm)';
+
+  @override
+  String get itemPackageBreadthLabel => 'Breadth (cm)';
+
+  @override
+  String get itemPackageHeightLabel => 'Height (cm)';
+
+  @override
+  String get itemPackageWeightInvalid => 'Enter a weight from 0.05 to 30 kg';
+
+  @override
+  String get itemPackageSizeInvalid => 'Enter each side from 1 to 150 cm';
+
+  @override
+  String get itemPackageRequired => 'Enter the packed weight and size of your item';
 
   @override
   String get cartAddressTitle => 'New address';

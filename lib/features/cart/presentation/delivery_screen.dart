@@ -41,6 +41,8 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
   DeliveryMode? _mode;
   String? _addressId;
   PaymentOption? _payment;
+  String? _courierId;
+  CourierSort _sort = CourierSort.price;
   bool _terms = false;
   bool _busy = false;
 
@@ -61,6 +63,7 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
     final chosen = line.delivery;
     _mode = chosen.mode;
     _payment = chosen.paymentOption;
+    _courierId = chosen.courierId;
     final defaults = addresses.where((address) => address.isDefault);
     _addressId = chosen.addressId ?? (defaults.isEmpty ? null : defaults.first.id);
     if (_mode == null) {
@@ -90,7 +93,7 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
     });
   }
 
-  Future<void> _save(num? shownCost) async {
+  Future<void> _save(num? shownCost, String? courierId) async {
     final mode = _mode;
     if (mode == null || !_terms || _busy) return;
     final l10n = AppLocalizations.of(context);
@@ -104,14 +107,19 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
             addressId: mode == DeliveryMode.delivery ? _addressId : null,
             paymentOption: mode == DeliveryMode.selfPickup ? _payment : null,
             expectedShippingCost: mode == DeliveryMode.delivery ? shownCost : null,
+            courierId: mode == DeliveryMode.delivery ? courierId : null,
             termsAccepted: true,
           );
     } on Object catch (error) {
       if (!mounted) return;
       setState(() => _busy = false);
-      if (error is ApiError && error.code == 'ERROR_SHIPPING_CHANGED') {
+      if (error is ApiError &&
+          (error.code == 'ERROR_SHIPPING_CHANGED' || error.code == 'ERROR_COURIER_NOT_AVAILABLE')) {
         ref.invalidate(deliveryOptionsProvider(query));
-        setState(() => _terms = false);
+        setState(() {
+          _terms = false;
+          if (error.code == 'ERROR_COURIER_NOT_AVAILABLE') _courierId = null;
+        });
       }
       messenger
         ..hideCurrentSnackBar()
@@ -159,6 +167,8 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
         mode: _mode,
         addressId: _addressId,
         payment: _payment,
+        courierId: _courierId,
+        sort: _sort,
         terms: _terms,
         busy: _busy,
         onMode: _select,
@@ -171,6 +181,11 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
           _payment = option;
           _terms = false;
         }),
+        onCourier: (id) => setState(() {
+          _courierId = id;
+          _terms = false;
+        }),
+        onSort: (sort) => setState(() => _sort = sort),
         onTerms: (value) => setState(() => _terms = value),
         onSave: _save,
       );
@@ -216,14 +231,18 @@ class _Content extends ConsumerWidget {
   final DeliveryMode? mode;
   final String? addressId;
   final PaymentOption? payment;
+  final String? courierId;
+  final CourierSort sort;
   final bool terms;
   final bool busy;
   final ValueChanged<DeliveryMode> onMode;
   final ValueChanged<String> onAddress;
   final VoidCallback onAddAddress;
   final ValueChanged<PaymentOption> onPayment;
+  final ValueChanged<String?> onCourier;
+  final ValueChanged<CourierSort> onSort;
   final ValueChanged<bool> onTerms;
-  final void Function(num? shownCost) onSave;
+  final void Function(num? shownCost, String? courierId) onSave;
 
   const _Content({
     required this.line,
@@ -232,15 +251,29 @@ class _Content extends ConsumerWidget {
     required this.mode,
     required this.addressId,
     required this.payment,
+    required this.courierId,
+    required this.sort,
     required this.terms,
     required this.busy,
     required this.onMode,
     required this.onAddress,
     required this.onAddAddress,
     required this.onPayment,
+    required this.onCourier,
+    required this.onSort,
     required this.onTerms,
     required this.onSave,
   });
+
+  /// The courier the buyer picked, or the cheapest when none is picked or the picked one is no longer
+  /// listed; null when the offer has no courier list.
+  static CourierQuote? selectedCourier(DeliveryOffer? offer, String? courierId) {
+    if (offer == null || offer.couriers.isEmpty) return null;
+    for (final courier in offer.couriers) {
+      if (courier.courierId != null && courier.courierId == courierId) return courier;
+    }
+    return offer.sorted(CourierSort.price).first;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -251,9 +284,11 @@ class _Content extends ConsumerWidget {
         ? ref.watch(deliveryOptionsProvider(DeliveryQuery(line.itemId, addressId)))
         : null;
     final offer = priced?.value?.delivery;
+    final selected = selectedCourier(offer, courierId);
+    final shownCost = selected?.cost ?? offer?.cost;
     final canSave = !busy &&
         terms &&
-        ((deliverySelected && offer != null && offer.available && offer.cost != null) ||
+        ((deliverySelected && offer != null && offer.available && shownCost != null) ||
             (pickupSelected && payment != null));
     final termsText = _termsText(l10n, canSelectTerms: deliverySelected || pickupSelected);
 
@@ -277,15 +312,21 @@ class _Content extends ConsumerWidget {
           icon: Icons.local_shipping_outlined,
           selected: mode == DeliveryMode.delivery,
           enabled: options.delivery.available,
-          unavailableText: options.delivery.available ? null : l10n.cartDeliveryUnavailableReason,
+          unavailableText: options.delivery.available
+              ? null
+              : deliveryUnavailableText(l10n, options.delivery.reason),
           onTap: () => onMode(DeliveryMode.delivery),
           child: _DeliveryBody(
             line: line,
             addresses: addresses,
             addressId: addressId,
             priced: priced,
+            courierId: courierId,
+            sort: sort,
             onAddress: onAddress,
             onAddAddress: onAddAddress,
+            onCourier: onCourier,
+            onSort: onSort,
             onRetry: () =>
                 ref.invalidate(deliveryOptionsProvider(DeliveryQuery(line.itemId, addressId))),
           ),
@@ -330,7 +371,7 @@ class _Content extends ConsumerWidget {
         BrandGradientButton(
           label: l10n.cartDeliverySave,
           isLoading: busy,
-          onPressed: canSave ? () => onSave(offer?.cost) : null,
+          onPressed: canSave ? () => onSave(shownCost, selected?.courierId) : null,
         ),
         const SizedBox(height: AppSpacing.lg),
       ],
@@ -439,8 +480,12 @@ class _DeliveryBody extends StatelessWidget {
   final List<SavedAddress> addresses;
   final String? addressId;
   final AsyncValue<DeliveryOptions>? priced;
+  final String? courierId;
+  final CourierSort sort;
   final ValueChanged<String> onAddress;
   final VoidCallback onAddAddress;
+  final ValueChanged<String?> onCourier;
+  final ValueChanged<CourierSort> onSort;
   final VoidCallback onRetry;
 
   const _DeliveryBody({
@@ -448,8 +493,12 @@ class _DeliveryBody extends StatelessWidget {
     required this.addresses,
     required this.addressId,
     required this.priced,
+    required this.courierId,
+    required this.sort,
     required this.onAddress,
     required this.onAddAddress,
+    required this.onCourier,
+    required this.onSort,
     required this.onRetry,
   });
 
@@ -520,10 +569,11 @@ class _DeliveryBody extends StatelessWidget {
         final offer = options.delivery;
         if (!offer.available || offer.cost == null) {
           return Text(
-            l10n.cartDeliveryUnavailableReason,
+            deliveryUnavailableText(l10n, offer.reason),
             style: AppTextStyles.hint.copyWith(color: AppColors.brandError),
           );
         }
+        if (offer.couriers.isNotEmpty) return _couriers(context, l10n, offer);
         final eta = offer.etaDate;
         return Semantics(
           liveRegion: true,
@@ -561,6 +611,143 @@ class _DeliveryBody extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  /// Every courier the partner lists, in the order asked for, with the buyer's pick marked (US-122).
+  Widget _couriers(BuildContext context, AppLocalizations l10n, DeliveryOffer offer) {
+    final selected = _Content.selectedCourier(offer, courierId)!;
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l10n.cartDeliveryCouriersHeading, style: AppTextStyles.label),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            children: [
+              ChoiceChip(
+                label: Text(l10n.cartDeliverySortPrice),
+                selected: sort == CourierSort.price,
+                onSelected: (_) => onSort(CourierSort.price),
+              ),
+              ChoiceChip(
+                label: Text(l10n.cartDeliverySortSpeed),
+                selected: sort == CourierSort.speed,
+                onSelected: (_) => onSort(CourierSort.speed),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          for (final courier in offer.sorted(sort)) ...[
+            _CourierTile(
+              courier: courier,
+              selected: courier.courierId == selected.courierId,
+              onTap: () => onCourier(courier.courierId),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          if (selected.cost > line.agreedPrice)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.info_outline, size: 18, color: AppColors.brandError),
+                const SizedBox(width: AppSpacing.xs),
+                Expanded(
+                  child: Text(
+                    l10n.cartDeliveryExceedsPrice,
+                    style: AppTextStyles.hint.copyWith(color: AppColors.brandError),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One courier of the list: name, price, estimated day and the Cheapest or Fastest label.
+class _CourierTile extends StatelessWidget {
+  final CourierQuote courier;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _CourierTile({required this.courier, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final cost = Formatters.money(courier.cost);
+    final eta = courier.etaDate;
+    final labels = [
+      if (courier.cheapest) l10n.cartCourierCheapest,
+      if (courier.fastest) l10n.cartCourierFastest,
+    ];
+    final summary = eta == null
+        ? l10n.cartCourierOptionNoDate(courier.name, cost)
+        : l10n.cartCourierOption(courier.name, cost, deliveryDate(context, eta));
+    return Semantics(
+      button: true,
+      inMutuallyExclusiveGroup: true,
+      checked: selected,
+      label: [summary, ...labels].join(', '),
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.minTouchTarget),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: selected ? AppColors.brandSurfaceTint : AppColors.brandSurface,
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              border: Border.all(
+                color: selected ? AppColors.brandPrimary : AppColors.brandBorder,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm + AppSpacing.xs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                    size: 20,
+                    color: selected ? AppColors.brandPrimary : AppColors.brandMutedText,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(courier.name, style: AppTextStyles.cardTitle),
+                        Text(
+                          eta == null
+                              ? cost
+                              : '$cost · ${l10n.cartDeliveryEta(deliveryDate(context, eta))}',
+                          style: AppTextStyles.bodySecondary,
+                        ),
+                        if (labels.isNotEmpty)
+                          Text(
+                            labels.join(' · '),
+                            style: AppTextStyles.caption.copyWith(color: AppColors.brandLink),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

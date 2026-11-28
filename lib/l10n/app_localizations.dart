@@ -7278,7 +7278,7 @@ abstract class AppLocalizations {
   /// No description provided for @cartTermsDelivery.
   ///
   /// In en, this message translates to:
-  /// **'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.'**
+  /// **'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner, and that my name, phone number and delivery address are shared with the courier for this. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.'**
   String get cartTermsDelivery;
 
   /// No description provided for @cartTermsPickupNow.
@@ -7346,6 +7346,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shipping cost has changed. Please review'**
   String get cartErrorShippingChangedGeneric;
+
+  /// No description provided for @cartDeliveryCouriersHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a courier'**
+  String get cartDeliveryCouriersHeading;
+
+  /// No description provided for @cartDeliverySortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest first'**
+  String get cartDeliverySortPrice;
+
+  /// No description provided for @cartDeliverySortSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest first'**
+  String get cartDeliverySortSpeed;
+
+  /// No description provided for @cartCourierCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get cartCourierCheapest;
+
+  /// No description provided for @cartCourierFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get cartCourierFastest;
+
+  /// No description provided for @cartCourierOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {cost}, arrives by {date}'**
+  String cartCourierOption(String name, String cost, String date);
+
+  /// No description provided for @cartCourierOptionNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {cost}'**
+  String cartCourierOptionNoDate(String name, String cost);
+
+  /// No description provided for @cartDeliverySummaryCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery by {courier}, {cost}, by {date}'**
+  String cartDeliverySummaryCourier(String courier, String cost, String date);
+
+  /// No description provided for @cartDeliveryNotAvailableItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery is not available for this item'**
+  String get cartDeliveryNotAvailableItem;
+
+  /// No description provided for @cartDeliveryNotAvailablePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery is not available to this PIN code. Try another address'**
+  String get cartDeliveryNotAvailablePin;
+
+  /// No description provided for @cartErrorCourierGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This courier is no longer available. Please choose another'**
+  String get cartErrorCourierGone;
+
+  /// No description provided for @itemPackageHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed size and weight'**
+  String get itemPackageHeading;
+
+  /// No description provided for @itemPackageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to book a courier. Measure the item as it will be packed.'**
+  String get itemPackageHelp;
+
+  /// No description provided for @itemPackageWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get itemPackageWeightLabel;
+
+  /// No description provided for @itemPackageLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length (cm)'**
+  String get itemPackageLengthLabel;
+
+  /// No description provided for @itemPackageBreadthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Breadth (cm)'**
+  String get itemPackageBreadthLabel;
+
+  /// No description provided for @itemPackageHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get itemPackageHeightLabel;
+
+  /// No description provided for @itemPackageWeightInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight from 0.05 to 30 kg'**
+  String get itemPackageWeightInvalid;
+
+  /// No description provided for @itemPackageSizeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter each side from 1 to 150 cm'**
+  String get itemPackageSizeInvalid;
+
+  /// No description provided for @itemPackageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the packed weight and size of your item'**
+  String get itemPackageRequired;
 
   /// No description provided for @cartAddressTitle.
   ///

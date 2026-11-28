@@ -29,6 +29,9 @@ String? listingCodeMessage(AppLocalizations l10n, String? code) {
     'ERROR_NEGOTIABLE_REQUIRED' => l10n.itemNegotiableRequired,
     'ERROR_NO_PURCHASE_OPTION' => l10n.itemPurchaseOptionRequired,
     'ERROR_QUANTITY_INVALID' => l10n.itemQuantityInvalid,
+    'ERROR_PACKAGE_REQUIRED' => l10n.itemPackageRequired,
+    'ERROR_PACKAGE_WEIGHT_INVALID' => l10n.itemPackageWeightInvalid,
+    'ERROR_PACKAGE_SIZE_INVALID' => l10n.itemPackageSizeInvalid,
     'ERROR_ATTRIBUTE_REQUIRED' ||
     'ERROR_ATTRIBUTE_INVALID' ||
     'ERROR_ATTRIBUTE_NOT_ALLOWED' =>

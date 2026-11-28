@@ -45,6 +45,11 @@ class CartDelivery {
   /// [shippingExceedsPrice] when delivery costs more than the item.
   final String? warning;
 
+  /// The courier the buyer picked from the partner's list (US-122); null for self-pickup and when the
+  /// server has no courier list (the stand-in provider).
+  final String? courierId;
+  final String? courierName;
+
   const CartDelivery({
     this.mode,
     this.addressId,
@@ -52,6 +57,8 @@ class CartDelivery {
     this.shippingEta,
     this.paymentOption,
     this.warning,
+    this.courierId,
+    this.courierName,
   });
 
   static const CartDelivery none = CartDelivery();
@@ -69,19 +76,61 @@ class CartDelivery {
       shippingEta: eta == null ? null : DateTime.parse(eta as String),
       paymentOption: PaymentOption.fromApi(json['paymentOption'] as String?),
       warning: json['warning'] as String?,
+      courierId: json['courierId'] as String?,
+      courierName: json['courierName'] as String?,
     );
   }
 }
 
+/// One courier the buyer may pick (US-122): its id, name, the cost with the platform's markup, the
+/// estimated day of delivery and whether it is the cheapest or the fastest of the list.
+class CourierQuote {
+  final String? courierId;
+  final String name;
+  final num cost;
+  final DateTime? etaDate;
+  final bool cheapest;
+  final bool fastest;
+
+  const CourierQuote({
+    required this.courierId,
+    required this.name,
+    required this.cost,
+    this.etaDate,
+    this.cheapest = false,
+    this.fastest = false,
+  });
+
+  factory CourierQuote.fromJson(Map<String, dynamic> json) {
+    final eta = json['etaDate'];
+    return CourierQuote(
+      courierId: json['courierId'] as String?,
+      name: json['name'] as String? ?? '',
+      cost: num.parse(json['cost'].toString()),
+      etaDate: eta == null ? null : DateTime.parse(eta as String),
+      cheapest: json['cheapest'] as bool? ?? false,
+      fastest: json['fastest'] as bool? ?? false,
+    );
+  }
+}
+
+/// The order of the courier list on the delivery screen.
+enum CourierSort { price, speed }
+
 /// Home delivery as a line allows it. [cost], [etaDate] and [courierName] are set only when the app
-/// asked about an address; [reason] is the server's code when [available] is false.
+/// asked about an address, with the cheapest courier's values; [couriers] lists every courier the buyer
+/// may pick, cheapest first; [reason] is the server's code when [available] is false.
 class DeliveryOffer {
+  static const String notAvailable = 'ERROR_DELIVERY_NOT_AVAILABLE';
+  static const String pinNotServiceable = 'ERROR_PIN_NOT_SERVICEABLE';
+
   final bool available;
   final String? reason;
   final num? cost;
   final DateTime? etaDate;
   final String? courierName;
   final String? warning;
+  final List<CourierQuote> couriers;
 
   const DeliveryOffer({
     required this.available,
@@ -90,9 +139,30 @@ class DeliveryOffer {
     this.etaDate,
     this.courierName,
     this.warning,
+    this.couriers = const [],
   });
 
   bool get exceedsPrice => warning == CartDelivery.shippingExceedsPrice;
+
+  /// The couriers in the order asked for: by price, or by estimated day then price.
+  List<CourierQuote> sorted(CourierSort sort) {
+    final list = [...couriers];
+    list.sort((a, b) {
+      if (sort == CourierSort.speed) {
+        final byDate = _compareDates(a.etaDate, b.etaDate);
+        if (byDate != 0) return byDate;
+      }
+      return a.cost.compareTo(b.cost);
+    });
+    return list;
+  }
+
+  static int _compareDates(DateTime? a, DateTime? b) {
+    if (a == null && b == null) return 0;
+    if (a == null) return 1;
+    if (b == null) return -1;
+    return a.compareTo(b);
+  }
 
   factory DeliveryOffer.fromJson(Map<String, dynamic> json) {
     final cost = json['cost'];
@@ -104,6 +174,10 @@ class DeliveryOffer {
       etaDate: eta == null ? null : DateTime.parse(eta as String),
       courierName: json['courierName'] as String?,
       warning: json['warning'] as String?,
+      couriers: [
+        for (final courier in json['couriers'] as List<dynamic>? ?? const [])
+          CourierQuote.fromJson(courier as Map<String, dynamic>),
+      ],
     );
   }
 }
