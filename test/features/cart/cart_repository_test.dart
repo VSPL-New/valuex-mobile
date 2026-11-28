@@ -244,10 +244,7 @@ void main() {
 
         await expectLater(
           repository.chooseDelivery('i1',
-              mode: DeliveryMode.delivery,
-              addressId: 'a1',
-              courierId: '103',
-              termsAccepted: true),
+              mode: DeliveryMode.delivery, addressId: 'a1', courierId: '103', termsAccepted: true),
           throwsA(isA<ApiError>().having((e) => e.code, 'code', 'ERROR_COURIER_NOT_AVAILABLE')),
         );
       });

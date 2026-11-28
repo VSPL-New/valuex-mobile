@@ -755,8 +755,8 @@ void main() {
 
       await save(tester);
 
-      expect(find.text('This courier is no longer available. Please choose another'),
-          findsOneWidget);
+      expect(
+          find.text('This courier is no longer available. Please choose another'), findsOneWidget);
       expect(find.text('cart screen'), findsNothing);
       expect(saveEnabled(tester), isFalse);
       verify(() => cart.deliveryOptions('i1', addressId: 'a1')).called(2);

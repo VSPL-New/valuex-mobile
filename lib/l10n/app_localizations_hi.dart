@@ -79,15 +79,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signupMobileTitle => 'खाता बनाएँ';
 
   @override
-  String get signupMobileSubtitle =>
-      'JustQlic पर 10 लाख+ उपयोगकर्ताओं से जुड़ें';
+  String get signupMobileSubtitle => 'JustQlic पर 10 लाख+ उपयोगकर्ताओं से जुड़ें';
 
   @override
   String get signupMobileLabel => 'मोबाइल नंबर';
 
   @override
-  String get signupMobileHint =>
-      'हम आपका नंबर सत्यापित करने के लिए OTP भेजेंगे';
+  String get signupMobileHint => 'हम आपका नंबर सत्यापित करने के लिए OTP भेजेंगे';
 
   @override
   String get signupMobileSendOtp => 'OTP भेजें';
@@ -121,30 +119,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authErrorMobileRegistered => 'यह मोबाइल नंबर पहले से पंजीकृत है';
 
   @override
-  String get authErrorEmailRegistered =>
-      'यह ईमेल पहले से किसी अन्य खाते से जुड़ा है';
+  String get authErrorEmailRegistered => 'यह ईमेल पहले से किसी अन्य खाते से जुड़ा है';
 
   @override
   String get authErrorInvalidOtp => 'OTP गलत है या समाप्त हो गया है';
 
   @override
-  String get authErrorOtpExpired =>
-      'OTP समाप्त हो गया है। कृपया नया OTP मँगवाएँ';
+  String get authErrorOtpExpired => 'OTP समाप्त हो गया है। कृपया नया OTP मँगवाएँ';
 
   @override
-  String get authErrorOtpRateLimit =>
-      'बहुत अधिक OTP अनुरोध। कृपया 10 मिनट बाद फिर कोशिश करें';
+  String get authErrorOtpRateLimit => 'बहुत अधिक OTP अनुरोध। कृपया 10 मिनट बाद फिर कोशिश करें';
 
   @override
-  String get authErrorOtpMaxAttempts =>
-      'बहुत अधिक गलत प्रयास। कृपया नया OTP मँगवाएँ';
+  String get authErrorOtpMaxAttempts => 'बहुत अधिक गलत प्रयास। कृपया नया OTP मँगवाएँ';
 
   @override
   String get authErrorInvalidState => 'यह चरण अभी उपलब्ध नहीं है';
 
   @override
-  String get authErrorUserNotFound =>
-      'आपका खाता नहीं मिला। कृपया दोबारा शुरू करें';
+  String get authErrorUserNotFound => 'आपका खाता नहीं मिला। कृपया दोबारा शुरू करें';
 
   @override
   String get authErrorValidation => 'कृपया दर्ज की गई जानकारी जाँच लें';
@@ -153,8 +146,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get emailEntryTitle => 'ईमेल सत्यापित करें';
 
   @override
-  String get emailEntrySubtitle =>
-      'अपने खाते को सुरक्षित रखने के लिए ईमेल जोड़ें';
+  String get emailEntrySubtitle => 'अपने खाते को सुरक्षित रखने के लिए ईमेल जोड़ें';
 
   @override
   String get emailEntryLabel => 'ईमेल पता';
@@ -208,8 +200,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get otpExpired => 'कोड समाप्त हो गया है। नया कोड मँगवाएँ।';
 
   @override
-  String get otpResendLimit =>
-      'दोबारा भेजने की सीमा पूरी हो गई। कृपया बाद में कोशिश करें।';
+  String get otpResendLimit => 'दोबारा भेजने की सीमा पूरी हो गई। कृपया बाद में कोशिश करें।';
 
   @override
   String get otpResent => 'नया कोड भेज दिया गया है';
@@ -287,16 +278,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह आधार एक बंद खाते से जुड़ा है। कृपया सपोर्ट से संपर्क करें';
 
   @override
-  String get authErrorAadhaarUnavailable =>
-      'सत्यापन सेवा अभी उपलब्ध नहीं है। कृपया फिर कोशिश करें';
+  String get authErrorAadhaarUnavailable => 'सत्यापन सेवा अभी उपलब्ध नहीं है। कृपया फिर कोशिश करें';
 
   @override
   String get authErrorAadhaarSessionExpired =>
       'आधार सत्र समाप्त हो गया। कृपया आधार नंबर दोबारा दर्ज करें';
 
   @override
-  String get authErrorAadhaarFailed =>
-      'आधार सत्यापित नहीं हो सका। कृपया फिर कोशिश करें';
+  String get authErrorAadhaarFailed => 'आधार सत्यापित नहीं हो सका। कृपया फिर कोशिश करें';
 
   @override
   String get commonClose => 'बंद करें';
@@ -305,8 +294,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signupProfileTitle => 'अपनी प्रोफ़ाइल बनाएँ';
 
   @override
-  String get signupProfileSubtitle =>
-      'बस थोड़ा और! हमें अपने बारे में कुछ बताएँ';
+  String get signupProfileSubtitle => 'बस थोड़ा और! हमें अपने बारे में कुछ बताएँ';
 
   @override
   String get signupAvatarEdit => 'अवतार बदलें';
@@ -371,12 +359,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signupTermsLink => 'नियम और शर्तों';
 
   @override
-  String get signupTermsSuffix =>
-      ' से सहमत हूँ और अपने डेटा के उपयोग की सहमति देता/देती हूँ';
+  String get signupTermsSuffix => ' से सहमत हूँ और अपने डेटा के उपयोग की सहमति देता/देती हूँ';
 
   @override
-  String get signupTermsHint =>
-      'इसे चालू करने के लिए पहले नियम और शर्तें खोलें';
+  String get signupTermsHint => 'इसे चालू करने के लिए पहले नियम और शर्तें खोलें';
 
   @override
   String get signupSubmit => 'जमा करें';
@@ -391,8 +377,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signInTitle => 'साइन इन';
 
   @override
-  String get signInSubtitle =>
-      'वापसी पर स्वागत है! जारी रखने के लिए कृपया साइन इन करें।';
+  String get signInSubtitle => 'वापसी पर स्वागत है! जारी रखने के लिए कृपया साइन इन करें।';
 
   @override
   String get signInNoAccount => 'खाता नहीं है?';
@@ -412,8 +397,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह नंबर अभी सत्यापित नहीं है। कृपया खाता बनाकर इसे पूरा करें';
 
   @override
-  String get authErrorAccountSuspended =>
-      'आपका खाता निलंबित है। कृपया सपोर्ट से संपर्क करें';
+  String get authErrorAccountSuspended => 'आपका खाता निलंबित है। कृपया सपोर्ट से संपर्क करें';
 
   @override
   String get authErrorAccountRecovery =>
@@ -429,15 +413,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authErrorInvalidAddressState => 'कृपया सही राज्य चुनें';
 
   @override
-  String get authErrorTermsNotAccepted =>
-      'आगे बढ़ने के लिए कृपया नियम और शर्तें स्वीकार करें';
+  String get authErrorTermsNotAccepted => 'आगे बढ़ने के लिए कृपया नियम और शर्तें स्वीकार करें';
 
   @override
   String get authErrorConsentRequired => 'डेटा के उपयोग की सहमति आवश्यक है';
 
   @override
-  String get authErrorInvalidAvatar =>
-      'चुना गया अवतार उपलब्ध नहीं है। कृपया दूसरा चुनें';
+  String get authErrorInvalidAvatar => 'चुना गया अवतार उपलब्ध नहीं है। कृपया दूसरा चुनें';
 
   @override
   String get termsTitle => 'नियम और शर्तें';
@@ -584,16 +566,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeLoadFailed =>
-      'होम लोड नहीं हो सका। नीचे खींचें या पुनः प्रयास दबाएँ';
+  String get homeLoadFailed => 'होम लोड नहीं हो सका। नीचे खींचें या पुनः प्रयास दबाएँ';
 
   @override
-  String get homeNoListings =>
-      'आपके पास अभी कोई सामान नहीं है। कोई दूसरी लोकेशन आज़माएँ';
+  String get homeNoListings => 'आपके पास अभी कोई सामान नहीं है। कोई दूसरी लोकेशन आज़माएँ';
 
   @override
-  String get homeCategoriesFailed =>
-      'श्रेणियाँ लोड नहीं हो सकीं। फिर से कोशिश करें';
+  String get homeCategoriesFailed => 'श्रेणियाँ लोड नहीं हो सकीं। फिर से कोशिश करें';
 
   @override
   String get homeLocationPromptTitle => 'अपने पास का सामान देखें';
@@ -634,8 +613,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी कोई लोकेशन अभी सहेजी नहीं गई है। सामान खरीदने या बेचने पर आपका पता सहेजा जाता है।';
 
   @override
-  String get homeSavedLocationFailed =>
-      'आपकी सहेजी हुई लोकेशन लोड नहीं हो सकीं। फिर से कोशिश करें';
+  String get homeSavedLocationFailed => 'आपकी सहेजी हुई लोकेशन लोड नहीं हो सकीं। फिर से कोशिश करें';
 
   @override
   String get homeSavedLocationUnnamed => 'सहेजा हुआ पता';
@@ -647,8 +625,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeFeatureComingSoon => 'यह जल्द आ रहा है';
 
   @override
-  String get homeSellAadhaarRequired =>
-      'आगे बढ़ने के लिए कृपया आधार सत्यापन पूरा करें';
+  String get homeSellAadhaarRequired => 'आगे बढ़ने के लिए कृपया आधार सत्यापन पूरा करें';
 
   @override
   String get categoriesTitle => 'सभी श्रेणियाँ';
@@ -662,12 +639,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get googleErrorFailed =>
-      'Google साइन-इन विफल रहा। कृपया दोबारा प्रयास करें';
+  String get googleErrorFailed => 'Google साइन-इन विफल रहा। कृपया दोबारा प्रयास करें';
 
   @override
-  String get googleErrorUnavailable =>
-      'Google साइन-इन अभी अस्थायी रूप से उपलब्ध नहीं है';
+  String get googleErrorUnavailable => 'Google साइन-इन अभी अस्थायी रूप से उपलब्ध नहीं है';
 
   @override
   String get googleErrorAlreadyLinked =>
@@ -743,8 +718,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileGender => 'लिंग';
 
   @override
-  String get profileCatalogEmpty =>
-      'कोई अवतार उपलब्ध नहीं है। कृपया बाद में दोबारा प्रयास करें';
+  String get profileCatalogEmpty => 'कोई अवतार उपलब्ध नहीं है। कृपया बाद में दोबारा प्रयास करें';
 
   @override
   String get profileVerified => 'सत्यापित';
@@ -966,8 +940,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'नए नंबर की पुष्टि होने तक आपका मौजूदा नंबर सक्रिय रहेगा।';
 
   @override
-  String get securityEmailStaysActive =>
-      'नए ईमेल की पुष्टि होने तक आपका मौजूदा ईमेल सक्रिय रहेगा।';
+  String get securityEmailStaysActive => 'नए ईमेल की पुष्टि होने तक आपका मौजूदा ईमेल सक्रिय रहेगा।';
 
   @override
   String get securityConfirmMobileTitle => 'नए नंबर की पुष्टि करें';
@@ -982,12 +955,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get securityEmailUpdated => 'ईमेल अपडेट हो गया';
 
   @override
-  String get securitySameMobile =>
-      'यह पहले से आपका मोबाइल नंबर है। कोई दूसरा नंबर दर्ज करें।';
+  String get securitySameMobile => 'यह पहले से आपका मोबाइल नंबर है। कोई दूसरा नंबर दर्ज करें।';
 
   @override
-  String get securitySameEmail =>
-      'यह पहले से आपका ईमेल पता है। कोई दूसरा पता दर्ज करें।';
+  String get securitySameEmail => 'यह पहले से आपका ईमेल पता है। कोई दूसरा पता दर्ज करें।';
 
   @override
   String get notificationsTitle => 'सूचनाएँ';
@@ -1008,8 +979,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notificationsMarkAllRead => 'सभी को पढ़ा हुआ करें';
 
   @override
-  String get notificationsMarkAllFailed =>
-      'सभी को पढ़ा हुआ नहीं किया जा सका। फिर से कोशिश करें';
+  String get notificationsMarkAllFailed => 'सभी को पढ़ा हुआ नहीं किया जा सका। फिर से कोशिश करें';
 
   @override
   String get notificationsTabAll => 'सभी';
@@ -1087,19 +1057,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get addressSearchSearching => 'खोज रहे हैं…';
 
   @override
-  String get addressSearchNoResults =>
-      'कोई मिलता-जुलता पता नहीं मिला। नीचे खुद लिखें';
+  String get addressSearchNoResults => 'कोई मिलता-जुलता पता नहीं मिला। नीचे खुद लिखें';
 
   @override
-  String get addressSearchUnavailable =>
-      'पता खोज अभी उपलब्ध नहीं है। अपना पता नीचे लिखें';
+  String get addressSearchUnavailable => 'पता खोज अभी उपलब्ध नहीं है। अपना पता नीचे लिखें';
 
   @override
   String get addressSearchPoweredBy => 'Google द्वारा संचालित';
 
   @override
-  String get addressLandmarkLabel =>
-      'मकान या फ़्लैट नंबर, लैंडमार्क (वैकल्पिक)';
+  String get addressLandmarkLabel => 'मकान या फ़्लैट नंबर, लैंडमार्क (वैकल्पिक)';
 
   @override
   String get addressLandmarkHint => 'फ़्लैट 4, मेट्रो स्टेशन के पास';
@@ -1115,8 +1082,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'हम इस पते को सत्यापित नहीं कर सके। कृपया जाँचकर फिर कोशिश करें';
 
   @override
-  String get addressCheckMismatch =>
-      'पिनकोड चुने गए शहर या राज्य से मेल नहीं खाता';
+  String get addressCheckMismatch => 'पिनकोड चुने गए शहर या राज्य से मेल नहीं खाता';
 
   @override
   String get addressCheckInvalid => 'कृपया पूरा पता दर्ज करें';
@@ -1129,8 +1095,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellAddPhotosTitle => 'फ़ोटो जोड़ें';
 
   @override
-  String get sellAddPhotosSubtitle =>
-      'साफ़ फ़ोटो से सामान जल्दी बिकता है (कम से कम 2, अधिकतम 10)';
+  String get sellAddPhotosSubtitle => 'साफ़ फ़ोटो से सामान जल्दी बिकता है (कम से कम 2, अधिकतम 10)';
 
   @override
   String sellPhotoCount(int count) {
@@ -1148,8 +1113,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellEmptyTitle => 'फ़ोटो लें या अपलोड करें';
 
   @override
-  String get sellEmptyBody =>
-      'AI आपकी फ़ोटो से सामान की जानकारी अपने-आप भर देगा';
+  String get sellEmptyBody => 'AI आपकी फ़ोटो से सामान की जानकारी अपने-आप भर देगा';
 
   @override
   String get sellAddPhotos => 'फ़ोटो जोड़ें';
@@ -1167,8 +1131,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellTipAngles => 'अलग-अलग कोणों से फ़ोटो लें';
 
   @override
-  String get sellTipDetails =>
-      'ज़रूरी हिस्सों की नज़दीकी फ़ोटो लें (जैसे किनारे, खरोंच)';
+  String get sellTipDetails => 'ज़रूरी हिस्सों की नज़दीकी फ़ोटो लें (जैसे किनारे, खरोंच)';
 
   @override
   String get sellTipAccessories => 'सभी एक्सेसरीज़ शामिल करें (यदि हों)';
@@ -1210,23 +1173,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellErrorMaxPhotos => 'अधिकतम 10 फ़ोटो की अनुमति है';
 
   @override
-  String get sellErrorInvalidPhoto =>
-      'फ़ोटो की गुणवत्ता बहुत कम है या फ़ॉर्मेट अमान्य है';
+  String get sellErrorInvalidPhoto => 'फ़ोटो की गुणवत्ता बहुत कम है या फ़ॉर्मेट अमान्य है';
 
   @override
   String get sellErrorPhotoTooLarge => 'फ़ोटो 10MB सीमा से बड़ी है';
 
   @override
-  String get sellErrorUploadFailed =>
-      'फ़ोटो अपलोड नहीं हुई। अपना कनेक्शन जाँचें';
+  String get sellErrorUploadFailed => 'फ़ोटो अपलोड नहीं हुई। अपना कनेक्शन जाँचें';
 
   @override
-  String get sellErrorCameraDenied =>
-      'फ़ोटो लेने के लिए कैमरा की अनुमति ज़रूरी है';
+  String get sellErrorCameraDenied => 'फ़ोटो लेने के लिए कैमरा की अनुमति ज़रूरी है';
 
   @override
-  String get sellErrorGalleryDenied =>
-      'फ़ोटो चुनने के लिए गैलरी की अनुमति ज़रूरी है';
+  String get sellErrorGalleryDenied => 'फ़ोटो चुनने के लिए गैलरी की अनुमति ज़रूरी है';
 
   @override
   String get sellErrorNotActive => 'केवल सक्रिय खाते ही लिस्टिंग बना सकते हैं';
@@ -1238,8 +1197,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellErrorMinPhotos => 'कम से कम 2 फ़ोटो ज़रूरी हैं';
 
   @override
-  String get sellErrorNotEditable =>
-      'इस लिस्टिंग में अब बदलाव नहीं किया जा सकता';
+  String get sellErrorNotEditable => 'इस लिस्टिंग में अब बदलाव नहीं किया जा सकता';
 
   @override
   String get itemDetailsTitle => 'वस्तु का विवरण';
@@ -1248,8 +1206,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemDetailsSubtitleManual => 'विवरण भरें';
 
   @override
-  String get itemDetailsAiBanner =>
-      'AI ने ये आपकी फ़ोटो से भरे हैं। ज़रूरत हो तो देखकर बदलें।';
+  String get itemDetailsAiBanner => 'AI ने ये आपकी फ़ोटो से भरे हैं। ज़रूरत हो तो देखकर बदलें।';
 
   @override
   String get itemTitleLabel => 'शीर्षक';
@@ -1285,8 +1242,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemDescriptionLabel => 'विवरण';
 
   @override
-  String get itemDescriptionHint =>
-      'उम्र, इस्तेमाल कैसे हुआ, साथ में क्या-क्या है';
+  String get itemDescriptionHint => 'उम्र, इस्तेमाल कैसे हुआ, साथ में क्या-क्या है';
 
   @override
   String get itemLocationLabel => 'स्थान';
@@ -1353,12 +1309,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemCategoryAll => 'सभी श्रेणियाँ';
 
   @override
-  String get itemCategoryUnavailable =>
-      'यह श्रेणी उपलब्ध नहीं है। कोई और चुनें।';
+  String get itemCategoryUnavailable => 'यह श्रेणी उपलब्ध नहीं है। कोई और चुनें।';
 
   @override
-  String get itemSchemaFailed =>
-      'इस श्रेणी का विवरण लोड नहीं हो सका। फिर से कोशिश करें';
+  String get itemSchemaFailed => 'इस श्रेणी का विवरण लोड नहीं हो सका। फिर से कोशिश करें';
 
   @override
   String get itemAboutTitle => 'इस सामान के बारे में';
@@ -1377,15 +1331,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'खरोंच, मरम्मत या गायब हिस्से। कुछ नहीं हो तो \"कुछ नहीं\" लिखें।';
 
   @override
-  String get itemConditionNotesRequired =>
-      'स्थिति बताएँ, या लिखें कि कोई कमी नहीं है';
+  String get itemConditionNotesRequired => 'स्थिति बताएँ, या लिखें कि कोई कमी नहीं है';
 
   @override
   String get itemNegotiableLabel => 'कीमत पर मोलभाव हो सकता है';
 
   @override
-  String get itemNegotiableRequired =>
-      'बताएँ कि कीमत पर मोलभाव हो सकता है या नहीं';
+  String get itemNegotiableRequired => 'बताएँ कि कीमत पर मोलभाव हो सकता है या नहीं';
 
   @override
   String get itemQuantityLabel => 'मात्रा';
@@ -1449,8 +1401,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get itemAttributeError =>
-      'आपने जो विवरण भरा है उसे जाँचें और फिर कोशिश करें';
+  String get itemAttributeError => 'आपने जो विवरण भरा है उसे जाँचें और फिर कोशिश करें';
 
   @override
   String get planDevBanner => 'US-119 तक प्लान में बदलाव जारी है';
@@ -1593,31 +1544,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String get restrictedAppealSend => 'अपील भेजें';
 
   @override
-  String get restrictedAppealSent =>
-      'अपील भेज दी गई है। हम इसकी समीक्षा करेंगे।';
+  String get restrictedAppealSent => 'अपील भेज दी गई है। हम इसकी समीक्षा करेंगे।';
 
   @override
   String get restrictedErrorItem =>
       'इस वस्तु को लिस्ट नहीं किया जा सकता। प्रतिबंधित वस्तुओं की नीति देखें';
 
   @override
-  String get restrictedErrorSuspended =>
-      'नीति उल्लंघन के कारण आपका खाता निलंबित है';
+  String get restrictedErrorSuspended => 'नीति उल्लंघन के कारण आपका खाता निलंबित है';
 
   @override
   String get restrictedErrorUnderReview =>
       'लिस्टिंग समीक्षा के लिए चिह्नित की गई है। 24 घंटों के भीतर आपको सूचित किया जाएगा';
 
   @override
-  String get restrictedErrorAppealDone =>
-      'आप इस वस्तु पर पहले ही अपील कर चुके हैं';
+  String get restrictedErrorAppealDone => 'आप इस वस्तु पर पहले ही अपील कर चुके हैं';
 
   @override
   String get paymentTestTitle => 'टेस्ट भुगतान';
 
   @override
-  String get paymentTestNote =>
-      'यह एक टेस्ट चेकआउट है। कोई पैसा नहीं काटा जाएगा।';
+  String get paymentTestNote => 'यह एक टेस्ट चेकआउट है। कोई पैसा नहीं काटा जाएगा।';
 
   @override
   String paymentTestAmount(String amount) {
@@ -1641,8 +1588,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस समय भुगतान उपलब्ध नहीं है, कृपया बाद में पुनः प्रयास करें';
 
   @override
-  String get paymentErrorFailed =>
-      'आपका भुगतान पूरा नहीं हुआ। आपसे कोई शुल्क नहीं लिया गया।';
+  String get paymentErrorFailed => 'आपका भुगतान पूरा नहीं हुआ। आपसे कोई शुल्क नहीं लिया गया।';
 
   @override
   String get paymentErrorTimeout =>
@@ -1675,12 +1621,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reviewTrustTitle => 'ट्रस्ट एंड सेफ्टी समीक्षा';
 
   @override
-  String get reviewTrustNote =>
-      'हर लिस्टिंग की लाइव होने से पहले जाँच होती है।';
+  String get reviewTrustNote => 'हर लिस्टिंग की लाइव होने से पहले जाँच होती है।';
 
   @override
-  String get reviewApprovalNote =>
-      'ट्रस्ट एंड सेफ्टी की मंज़ूरी के बाद लाइव होगी';
+  String get reviewApprovalNote => 'ट्रस्ट एंड सेफ्टी की मंज़ूरी के बाद लाइव होगी';
 
   @override
   String reviewPay(String amount) {
@@ -1703,15 +1647,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get submittedApprovalTitle => 'मंज़ूरी मिलते ही लाइव।';
 
   @override
-  String get submittedApprovalMessage =>
-      'आपकी लिस्टिंग अपने आप प्रकाशित हो जाएगी।';
+  String get submittedApprovalMessage => 'आपकी लिस्टिंग अपने आप प्रकाशित हो जाएगी।';
 
   @override
   String get submittedActionTitle => 'आपसे कोई कार्रवाई चाहिए?';
 
   @override
-  String get submittedActionMessage =>
-      'आपसे किसी कार्रवाई की ज़रूरत होने पर हम आपको सूचित करेंगे।';
+  String get submittedActionMessage => 'आपसे किसी कार्रवाई की ज़रूरत होने पर हम आपको सूचित करेंगे।';
 
   @override
   String get submittedPreview => 'अपनी लिस्टिंग का पूर्वावलोकन देखें';
@@ -1720,16 +1662,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get submittedHome => 'होम पर वापस जाएँ';
 
   @override
-  String get sellErrorIncomplete =>
-      'प्लान चुनने से पहले सभी ज़रूरी जानकारी पूरी करें';
+  String get sellErrorIncomplete => 'प्लान चुनने से पहले सभी ज़रूरी जानकारी पूरी करें';
 
   @override
-  String get sellErrorMaxListings =>
-      'आप लिस्टिंग की अधिकतम सीमा तक पहुँच चुके हैं';
+  String get sellErrorMaxListings => 'आप लिस्टिंग की अधिकतम सीमा तक पहुँच चुके हैं';
 
   @override
-  String get planErrorNotAvailable =>
-      'यह प्लान आपकी लिस्टिंग के लिए उपलब्ध नहीं है';
+  String get planErrorNotAvailable => 'यह प्लान आपकी लिस्टिंग के लिए उपलब्ध नहीं है';
 
   @override
   String get notifListingUnderReviewTitle => 'लिस्टिंग की समीक्षा चल रही है';
@@ -1807,8 +1746,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notifListingNotFound => 'यह लिस्टिंग अब उपलब्ध नहीं है';
 
   @override
-  String get notifListingNotActionable =>
-      'इस लिस्टिंग को अब यहाँ बदला नहीं जा सकता';
+  String get notifListingNotActionable => 'इस लिस्टिंग को अब यहाँ बदला नहीं जा सकता';
 
   @override
   String get itemResubmitForReview => 'समीक्षा के लिए दोबारा भेजें';
@@ -2004,8 +1942,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get previewSaveUnavailable => 'पूर्वावलोकन में सेव उपलब्ध नहीं है';
 
   @override
-  String get previewStatusDraft =>
-      'अभी जमा नहीं की गई है। यह लिस्टिंग केवल आपको दिखती है।';
+  String get previewStatusDraft => 'अभी जमा नहीं की गई है। यह लिस्टिंग केवल आपको दिखती है।';
 
   @override
   String get previewStatusProcessing =>
@@ -2016,8 +1953,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'हम आपकी लिस्टिंग की समीक्षा कर रहे हैं। मंज़ूरी तक यह केवल आपको दिखती है।';
 
   @override
-  String get previewStatusNeedsChanges =>
-      'लिस्टिंग लाइव होने से पहले बदलाव ज़रूरी हैं।';
+  String get previewStatusNeedsChanges => 'लिस्टिंग लाइव होने से पहले बदलाव ज़रूरी हैं।';
 
   @override
   String get previewStatusActive => 'आपकी लिस्टिंग खरीदारों को दिख रही है।';
@@ -2033,8 +1969,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get previewStatusRejected => 'यह लिस्टिंग मंज़ूर नहीं हुई।';
 
   @override
-  String get previewStatusUnavailable =>
-      'यह लिस्टिंग खरीदारों के लिए उपलब्ध नहीं है।';
+  String get previewStatusUnavailable => 'यह लिस्टिंग खरीदारों के लिए उपलब्ध नहीं है।';
 
   @override
   String previewReason(String reason) {
@@ -2120,8 +2055,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get listingViewNotAvailable => 'यह लिस्टिंग अब उपलब्ध नहीं है';
 
   @override
-  String get listingViewSellerSuspended =>
-      'इस विक्रेता की लिस्टिंग अभी उपलब्ध नहीं हैं';
+  String get listingViewSellerSuspended => 'इस विक्रेता की लिस्टिंग अभी उपलब्ध नहीं हैं';
 
   @override
   String get listingViewSellerNotFound => 'यह विक्रेता नहीं मिला';
@@ -2224,8 +2158,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellerProfileReviews => 'समीक्षाएँ';
 
   @override
-  String get sellerProfileNoListings =>
-      'इस विक्रेता की कोई अन्य लिस्टिंग नहीं है';
+  String get sellerProfileNoListings => 'इस विक्रेता की कोई अन्य लिस्टिंग नहीं है';
 
   @override
   String get sellerProfileReviewsSoon => 'विक्रेता समीक्षाएँ जल्द आ रही हैं';
@@ -2249,8 +2182,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'केवल प्रकाशित प्रॉपर्टी को ही बिकी, किराये पर या लीज़ पर दी गई के रूप में चिह्नित किया जा सकता है';
 
   @override
-  String get sellErrorCategoryLocked =>
-      'लिस्टिंग लाइव होने के बाद श्रेणी बदली नहीं जा सकती';
+  String get sellErrorCategoryLocked => 'लिस्टिंग लाइव होने के बाद श्रेणी बदली नहीं जा सकती';
 
   @override
   String get sellErrorMainPhoto => 'मुख्य फ़ोटो हटाई नहीं जा सकती';
@@ -2270,8 +2202,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemSaveChanges => 'बदलाव सहेजें';
 
   @override
-  String get itemCategoryLocked =>
-      'लिस्टिंग लाइव होने के बाद श्रेणी बदली नहीं जा सकती';
+  String get itemCategoryLocked => 'लिस्टिंग लाइव होने के बाद श्रेणी बदली नहीं जा सकती';
 
   @override
   String get itemPhotosLabel => 'फ़ोटो';
@@ -2288,8 +2219,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemPhotosMinHint => 'लिस्टिंग में कम से कम 2 फ़ोटो ज़रूरी हैं';
 
   @override
-  String get itemPhotosAddedNote =>
-      'जोड़ी गई फ़ोटो लाइव होने से पहले जाँची जाती हैं';
+  String get itemPhotosAddedNote => 'जोड़ी गई फ़ोटो लाइव होने से पहले जाँची जाती हैं';
 
   @override
   String get itemEditSaved => 'बदलाव सहेजे गए';
@@ -2302,19 +2232,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get remoderationTitle => 'इस बदलाव की समीक्षा ज़रूरी है';
 
   @override
-  String get remoderationBody =>
-      'दोबारा समीक्षा होने तक आपकी लिस्टिंग छिपी रहेगी।';
+  String get remoderationBody => 'दोबारा समीक्षा होने तक आपकी लिस्टिंग छिपी रहेगी।';
 
   @override
   String get remoderationPlanRuns => 'इस बीच आपका प्लान चलता रहेगा।';
 
   @override
-  String get remoderationReasonPrice =>
-      'कीमत मंज़ूर की गई कीमत से 20% से ज़्यादा अलग है';
+  String get remoderationReasonPrice => 'कीमत मंज़ूर की गई कीमत से 20% से ज़्यादा अलग है';
 
   @override
-  String get remoderationReasonContent =>
-      'नए टेक्स्ट को हमारी टीम को देखना होगा';
+  String get remoderationReasonContent => 'नए टेक्स्ट को हमारी टीम को देखना होगा';
 
   @override
   String get remoderationReasonPhotos => 'आपने फ़ोटो जोड़ी हैं';
@@ -2406,8 +2333,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get searchCategoriesFailed =>
-      'श्रेणियाँ लोड नहीं हो सकीं। फिर कोशिश करें';
+  String get searchCategoriesFailed => 'श्रेणियाँ लोड नहीं हो सकीं। फिर कोशिश करें';
 
   @override
   String searchResultsCount(int count) {
@@ -2424,15 +2350,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchNoResults => 'कोई वस्तु नहीं मिली। अलग शब्द आज़माएँ';
 
   @override
-  String get searchNoResultsFilters =>
-      'आपके फ़िल्टर से कोई वस्तु नहीं मिली। कम फ़िल्टर लगाएँ';
+  String get searchNoResultsFilters => 'आपके फ़िल्टर से कोई वस्तु नहीं मिली। कम फ़िल्टर लगाएँ';
 
   @override
   String get searchClearFilters => 'फ़िल्टर हटाएँ';
 
   @override
-  String get searchLoadMoreFailed =>
-      'और वस्तुएँ लोड नहीं हो सकीं। फिर कोशिश करने के लिए टैप करें';
+  String get searchLoadMoreFailed => 'और वस्तुएँ लोड नहीं हो सकीं। फिर कोशिश करने के लिए टैप करें';
 
   @override
   String get searchStartingFrom => 'शुरुआती कीमत';
@@ -2444,8 +2368,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchErrorTooLong => 'खोज का टेक्स्ट बहुत लंबा है';
 
   @override
-  String get searchErrorPriceRange =>
-      'न्यूनतम कीमत अधिकतम कीमत से ज़्यादा नहीं हो सकती';
+  String get searchErrorPriceRange => 'न्यूनतम कीमत अधिकतम कीमत से ज़्यादा नहीं हो सकती';
 
   @override
   String get searchErrorInvalidFilters => 'फ़िल्टर का मेल सही नहीं है';
@@ -2461,8 +2384,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchErrorUnavailable => 'खोज अभी उपलब्ध नहीं है। फिर कोशिश करें';
 
   @override
-  String get searchErrorRateLimit =>
-      'बहुत ज़्यादा खोजें हुईं। थोड़ा रुककर फिर कोशिश करें';
+  String get searchErrorRateLimit => 'बहुत ज़्यादा खोजें हुईं। थोड़ा रुककर फिर कोशिश करें';
 
   @override
   String get searchErrorCategoryUnavailable => 'यह श्रेणी उपलब्ध नहीं है';
@@ -2471,8 +2393,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchIntentTitle => 'खरीदें, किराये पर या लीज़ पर चुनें';
 
   @override
-  String get searchIntentPrompt =>
-      'संपत्तियाँ देखने के लिए खरीदें, किराये पर या लीज़ पर चुनें';
+  String get searchIntentPrompt => 'संपत्तियाँ देखने के लिए खरीदें, किराये पर या लीज़ पर चुनें';
 
   @override
   String get searchIntentChoose => 'चुनें';
@@ -2636,12 +2557,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'माइक्रोफ़ोन या वाक् की पहुँच बंद है। फ़ोन की सेटिंग में अनुमति दें या खोज टाइप करें।';
 
   @override
-  String get voiceUnavailable =>
-      'इस फ़ोन पर वाक् पहचान उपलब्ध नहीं है। आप खोज टाइप कर सकते हैं।';
+  String get voiceUnavailable => 'इस फ़ोन पर वाक् पहचान उपलब्ध नहीं है। आप खोज टाइप कर सकते हैं।';
 
   @override
-  String get voiceLanguageUnavailable =>
-      'इस फ़ोन पर इस भाषा में वाक् पहचान उपलब्ध नहीं है।';
+  String get voiceLanguageUnavailable => 'इस फ़ोन पर इस भाषा में वाक् पहचान उपलब्ध नहीं है।';
 
   @override
   String get voiceNoSpeech => 'समझ नहीं आया। फिर कोशिश करें या खोज टाइप करें।';
@@ -2651,8 +2570,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस भाषा के लिए इंटरनेट कनेक्शन या इंस्टॉल किया हुआ वाक् पैक चाहिए।';
 
   @override
-  String get voiceBusy =>
-      'माइक्रोफ़ोन व्यस्त है। उपलब्ध होने पर फिर कोशिश करें।';
+  String get voiceBusy => 'माइक्रोफ़ोन व्यस्त है। उपलब्ध होने पर फिर कोशिश करें।';
 
   @override
   String get savedSearchesTitle => 'सहेजी गई खोजें';
@@ -2665,8 +2583,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'कुछ खोजें, फिर \"खोज सहेजें\" दबाएँ ताकि नई वस्तुओं की रोज़ाना सूचना मिले।';
 
   @override
-  String get savedSearchesLoadFailed =>
-      'आपकी सहेजी गई खोजें लोड नहीं हो सकीं। फिर कोशिश करें';
+  String get savedSearchesLoadFailed => 'आपकी सहेजी गई खोजें लोड नहीं हो सकीं। फिर कोशिश करें';
 
   @override
   String get savedSearchAlerts => 'सूचनाएँ';
@@ -2677,8 +2594,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get savedSearchAlertsFailed =>
-      'सूचनाएँ बदली नहीं जा सकीं। फिर कोशिश करें';
+  String get savedSearchAlertsFailed => 'सूचनाएँ बदली नहीं जा सकीं। फिर कोशिश करें';
 
   @override
   String savedSearchDeleteLabel(String name) {
@@ -2692,8 +2608,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get savedSearchUndo => 'पूर्ववत करें';
 
   @override
-  String get savedSearchDeleteFailed =>
-      'सहेजी गई खोज हटाई नहीं जा सकी। उसे वापस रख दिया गया';
+  String get savedSearchDeleteFailed => 'सहेजी गई खोज हटाई नहीं जा सकी। उसे वापस रख दिया गया';
 
   @override
   String get savedSearchInvalid => 'खोज की शर्तें अब मान्य नहीं हैं';
@@ -2707,8 +2622,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get savedSearchSave => 'खोज सहेजें';
 
   @override
-  String get savedSearchSaved =>
-      'खोज सहेज ली गई। नई वस्तुओं की रोज़ाना सूचना मिलेगी';
+  String get savedSearchSaved => 'खोज सहेज ली गई। नई वस्तुओं की रोज़ाना सूचना मिलेगी';
 
   @override
   String get savedSearchAlreadySaved => 'पहले से सहेजी हुई है';
@@ -2719,12 +2633,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get savedSearchLimitUnknown =>
-      'आप सहेजी गई खोजों की अधिकतम संख्या तक पहुँच चुके हैं';
+  String get savedSearchLimitUnknown => 'आप सहेजी गई खोजों की अधिकतम संख्या तक पहुँच चुके हैं';
 
   @override
-  String get savedSearchSaveFailed =>
-      'यह खोज सहेजी नहीं जा सकी। फिर कोशिश करें';
+  String get savedSearchSaveFailed => 'यह खोज सहेजी नहीं जा सकी। फिर कोशिश करें';
 
   @override
   String get savedSearchNotFound => 'यह सहेजी गई खोज अब मौजूद नहीं है';
@@ -2809,12 +2721,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'किसी लिस्टिंग को यहाँ रखने के लिए उसके दिल के निशान पर टैप करें।';
 
   @override
-  String get savedItemsLoadFailed =>
-      'आपके सहेजे हुए आइटम लोड नहीं हो सके। फिर कोशिश करें';
+  String get savedItemsLoadFailed => 'आपके सहेजे हुए आइटम लोड नहीं हो सके। फिर कोशिश करें';
 
   @override
-  String get savedItemsLoadMoreFailed =>
-      'और आइटम लोड नहीं हो सके। फिर कोशिश करें';
+  String get savedItemsLoadMoreFailed => 'और आइटम लोड नहीं हो सके। फिर कोशिश करें';
 
   @override
   String get savedItemNoLongerAvailable => 'अब उपलब्ध नहीं है';
@@ -2826,15 +2736,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get savedItemRemove => 'सहेजे हुए से हटाएँ';
 
   @override
-  String get savedItemRemoveFailed =>
-      'यह आइटम हटाया नहीं जा सका। फिर कोशिश करें';
+  String get savedItemRemoveFailed => 'यह आइटम हटाया नहीं जा सका। फिर कोशिश करें';
 
   @override
   String get savedItemSave => 'लिस्टिंग सहेजें';
 
   @override
-  String get savedItemSaveFailed =>
-      'आपके सहेजे हुए आइटम अपडेट नहीं हो सके। फिर कोशिश करें';
+  String get savedItemSaveFailed => 'आपके सहेजे हुए आइटम अपडेट नहीं हो सके। फिर कोशिश करें';
 
   @override
   String savedItemLimit(int count) {
@@ -2862,12 +2770,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'जिन्हें आप ब्लॉक करते हैं वे आपसे संपर्क नहीं कर सकते, और आप भी उनसे संपर्क नहीं कर सकते।';
 
   @override
-  String get blockedUsersLoadFailed =>
-      'ब्लॉक किए गए उपयोगकर्ता लोड नहीं हो सके। दोबारा कोशिश करें';
+  String get blockedUsersLoadFailed => 'ब्लॉक किए गए उपयोगकर्ता लोड नहीं हो सके। दोबारा कोशिश करें';
 
   @override
-  String get blockedUsersLoadMoreFailed =>
-      'और उपयोगकर्ता लोड नहीं हो सके। दोबारा कोशिश करें';
+  String get blockedUsersLoadMoreFailed => 'और उपयोगकर्ता लोड नहीं हो सके। दोबारा कोशिश करें';
 
   @override
   String get blockedUserUnblock => 'अनब्लॉक करें';
@@ -2907,8 +2813,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get blockUserDone => 'उपयोगकर्ता ब्लॉक हो गया';
 
   @override
-  String get blockUserFailed =>
-      'उपयोगकर्ता को ब्लॉक नहीं किया जा सका। दोबारा कोशिश करें';
+  String get blockUserFailed => 'उपयोगकर्ता को ब्लॉक नहीं किया जा सका। दोबारा कोशिश करें';
 
   @override
   String get reportSheetTitle => 'इस उपयोगकर्ता की रिपोर्ट करें';
@@ -2954,12 +2859,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reportFailed => 'आपकी रिपोर्ट नहीं भेजी जा सकी। दोबारा कोशिश करें';
 
   @override
-  String get reportRateLimited =>
-      'आज की रिपोर्ट सीमा पूरी हो गई है। कल दोबारा कोशिश करें';
+  String get reportRateLimited => 'आज की रिपोर्ट सीमा पूरी हो गई है। कल दोबारा कोशिश करें';
 
   @override
-  String get reportTargetMissing =>
-      'हम वह नहीं ढूँढ पाए जिसकी आप रिपोर्ट करना चाहते थे';
+  String get reportTargetMissing => 'हम वह नहीं ढूँढ पाए जिसकी आप रिपोर्ट करना चाहते थे';
 
   @override
   String get chatsTitle => 'संदेश';
@@ -2989,12 +2892,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatsNoResults => 'आपकी खोज से कोई बातचीत मेल नहीं खाती';
 
   @override
-  String get chatsLoadFailed =>
-      'आपकी बातचीत लोड नहीं हो सकी। दोबारा कोशिश करें';
+  String get chatsLoadFailed => 'आपकी बातचीत लोड नहीं हो सकी। दोबारा कोशिश करें';
 
   @override
-  String get chatsLoadMoreFailed =>
-      'और बातचीत लोड नहीं हो सकी। दोबारा कोशिश करें';
+  String get chatsLoadMoreFailed => 'और बातचीत लोड नहीं हो सकी। दोबारा कोशिश करें';
 
   @override
   String get chatTagBuying => 'खरीद';
@@ -3047,8 +2948,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatPreviewNone => 'अभी कोई संदेश नहीं';
 
   @override
-  String get chatThreadLoadFailed =>
-      'यह बातचीत लोड नहीं हो सकी। दोबारा कोशिश करें';
+  String get chatThreadLoadFailed => 'यह बातचीत लोड नहीं हो सकी। दोबारा कोशिश करें';
 
   @override
   String get chatThreadEmpty => 'बातचीत शुरू करने के लिए नमस्ते कहें';
@@ -3130,8 +3030,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get callConnectionLost =>
-      'कनेक्शन टूट गया। कॉल समाप्त करें और फिर कोशिश करें।';
+  String get callConnectionLost => 'कनेक्शन टूट गया। कॉल समाप्त करें और फिर कोशिश करें।';
 
   @override
   String get callQualityExcellent => 'बहुत अच्छा कनेक्शन';
@@ -3201,12 +3100,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get callClose => 'बंद करें';
 
   @override
-  String get callErrorMicrophone =>
-      'कॉल के लिए माइक्रोफ़ोन की अनुमति ज़रूरी है';
+  String get callErrorMicrophone => 'कॉल के लिए माइक्रोफ़ोन की अनुमति ज़रूरी है';
 
   @override
-  String get callErrorCamera =>
-      'वीडियो कॉल के लिए कैमरा और माइक्रोफ़ोन की अनुमति ज़रूरी है';
+  String get callErrorCamera => 'वीडियो कॉल के लिए कैमरा और माइक्रोफ़ोन की अनुमति ज़रूरी है';
 
   @override
   String get callOpenSettings => 'सेटिंग्स खोलें';
@@ -3218,15 +3115,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get callErrorJoin => 'हम कॉल नहीं जोड़ सके। कृपया फिर कोशिश करें।';
 
   @override
-  String get callErrorUnavailable =>
-      'कॉल अभी उपलब्ध नहीं हैं। कृपया बाद में कोशिश करें।';
+  String get callErrorUnavailable => 'कॉल अभी उपलब्ध नहीं हैं। कृपया बाद में कोशिश करें।';
 
   @override
   String get callErrorInProgress => 'आप पहले से एक कॉल पर हैं';
 
   @override
-  String get callErrorBusy =>
-      'विक्रेता दूसरी कॉल पर हैं। कृपया थोड़ी देर में कोशिश करें।';
+  String get callErrorBusy => 'विक्रेता दूसरी कॉल पर हैं। कृपया थोड़ी देर में कोशिश करें।';
 
   @override
   String callSummaryCompleted(String kind, String time) {
@@ -3283,8 +3178,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatSafetyBannerDismiss => 'सुरक्षा सुझाव हटाएँ';
 
   @override
-  String get chatSafetyTip =>
-      'आपकी सुरक्षा के लिए बातचीत और भुगतान JustQlic पर ही रखें।';
+  String get chatSafetyTip => 'आपकी सुरक्षा के लिए बातचीत और भुगतान JustQlic पर ही रखें।';
 
   @override
   String get chatMenuReportConversation => 'बातचीत की रिपोर्ट करें';
@@ -3363,8 +3257,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatLoadOlder => 'पहले के संदेश लोड करें';
 
   @override
-  String get chatLoadOlderFailed =>
-      'पहले के संदेश लोड नहीं हो सके। दोबारा कोशिश करें';
+  String get chatLoadOlderFailed => 'पहले के संदेश लोड नहीं हो सके। दोबारा कोशिश करें';
 
   @override
   String get chatReadOnlyBlocked => 'आप इस बातचीत में संदेश नहीं भेज सकते।';
@@ -3374,12 +3267,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह व्यक्ति अभी उपलब्ध नहीं है, इसलिए आप संदेश नहीं भेज सकते।';
 
   @override
-  String get chatReadOnlyListingRemoved =>
-      'यह लिस्टिंग हटा दी गई है, इसलिए बातचीत बंद है।';
+  String get chatReadOnlyListingRemoved => 'यह लिस्टिंग हटा दी गई है, इसलिए बातचीत बंद है।';
 
   @override
-  String get chatPhotoDenied =>
-      'फ़ोटो साझा करने के लिए सेटिंग्स में कैमरा या फ़ोटो की अनुमति दें';
+  String get chatPhotoDenied => 'फ़ोटो साझा करने के लिए सेटिंग्स में कैमरा या फ़ोटो की अनुमति दें';
 
   @override
   String chatErrorTooLong(int max) {
@@ -3390,8 +3281,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatErrorEmpty => 'भेजने से पहले संदेश लिखें';
 
   @override
-  String get chatErrorRateLimited =>
-      'आप बहुत तेज़ी से संदेश भेज रहे हैं। थोड़ा रुकें';
+  String get chatErrorRateLimited => 'आप बहुत तेज़ी से संदेश भेज रहे हैं। थोड़ा रुकें';
 
   @override
   String get chatErrorBlocked => 'आप इस विक्रेता से संपर्क नहीं कर सकते';
@@ -3408,8 +3298,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatErrorImageInvalid => 'यह चित्र भेजा नहीं जा सकता';
 
   @override
-  String get chatErrorOverrideLimit =>
-      'आज के लिए आपकी सभी अनुमतियाँ खत्म हो गई हैं';
+  String get chatErrorOverrideLimit => 'आज के लिए आपकी सभी अनुमतियाँ खत्म हो गई हैं';
 
   @override
   String get chatErrorAgreementOutdated =>
@@ -3448,12 +3337,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatAgreementAgree => 'मैं सहमत हूँ, भेजें';
 
   @override
-  String get contactLoginRequired =>
-      'विक्रेता से संपर्क करने के लिए कृपया लॉगिन करें';
+  String get contactLoginRequired => 'विक्रेता से संपर्क करने के लिए कृपया लॉगिन करें';
 
   @override
-  String get contactRateLimited =>
-      'संपर्क के बहुत अधिक प्रयास। बाद में दोबारा कोशिश करें';
+  String get contactRateLimited => 'संपर्क के बहुत अधिक प्रयास। बाद में दोबारा कोशिश करें';
 
   @override
   String get contactSellerUnavailable => 'विक्रेता अभी उपलब्ध नहीं है';
@@ -3465,8 +3352,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get contactOwnListing => 'यह आपकी अपनी लिस्टिंग है';
 
   @override
-  String get contactAccountNotActive =>
-      'विक्रेताओं से संपर्क करने के लिए अपना पंजीकरण पूरा करें';
+  String get contactAccountNotActive => 'विक्रेताओं से संपर्क करने के लिए अपना पंजीकरण पूरा करें';
 
   @override
   String get contactOpenChat => 'चैट';
@@ -3539,8 +3425,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get offerLowTitle => 'मांगी गई कीमत से बहुत कम';
 
   @override
-  String get offerLowBody =>
-      'आपका ऑफ़र मांगी गई कीमत से काफ़ी कम है। फिर भी भेजें?';
+  String get offerLowBody => 'आपका ऑफ़र मांगी गई कीमत से काफ़ी कम है। फिर भी भेजें?';
 
   @override
   String get offerLowConfirm => 'फिर भी भेजें';
@@ -3591,8 +3476,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get negotiationCancelTitle => 'अपना ऑफ़र रद्द करें?';
 
   @override
-  String get negotiationCancelBody =>
-      'आप बाद में नया ऑफ़र दे सकते हैं। तय कीमत मुक्त हो जाएगी।';
+  String get negotiationCancelBody => 'आप बाद में नया ऑफ़र दे सकते हैं। तय कीमत मुक्त हो जाएगी।';
 
   @override
   String get negotiationKeep => 'रखें';
@@ -3702,39 +3586,31 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get negotiationErrorMax =>
-      'बातचीत के प्रयासों की अधिकतम सीमा पूरी हो गई';
+  String get negotiationErrorMax => 'बातचीत के प्रयासों की अधिकतम सीमा पूरी हो गई';
 
   @override
-  String get negotiationErrorMaxSeller =>
-      'बातचीत के राउंड की अधिकतम सीमा पूरी हो गई';
+  String get negotiationErrorMaxSeller => 'बातचीत के राउंड की अधिकतम सीमा पूरी हो गई';
 
   @override
   String get negotiationErrorExpired => 'यह बातचीत समाप्त हो चुकी है';
 
   @override
-  String get negotiationErrorNotNegotiable =>
-      'इस लिस्टिंग पर ऑफ़र स्वीकार नहीं किए जाते';
+  String get negotiationErrorNotNegotiable => 'इस लिस्टिंग पर ऑफ़र स्वीकार नहीं किए जाते';
 
   @override
-  String get negotiationErrorExists =>
-      'इस लिस्टिंग पर आपकी बातचीत पहले से खुली है';
+  String get negotiationErrorExists => 'इस लिस्टिंग पर आपकी बातचीत पहले से खुली है';
 
   @override
-  String get negotiationErrorCooldown =>
-      'आप इस वस्तु पर कुछ समय बाद नया ऑफ़र दे सकते हैं';
+  String get negotiationErrorCooldown => 'आप इस वस्तु पर कुछ समय बाद नया ऑफ़र दे सकते हैं';
 
   @override
-  String get negotiationErrorTooMany =>
-      'आपकी बहुत सी बातचीत खुली हैं। पहले कोई पूरी या रद्द करें';
+  String get negotiationErrorTooMany => 'आपकी बहुत सी बातचीत खुली हैं। पहले कोई पूरी या रद्द करें';
 
   @override
-  String get negotiationErrorNotCurrent =>
-      'यह ऑफ़र बदल गया है। नवीनतम दिखाया गया है';
+  String get negotiationErrorNotCurrent => 'यह ऑफ़र बदल गया है। नवीनतम दिखाया गया है';
 
   @override
-  String get negotiationErrorReserved =>
-      'यह वस्तु अभी किसी अन्य खरीदार के लिए आरक्षित है';
+  String get negotiationErrorReserved => 'यह वस्तु अभी किसी अन्य खरीदार के लिए आरक्षित है';
 
   @override
   String get negotiationErrorUnavailable => 'यह वस्तु अब उपलब्ध नहीं है';
@@ -3744,12 +3620,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस वस्तु के लिए एक कीमत पहले ही स्वीकार हो चुकी है';
 
   @override
-  String get negotiationErrorAadhaar =>
-      'ऑफ़र देने के लिए आधार सत्यापन पूरा करें';
+  String get negotiationErrorAadhaar => 'ऑफ़र देने के लिए आधार सत्यापन पूरा करें';
 
   @override
-  String get negotiationErrorRateLimited =>
-      'बहुत ज़्यादा ऑफ़र। एक मिनट बाद कोशिश करें';
+  String get negotiationErrorRateLimited => 'बहुत ज़्यादा ऑफ़र। एक मिनट बाद कोशिश करें';
 
   @override
   String get listingViewReserved => 'अभी आरक्षित';
@@ -3905,15 +3779,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get offersEmptyTitle => 'यहाँ कोई ऑफ़र नहीं है';
 
   @override
-  String get offersEmptyReceivedHint =>
-      'जब खरीदार आपकी वस्तुओं पर ऑफ़र देंगे, वे यहाँ दिखेंगे।';
+  String get offersEmptyReceivedHint => 'जब खरीदार आपकी वस्तुओं पर ऑफ़र देंगे, वे यहाँ दिखेंगे।';
 
   @override
   String get offersEmptySentHint => 'आपके द्वारा दिए गए ऑफ़र यहाँ दिखेंगे।';
 
   @override
-  String get offersLoadFailed =>
-      'ऑफ़र लोड नहीं हो सके। दोबारा कोशिश के लिए नीचे खींचें।';
+  String get offersLoadFailed => 'ऑफ़र लोड नहीं हो सके। दोबारा कोशिश के लिए नीचे खींचें।';
 
   @override
   String get offersLoadMore => 'और लोड करें';
@@ -3983,8 +3855,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'खरीदार को बता दिया गया है और वह अब चेकआउट कर सकता है।';
 
   @override
-  String get negotiationRoundCap =>
-      'यह आख़िरी दौर है। आप सिर्फ़ स्वीकार या अस्वीकार कर सकते हैं।';
+  String get negotiationRoundCap => 'यह आख़िरी दौर है। आप सिर्फ़ स्वीकार या अस्वीकार कर सकते हैं।';
 
   @override
   String get negotiationErrorOfferExpired => 'यह ऑफ़र समाप्त हो चुका है';
@@ -4016,8 +3887,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get buyNowErrorDisabled => 'विक्रेता इस वस्तु के लिए मोलभाव चाहता है';
 
   @override
-  String get buyNowErrorNotApplicable =>
-      'संपत्ति के लिए अभी खरीदें उपलब्ध नहीं है';
+  String get buyNowErrorNotApplicable => 'संपत्ति के लिए अभी खरीदें उपलब्ध नहीं है';
 
   @override
   String get buyNowErrorCheckoutUnavailable =>
@@ -4028,8 +3898,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी खरीदें के बहुत ज़्यादा प्रयास हुए। कुछ देर बाद कोशिश करें';
 
   @override
-  String get buyNowReserved =>
-      'वस्तु आपके लिए आरक्षित है। चेकआउट जल्द आ रहा है';
+  String get buyNowReserved => 'वस्तु आपके लिए आरक्षित है। चेकआउट जल्द आ रहा है';
 
   @override
   String reservationTimeLeft(String time) {
@@ -4158,8 +4027,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartViewCart => 'कार्ट देखें';
 
   @override
-  String get cartAddedAfterReserve =>
-      'आपके लिए रिज़र्व किया गया और कार्ट में जोड़ा गया';
+  String get cartAddedAfterReserve => 'आपके लिए रिज़र्व किया गया और कार्ट में जोड़ा गया';
 
   @override
   String get cartProblemUnavailable => 'अब उपलब्ध नहीं';
@@ -4168,12 +4036,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartProblemPriceChanged => 'कीमत बदल गई है। कृपया देखें';
 
   @override
-  String get cartProblemExpired =>
-      'कार्ट का आइटम समाप्त हो गया। कृपया फिर से जोड़ें';
+  String get cartProblemExpired => 'कार्ट का आइटम समाप्त हो गया। कृपया फिर से जोड़ें';
 
   @override
-  String get cartProblemAcceptanceExpired =>
-      'कीमत की स्वीकृति समाप्त हो गई। नया ऑफ़र करें';
+  String get cartProblemAcceptanceExpired => 'कीमत की स्वीकृति समाप्त हो गई। नया ऑफ़र करें';
 
   @override
   String cartLineLabel(
@@ -4191,8 +4057,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get cartErrorMaxGeneric =>
-      'कार्ट की सीमा पूरी हो गई। नया जोड़ने के लिए एक आइटम हटाएँ';
+  String get cartErrorMaxGeneric => 'कार्ट की सीमा पूरी हो गई। नया जोड़ने के लिए एक आइटम हटाएँ';
 
   @override
   String get cartErrorNotAccepted =>
@@ -4208,8 +4073,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartErrorNotInCart => 'यह आइटम आपके कार्ट में नहीं है';
 
   @override
-  String get cartErrorUnavailableYet =>
-      'कार्ट अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें';
+  String get cartErrorUnavailableYet => 'कार्ट अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें';
 
   @override
   String get pushPromptTitle => 'संदेश और ऑफ़र की जानकारी पाएँ';
@@ -4228,8 +4092,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pushOffTitle => 'इस फ़ोन पर सूचनाएँ बंद हैं';
 
   @override
-  String get pushOffBody =>
-      'संदेश और ऑफ़र की जानकारी पाने के लिए इन्हें सेटिंग में चालू करें।';
+  String get pushOffBody => 'संदेश और ऑफ़र की जानकारी पाने के लिए इन्हें सेटिंग में चालू करें।';
 
   @override
   String get pushOffAction => 'सेटिंग खोलें';
@@ -4273,8 +4136,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartDeliveryAddAddress => 'नया पता जोड़ें';
 
   @override
-  String get cartDeliveryNoAddress =>
-      'शिपिंग शुल्क और तारीख देखने के लिए पता जोड़ें';
+  String get cartDeliveryNoAddress => 'शिपिंग शुल्क और तारीख देखने के लिए पता जोड़ें';
 
   @override
   String cartDeliveryCost(String cost) {
@@ -4287,23 +4149,19 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get cartDeliveryExceedsPrice =>
-      'शिपिंग शुल्क इस वस्तु की कीमत से ज़्यादा है';
+  String get cartDeliveryExceedsPrice => 'शिपिंग शुल्क इस वस्तु की कीमत से ज़्यादा है';
 
   @override
   String get cartDeliveryPricing => 'शिपिंग शुल्क निकाला जा रहा है…';
 
   @override
-  String get cartDeliveryPriceFailed =>
-      'हम शिपिंग शुल्क नहीं निकाल सके। कृपया फिर कोशिश करें';
+  String get cartDeliveryPriceFailed => 'हम शिपिंग शुल्क नहीं निकाल सके। कृपया फिर कोशिश करें';
 
   @override
-  String get cartDeliveryUnavailableReason =>
-      'विक्रेता आपके स्थान पर डिलीवरी नहीं करता';
+  String get cartDeliveryUnavailableReason => 'विक्रेता आपके स्थान पर डिलीवरी नहीं करता';
 
   @override
-  String get cartPickupUnavailableReason =>
-      'इस वस्तु के लिए खुद लेने की सुविधा उपलब्ध नहीं है';
+  String get cartPickupUnavailableReason => 'इस वस्तु के लिए खुद लेने की सुविधा उपलब्ध नहीं है';
 
   @override
   String get cartPickupHeading => 'पिकअप का स्थान';
@@ -4324,19 +4182,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartPayNow => 'अभी भुगतान करें';
 
   @override
-  String get cartPayNowHint =>
-      'वस्तु मिलने की पुष्टि तक एस्क्रो में सुरक्षित रहेगा';
+  String get cartPayNowHint => 'वस्तु मिलने की पुष्टि तक एस्क्रो में सुरक्षित रहेगा';
 
   @override
   String get cartPayAtPickup => 'पिकअप पर भुगतान';
 
   @override
-  String get cartPayAtPickupHint =>
-      'वस्तु लेते समय विक्रेता को सीधे भुगतान करें';
+  String get cartPayAtPickupHint => 'वस्तु लेते समय विक्रेता को सीधे भुगतान करें';
 
   @override
-  String get cartPayAtPickupBanner =>
-      'पिकअप पर भुगतान एस्क्रो से सुरक्षित नहीं है';
+  String get cartPayAtPickupBanner => 'पिकअप पर भुगतान एस्क्रो से सुरक्षित नहीं है';
 
   @override
   String get cartTermsDelivery =>
@@ -4366,8 +4221,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartErrorNoDelivery => 'विक्रेता आपके स्थान पर डिलीवरी नहीं करता';
 
   @override
-  String get cartErrorNoPickup =>
-      'इस वस्तु के लिए खुद लेने की सुविधा उपलब्ध नहीं है';
+  String get cartErrorNoPickup => 'इस वस्तु के लिए खुद लेने की सुविधा उपलब्ध नहीं है';
 
   @override
   String get cartErrorInvalidAddress => 'कृपया डिलीवरी का पूरा पता दर्ज करें';
@@ -4378,8 +4232,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get cartErrorShippingChangedGeneric =>
-      'शिपिंग शुल्क बदल गया है। कृपया देख लें';
+  String get cartErrorShippingChangedGeneric => 'शिपिंग शुल्क बदल गया है। कृपया देख लें';
 
   @override
   String get cartDeliveryCouriersHeading => 'कोई कूरियर चुनें';
@@ -4412,16 +4265,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get cartDeliveryNotAvailableItem =>
-      'इस वस्तु की डिलीवरी उपलब्ध नहीं है';
+  String get cartDeliveryNotAvailableItem => 'इस वस्तु की डिलीवरी उपलब्ध नहीं है';
 
   @override
   String get cartDeliveryNotAvailablePin =>
       'इस पिनकोड पर डिलीवरी उपलब्ध नहीं है। कोई दूसरा पता आज़माएँ';
 
   @override
-  String get cartErrorCourierGone =>
-      'यह कूरियर अब उपलब्ध नहीं है। कृपया दूसरा चुनें';
+  String get cartErrorCourierGone => 'यह कूरियर अब उपलब्ध नहीं है। कृपया दूसरा चुनें';
 
   @override
   String get itemPackageHeading => 'पैक की गई वस्तु का आकार और वज़न';
@@ -4449,8 +4300,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get itemPackageSizeInvalid => 'हर तरफ़ 1 से 150 सेमी के बीच लिखें';
 
   @override
-  String get itemPackageRequired =>
-      'अपनी वस्तु का पैक किया हुआ वज़न और आकार लिखें';
+  String get itemPackageRequired => 'अपनी वस्तु का पैक किया हुआ वज़न और आकार लिखें';
 
   @override
   String get cartAddressTitle => 'नया पता';
@@ -4489,8 +4339,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartAddressSaved => 'पता सहेजा गया';
 
   @override
-  String get cartAddressSaveFailed =>
-      'हम पता नहीं सहेज सके। कृपया फिर कोशिश करें';
+  String get cartAddressSaveFailed => 'हम पता नहीं सहेज सके। कृपया फिर कोशिश करें';
 
   @override
   String get cartAddressFirstIsDefault =>
@@ -4559,8 +4408,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह पता आपके कार्ट की किसी वस्तु या किसी लिस्टिंग में इस्तेमाल हो रहा है। पहले उसे वहाँ से हटाएँ';
 
   @override
-  String get addressErrorLimit =>
-      'आप अधिकतम 10 पते सहेज सकते हैं। नया जोड़ने के लिए एक हटाएँ';
+  String get addressErrorLimit => 'आप अधिकतम 10 पते सहेज सकते हैं। नया जोड़ने के लिए एक हटाएँ';
 
   @override
   String get addressActionFailed => 'कुछ गलत हो गया। कृपया फिर कोशिश करें';
@@ -4680,8 +4528,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sellerOrdersPickupDetailsHint => 'खरीदार इसी पते से सामान लेगा';
 
   @override
-  String get sellerOrdersEmpty =>
-      'अभी कोई ऑर्डर नहीं आया है। आपकी लिस्टिंग के ऑर्डर यहाँ दिखेंगे';
+  String get sellerOrdersEmpty => 'अभी कोई ऑर्डर नहीं आया है। आपकी लिस्टिंग के ऑर्डर यहाँ दिखेंगे';
 
   @override
   String sellerOrdersShowingAll(int count) {
@@ -4693,8 +4540,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपके ऑर्डर लोड नहीं हो सके। नीचे खींचें या फिर से कोशिश करें पर टैप करें';
 
   @override
-  String get sellerOrdersActionNotAllowed =>
-      'यह ऑर्डर अगले चरण में जा चुका है। रीफ़्रेश हो रहा है';
+  String get sellerOrdersActionNotAllowed => 'यह ऑर्डर अगले चरण में जा चुका है। रीफ़्रेश हो रहा है';
 
   @override
   String get sellerOrdersNotFound => 'यह ऑर्डर अब उपलब्ध नहीं है';
@@ -4783,8 +4629,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get packingUploading => 'फ़ोटो अपलोड हो रही है';
 
   @override
-  String get packingRetryUpload =>
-      'अपलोड नहीं हुई। फिर से कोशिश करने के लिए टैप करें';
+  String get packingRetryUpload => 'अपलोड नहीं हुई। फिर से कोशिश करने के लिए टैप करें';
 
   @override
   String get packingTakePhoto => 'फ़ोटो लें';
@@ -4796,8 +4641,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get packingSizeTitle => 'पैक किया गया आकार और वज़न';
 
   @override
-  String get packingSizeHint =>
-      'कूरियर बुक करने के लिए। सामान को पैक होने के बाद नापें';
+  String get packingSizeHint => 'कूरियर बुक करने के लिए। सामान को पैक होने के बाद नापें';
 
   @override
   String get packingWeight => 'वज़न (कि.ग्रा.)';
@@ -4812,12 +4656,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get packingHeight => 'ऊँचाई (से.मी.)';
 
   @override
-  String get packingWeightInvalid =>
-      'पैक किया गया वज़न 0.05 से 30 कि.ग्रा. के बीच डालें';
+  String get packingWeightInvalid => 'पैक किया गया वज़न 0.05 से 30 कि.ग्रा. के बीच डालें';
 
   @override
-  String get packingSideInvalid =>
-      'हर तरफ़ की माप 1 से 150 से.मी. के बीच डालें';
+  String get packingSideInvalid => 'हर तरफ़ की माप 1 से 150 से.मी. के बीच डालें';
 
   @override
   String packingEscrow(String amount) {
@@ -4845,31 +4687,25 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get packingErrorImageRequired =>
-      'पिकअप शेड्यूल करने से पहले पैकेज की फ़ोटो अपलोड करें';
+  String get packingErrorImageRequired => 'पिकअप शेड्यूल करने से पहले पैकेज की फ़ोटो अपलोड करें';
 
   @override
-  String get packingErrorUploadFailed =>
-      'फ़ोटो अपलोड नहीं हुईं। फिर से कोशिश करें';
+  String get packingErrorUploadFailed => 'फ़ोटो अपलोड नहीं हुईं। फिर से कोशिश करें';
 
   @override
-  String get packingErrorQualityLow =>
-      'फ़ोटो साफ़ नहीं है। ज़्यादा साफ़ फ़ोटो अपलोड करें';
+  String get packingErrorQualityLow => 'फ़ोटो साफ़ नहीं है। ज़्यादा साफ़ फ़ोटो अपलोड करें';
 
   @override
   String get packingErrorLimit => 'यहाँ और फ़ोटो नहीं जोड़ी जा सकतीं';
 
   @override
-  String get packingErrorPhotoInvalid =>
-      'यह फ़ोटो इस्तेमाल नहीं हो सकती। दूसरी चुनें';
+  String get packingErrorPhotoInvalid => 'यह फ़ोटो इस्तेमाल नहीं हो सकती। दूसरी चुनें';
 
   @override
-  String get packingPhotoDenied =>
-      'फ़ोटो जोड़ने के लिए सेटिंग्स में कैमरा या फ़ोटो की अनुमति दें';
+  String get packingPhotoDenied => 'फ़ोटो जोड़ने के लिए सेटिंग्स में कैमरा या फ़ोटो की अनुमति दें';
 
   @override
-  String get packingLoadFailed =>
-      'यह ऑर्डर लोड नहीं हो सका। फिर से कोशिश करें पर टैप करें';
+  String get packingLoadFailed => 'यह ऑर्डर लोड नहीं हो सका। फिर से कोशिश करें पर टैप करें';
 
   @override
   String get packingDone => 'प्रमाण अपलोड हो गया। अब पिकअप शेड्यूल करें';

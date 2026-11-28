@@ -136,7 +136,8 @@ void main() {
       expect(offer.couriers[3].etaDate, isNull);
     });
 
-    test('an offer without a list has no couriers, and a courier without a name reads as empty', () {
+    test('an offer without a list has no couriers, and a courier without a name reads as empty',
+        () {
       expect(optionsOf(cost: 60).delivery.couriers, isEmpty);
       expect(
         CourierQuote.fromJson({'courierId': null, 'cost': 40}),
