@@ -84,17 +84,14 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hi'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi')];
 
   /// No description provided for @appName.
   ///
@@ -6682,13 +6679,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name}, {item}. Offered {offered} of {asking}. {ago}'**
-  String offersCardLabel(
-    String name,
-    String item,
-    String offered,
-    String asking,
-    String ago,
-  );
+  String offersCardLabel(String name, String item, String offered, String asking, String ago);
 
   /// No description provided for @negotiationAcceptTitle.
   ///
@@ -7024,12 +7015,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{title}, {price}, {status}, from {seller}'**
-  String cartLineLabel(
-    String title,
-    String price,
-    String status,
-    String seller,
-  );
+  String cartLineLabel(String title, String price, String status, String seller);
 
   /// No description provided for @cartErrorMax.
   ///

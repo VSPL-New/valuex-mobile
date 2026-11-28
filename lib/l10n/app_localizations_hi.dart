@@ -2922,12 +2922,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String chatRowLabel(
-    String name,
-    String listing,
-    String preview,
-    String time,
-  ) {
+  String chatRowLabel(String name, String listing, String preview, String time) {
     return '$name, $listing के बारे में। $preview। $time';
   }
 
@@ -3826,13 +3821,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String offersCardLabel(
-    String name,
-    String item,
-    String offered,
-    String asking,
-    String ago,
-  ) {
+  String offersCardLabel(String name, String item, String offered, String asking, String ago) {
     return '$name, $item। $asking में से $offered का ऑफ़र। $ago';
   }
 
@@ -4042,12 +4031,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cartProblemAcceptanceExpired => 'कीमत की स्वीकृति समाप्त हो गई। नया ऑफ़र करें';
 
   @override
-  String cartLineLabel(
-    String title,
-    String price,
-    String status,
-    String seller,
-  ) {
+  String cartLineLabel(String title, String price, String status, String seller) {
     return '$title, $price, $status, विक्रेता $seller';
   }
 
