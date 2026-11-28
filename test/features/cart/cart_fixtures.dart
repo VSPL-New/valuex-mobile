@@ -112,6 +112,8 @@ Map<String, dynamic> deliveryJson({
   String? eta,
   String? payment,
   String? warning,
+  String? courierId,
+  String? courierName,
 }) =>
     {
       'mode': mode,
@@ -120,14 +122,36 @@ Map<String, dynamic> deliveryJson({
       'shippingEta': eta,
       'paymentOption': payment,
       'warning': warning,
+      'courierId': courierId,
+      'courierName': courierName,
+    };
+
+/// One courier of the list the server sends with a priced delivery option (US-122).
+Map<String, dynamic> courierJson(
+  String id,
+  String name,
+  Object cost,
+  String? eta, {
+  bool cheapest = false,
+  bool fastest = false,
+}) =>
+    {
+      'courierId': id,
+      'name': name,
+      'cost': cost,
+      'etaDate': eta,
+      'cheapest': cheapest,
+      'fastest': fastest,
     };
 
 Map<String, dynamic> optionsJson({
   String itemId = 'i1',
   bool delivery = true,
+  String? deliveryReason,
   Object? cost,
   String? eta,
   String? warning,
+  List<Map<String, dynamic>>? couriers,
   bool pickup = true,
   Map<String, dynamic>? place = const {
     'line1': '4 FC Road',
@@ -140,11 +164,12 @@ Map<String, dynamic> optionsJson({
       'itemId': itemId,
       'delivery': {
         'available': delivery,
-        'reason': delivery ? null : 'ERROR_NO_DELIVERY_AVAILABLE',
+        'reason': delivery ? null : (deliveryReason ?? 'ERROR_NO_DELIVERY_AVAILABLE'),
         'cost': cost,
         'etaDate': eta,
         'courierName': cost == null ? null : 'Standard delivery',
         'warning': warning,
+        if (couriers != null) 'couriers': couriers,
       },
       'selfPickup': {
         'available': pickup,
@@ -156,11 +181,21 @@ Map<String, dynamic> optionsJson({
 
 DeliveryOptions optionsOf({
   bool delivery = true,
+  String? deliveryReason,
   Object? cost,
   String? eta,
   String? warning,
+  List<Map<String, dynamic>>? couriers,
   bool pickup = true,
 }) =>
     DeliveryOptions.fromJson(
-      optionsJson(delivery: delivery, cost: cost, eta: eta, warning: warning, pickup: pickup),
+      optionsJson(
+        delivery: delivery,
+        deliveryReason: deliveryReason,
+        cost: cost,
+        eta: eta,
+        warning: warning,
+        couriers: couriers,
+        pickup: pickup,
+      ),
     );

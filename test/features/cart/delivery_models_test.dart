@@ -96,4 +96,95 @@ void main() {
       expect(const PickupPlace().text, isEmpty);
     });
   });
+
+  group('couriers (US-122)', () {
+    final couriers = [
+      courierJson('101', 'Delhivery', '60.00', '2026-11-27'),
+      courierJson('102', 'BlueDart', 90, '2026-11-25', fastest: true),
+      courierJson('103', 'Xpressbees', '75.00', '2026-11-25'),
+      courierJson('104', 'Ecom', 50, null, cheapest: true),
+    ];
+
+    List<String?> ids(List<CourierQuote> list) => [for (final c in list) c.courierId];
+
+    test('a choice keeps the courier the buyer picked', () {
+      final delivery = CartDelivery.fromJson(deliveryJson(
+        mode: 'DELIVERY',
+        addressId: 'a1',
+        cost: 60,
+        courierId: '101',
+        courierName: 'Delhivery',
+      ));
+
+      expect(delivery.courierId, '101');
+      expect(delivery.courierName, 'Delhivery');
+      expect(CartDelivery.fromJson(deliveryJson(mode: 'DELIVERY')).courierId, isNull);
+    });
+
+    test('reads the courier list with its labels and dates', () {
+      final offer = optionsOf(cost: '50.00', couriers: couriers).delivery;
+
+      expect(offer.couriers, hasLength(4));
+      final first = offer.couriers.first;
+      expect(first.courierId, '101');
+      expect(first.name, 'Delhivery');
+      expect(first.cost, 60);
+      expect(first.etaDate, DateTime(2026, 11, 27));
+      expect(first.cheapest, isFalse);
+      expect(offer.couriers[1].fastest, isTrue);
+      expect(offer.couriers[3].cheapest, isTrue);
+      expect(offer.couriers[3].etaDate, isNull);
+    });
+
+    test('an offer without a list has no couriers, and a courier without a name reads as empty', () {
+      expect(optionsOf(cost: 60).delivery.couriers, isEmpty);
+      expect(
+        CourierQuote.fromJson({'courierId': null, 'cost': 40}),
+        isA<CourierQuote>()
+            .having((c) => c.name, 'name', '')
+            .having((c) => c.courierId, 'id', isNull)
+            .having((c) => c.cheapest, 'cheapest', isFalse)
+            .having((c) => c.fastest, 'fastest', isFalse),
+      );
+    });
+
+    test('sorts by price, cheapest first', () {
+      final offer = optionsOf(cost: '50.00', couriers: couriers).delivery;
+
+      expect(ids(offer.sorted(CourierSort.price)), ['104', '101', '103', '102']);
+    });
+
+    test('sorts by speed, earliest day first, then price, and a missing day last', () {
+      final offer = optionsOf(cost: '50.00', couriers: couriers).delivery;
+
+      expect(ids(offer.sorted(CourierSort.speed)), ['103', '102', '101', '104']);
+    });
+
+    test('sorting does not change the list the server sent', () {
+      final offer = optionsOf(cost: '50.00', couriers: couriers).delivery;
+
+      offer.sorted(CourierSort.speed);
+
+      expect(ids(offer.couriers), ['101', '102', '103', '104']);
+    });
+
+    test('two couriers without a day keep price order when sorted by speed', () {
+      final offer = optionsOf(cost: 40, couriers: [
+        courierJson('1', 'A', 70, null),
+        courierJson('2', 'B', 40, null),
+      ]).delivery;
+
+      expect(ids(offer.sorted(CourierSort.speed)), ['2', '1']);
+    });
+
+    test('knows the two reasons delivery is refused', () {
+      final item = optionsOf(delivery: false, deliveryReason: DeliveryOffer.notAvailable);
+      final pin = optionsOf(delivery: false, deliveryReason: DeliveryOffer.pinNotServiceable);
+
+      expect(DeliveryOffer.notAvailable, 'ERROR_DELIVERY_NOT_AVAILABLE');
+      expect(DeliveryOffer.pinNotServiceable, 'ERROR_PIN_NOT_SERVICEABLE');
+      expect(item.delivery.reason, DeliveryOffer.notAvailable);
+      expect(pin.delivery.reason, DeliveryOffer.pinNotServiceable);
+    });
+  });
 }

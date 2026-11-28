@@ -53,13 +53,16 @@ class CartRepository {
 
   /// Saves how the buyer receives the line and returns the line as the cart shows it now. The app
   /// sends the shipping cost it showed ([expectedShippingCost]), never a price: the server prices
-  /// the delivery and refuses with `ERROR_SHIPPING_CHANGED` when the cost is no longer that.
+  /// the delivery and refuses with `ERROR_SHIPPING_CHANGED` when the cost is no longer that. With a
+  /// courier list the buyer's pick goes as [courierId]; the server refuses a courier that is gone with
+  /// `ERROR_COURIER_NOT_AVAILABLE`.
   Future<CartLine> chooseDelivery(
     String itemId, {
     required DeliveryMode mode,
     String? addressId,
     PaymentOption? paymentOption,
     num? expectedShippingCost,
+    String? courierId,
     required bool termsAccepted,
   }) =>
       _client.put<CartLine>(
@@ -69,6 +72,7 @@ class CartRepository {
           if (addressId != null) 'addressId': addressId,
           if (paymentOption != null) 'paymentOption': paymentOption.api,
           if (expectedShippingCost != null) 'expectedShippingCost': expectedShippingCost,
+          if (courierId != null) 'courierId': courierId,
           'termsAccepted': termsAccepted,
         },
         parse: (json) => CartLine.fromJson(json as Map<String, dynamic>),

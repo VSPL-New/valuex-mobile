@@ -34,6 +34,7 @@ Map<String, dynamic> schemaJson({
   String profile = 'PHONE',
   Map<String, dynamic>? common,
   List<String> intents = const [],
+  bool? deliveryEligible,
   required List<Map<String, dynamic>> fields,
 }) =>
     {
@@ -57,6 +58,7 @@ Map<String, dynamic> schemaJson({
             'priceDerived': false,
           },
       'transactionIntents': intents,
+      if (deliveryEligible != null) 'deliveryEligible': deliveryEligible,
       'fields': fields,
     };
 
@@ -96,6 +98,14 @@ final homeSchema = ListingSchema.fromJson(schemaJson(
       'key': 'transaction_intent',
       'values': ['RENT']
     }),
+  ],
+));
+
+/// A category a courier can carry: the form also asks for the packed weight and size (US-122).
+final deliverablePhoneSchema = ListingSchema.fromJson(schemaJson(
+  deliveryEligible: true,
+  fields: [
+    field('brand', 'TEXT', required: true, validation: {'maxLength': 10}),
   ],
 ));
 

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:valuex_mobile/features/listing/domain/category.dart';
+import 'package:valuex_mobile/features/listing/domain/existing_listing.dart';
 import 'package:valuex_mobile/features/listing/domain/listing_details.dart';
 import 'package:valuex_mobile/features/listing/domain/listing_schema.dart';
 
@@ -240,6 +241,105 @@ void main() {
       expect(home.containsKey('price'), isFalse);
       expect(home.containsKey('quantity'), isFalse);
       expect(home['negotiable'], isTrue);
+    });
+  });
+
+  group('packed weight and size (US-122)', () {
+    final packed = complete.copyWith(
+      attributes: {'brand': 'Sony'},
+      packageWeightKg: '1.5',
+      packageLengthCm: '30',
+      packageBreadthCm: '20.5',
+      packageHeightCm: '10',
+    );
+
+    test('a schema without the flag cannot be delivered, and with it can', () {
+      expect(phoneSchema.deliveryEligible, isFalse);
+      expect(deliverablePhoneSchema.deliveryEligible, isTrue);
+    });
+
+    test('a category that cannot be delivered does not ask for them or send them', () {
+      expect(complete.invalidFields(phoneSchema), isEmpty);
+      expect(complete.toJson(phoneSchema).keys, isNot(contains('packageWeightKg')));
+    });
+
+    test('a deliverable category asks for the weight and the size', () {
+      final missing = complete.copyWith(attributes: {'brand': 'Sony'});
+
+      expect(missing.invalidFields(deliverablePhoneSchema),
+          [DetailsField.packageWeight, DetailsField.packageSize]);
+      expect(missing.isValid(deliverablePhoneSchema), isFalse);
+      expect(packed.invalidFields(deliverablePhoneSchema), isEmpty);
+    });
+
+    test('every side is needed', () {
+      expect(packed.copyWith(packageBreadthCm: '').invalidFields(deliverablePhoneSchema),
+          [DetailsField.packageSize]);
+      expect(packed.copyWith(packageHeightCm: '').invalidFields(deliverablePhoneSchema),
+          [DetailsField.packageSize]);
+      expect(packed.copyWith(packageLengthCm: '').invalidFields(deliverablePhoneSchema),
+          [DetailsField.packageSize]);
+    });
+
+    test('the weight is 0.05 to 30 kg with up to 3 decimals', () {
+      for (final bad in ['', '0', '0.049', '30.001', '31', '1.2345', 'abc', '-1', '1e1', '1.']) {
+        expect(packed.copyWith(packageWeightKg: bad).parsedPackageWeightKg, isNull, reason: bad);
+      }
+      expect(packed.copyWith(packageWeightKg: '0.05').parsedPackageWeightKg, 0.05);
+      expect(packed.copyWith(packageWeightKg: '30').parsedPackageWeightKg, 30);
+      expect(packed.copyWith(packageWeightKg: ' 0,75 ').parsedPackageWeightKg, 0.75);
+      expect(packed.copyWith(packageWeightKg: '1.234').parsedPackageWeightKg, 1.234);
+    });
+
+    test('a side is 1 to 150 cm with up to 1 decimal', () {
+      for (final bad in ['', '0', '0.9', '150.1', '151', '10.55', 'x']) {
+        expect(packed.copyWith(packageLengthCm: bad).parsedPackageLengthCm, isNull, reason: bad);
+      }
+      expect(packed.copyWith(packageLengthCm: '1').parsedPackageLengthCm, 1);
+      expect(packed.copyWith(packageBreadthCm: '150').parsedPackageBreadthCm, 150);
+      expect(packed.parsedPackageBreadthCm, 20.5);
+      expect(packed.copyWith(packageHeightCm: '9,5').parsedPackageHeightCm, 9.5);
+    });
+
+    test('the request body carries the package as numbers', () {
+      final body = packed.toJson(deliverablePhoneSchema);
+
+      expect(body['packageWeightKg'], 1.5);
+      expect(body['packageLengthCm'], 30);
+      expect(body['packageBreadthCm'], 20.5);
+      expect(body['packageHeightCm'], 10);
+    });
+
+    test('an existing listing reads its package the way the seller typed it', () {
+      final listing = ExistingListing.fromJson({
+        'listingId': 'l1',
+        'status': 'DRAFT',
+        'packageDetails': {
+          'weightKg': 1.5,
+          'lengthCm': 30.0,
+          'breadthCm': 20.50,
+          'heightCm': 10,
+        },
+      });
+
+      expect(listing.draft.packageWeightKg, '1.5');
+      expect(listing.draft.packageLengthCm, '30');
+      expect(listing.draft.packageBreadthCm, '20.5');
+      expect(listing.draft.packageHeightCm, '10');
+    });
+
+    test('an existing listing without a package has blank fields', () {
+      final none = ExistingListing.fromJson({'listingId': 'l1', 'status': 'DRAFT'});
+      final nulls = ExistingListing.fromJson({
+        'listingId': 'l1',
+        'status': 'DRAFT',
+        'packageDetails': {'weightKg': null},
+      });
+
+      expect(none.draft.packageWeightKg, isEmpty);
+      expect(none.draft.packageLengthCm, isEmpty);
+      expect(nulls.draft.packageWeightKg, isEmpty);
+      expect(nulls.draft.packageHeightCm, isEmpty);
     });
   });
 

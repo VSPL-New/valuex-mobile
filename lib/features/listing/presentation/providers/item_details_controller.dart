@@ -200,6 +200,19 @@ class ItemDetailsController extends Notifier<ItemDetailsState> {
   void setQuantity(String value) =>
       _edit(DetailsField.quantity, (d) => d.copyWith(quantity: value));
 
+  /// The packed weight and size a courier needs (US-122).
+  void setPackageWeight(String value) =>
+      _edit(DetailsField.packageWeight, (d) => d.copyWith(packageWeightKg: value));
+
+  void setPackageLength(String value) =>
+      _edit(DetailsField.packageSize, (d) => d.copyWith(packageLengthCm: value));
+
+  void setPackageBreadth(String value) =>
+      _edit(DetailsField.packageSize, (d) => d.copyWith(packageBreadthCm: value));
+
+  void setPackageHeight(String value) =>
+      _edit(DetailsField.packageSize, (d) => d.copyWith(packageHeightCm: value));
+
   /// Sets, or with a blank value clears, one category-specific value.
   void setAttribute(String key, Object? value) {
     final attributes = {...state.draft.attributes};

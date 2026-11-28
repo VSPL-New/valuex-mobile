@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -115,10 +116,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountBlockedAction => 'Back to Sign In';
 
   @override
-  String get authErrorMobileRegistered => 'This mobile number is already registered';
+  String get authErrorMobileRegistered =>
+      'This mobile number is already registered';
 
   @override
-  String get authErrorEmailRegistered => 'This email is already linked to another account';
+  String get authErrorEmailRegistered =>
+      'This email is already linked to another account';
 
   @override
   String get authErrorInvalidOtp => 'Invalid or expired OTP';
@@ -127,16 +130,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorOtpExpired => 'OTP has expired. Please request a new one';
 
   @override
-  String get authErrorOtpRateLimit => 'Too many OTP requests. Please try again in 10 minutes';
+  String get authErrorOtpRateLimit =>
+      'Too many OTP requests. Please try again in 10 minutes';
 
   @override
-  String get authErrorOtpMaxAttempts => 'Too many failed attempts. Please request a new OTP';
+  String get authErrorOtpMaxAttempts =>
+      'Too many failed attempts. Please request a new OTP';
 
   @override
   String get authErrorInvalidState => 'This step is not available right now';
 
   @override
-  String get authErrorUserNotFound => 'We could not find your account. Please start again';
+  String get authErrorUserNotFound =>
+      'We could not find your account. Please start again';
 
   @override
   String get authErrorValidation => 'Please check the details you entered';
@@ -270,7 +276,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aadhaarChangeNumber => 'Change Aadhaar number';
 
   @override
-  String get authErrorAadhaarUsed => 'This Aadhaar is already linked to an account';
+  String get authErrorAadhaarUsed =>
+      'This Aadhaar is already linked to an account';
 
   @override
   String get authErrorAadhaarRecovery =>
@@ -285,7 +292,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Aadhaar session expired. Please enter your Aadhaar number again';
 
   @override
-  String get authErrorAadhaarFailed => 'Unable to verify Aadhaar. Please try again';
+  String get authErrorAadhaarFailed =>
+      'Unable to verify Aadhaar. Please try again';
 
   @override
   String get commonClose => 'Close';
@@ -294,7 +302,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signupProfileTitle => 'Create your profile';
 
   @override
-  String get signupProfileSubtitle => 'Almost there! Tell me a bit about yourself';
+  String get signupProfileSubtitle =>
+      'Almost there! Tell me a bit about yourself';
 
   @override
   String get signupAvatarEdit => 'Change avatar';
@@ -362,7 +371,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signupTermsSuffix => ' and consent to the processing of my data';
 
   @override
-  String get signupTermsHint => 'Open the Terms and Conditions first to turn this on';
+  String get signupTermsHint =>
+      'Open the Terms and Conditions first to turn this on';
 
   @override
   String get signupSubmit => 'Submit';
@@ -397,10 +407,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'This number isn\'t verified yet. Please create an account to finish setting it up';
 
   @override
-  String get authErrorAccountSuspended => 'Your account is suspended. Please contact support';
+  String get authErrorAccountSuspended =>
+      'Your account is suspended. Please contact support';
 
   @override
-  String get authErrorAccountRecovery => 'Your account requires recovery. Please contact support';
+  String get authErrorAccountRecovery =>
+      'Your account requires recovery. Please contact support';
 
   @override
   String get signupErrorTerms => 'Accept the Terms and Conditions to continue';
@@ -412,13 +424,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorInvalidAddressState => 'Please choose a valid state';
 
   @override
-  String get authErrorTermsNotAccepted => 'Please accept the terms and conditions to continue';
+  String get authErrorTermsNotAccepted =>
+      'Please accept the terms and conditions to continue';
 
   @override
-  String get authErrorConsentRequired => 'Consent for data processing is required';
+  String get authErrorConsentRequired =>
+      'Consent for data processing is required';
 
   @override
-  String get authErrorInvalidAvatar => 'Selected avatar is not available. Please choose another';
+  String get authErrorInvalidAvatar =>
+      'Selected avatar is not available. Please choose another';
 
   @override
   String get termsTitle => 'Terms and Conditions';
@@ -612,7 +627,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'You have no saved locations yet. An address is saved when you buy or sell an item.';
 
   @override
-  String get homeSavedLocationFailed => 'Unable to load your saved locations. Try again';
+  String get homeSavedLocationFailed =>
+      'Unable to load your saved locations. Try again';
 
   @override
   String get homeSavedLocationUnnamed => 'Saved address';
@@ -624,7 +640,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFeatureComingSoon => 'This is coming soon';
 
   @override
-  String get homeSellAadhaarRequired => 'Please complete Aadhaar verification to proceed';
+  String get homeSellAadhaarRequired =>
+      'Please complete Aadhaar verification to proceed';
 
   @override
   String get categoriesTitle => 'All categories';
@@ -641,7 +658,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleErrorFailed => 'Google sign-in failed. Please try again';
 
   @override
-  String get googleErrorUnavailable => 'Google Sign-In is temporarily unavailable';
+  String get googleErrorUnavailable =>
+      'Google Sign-In is temporarily unavailable';
 
   @override
   String get googleErrorAlreadyLinked =>
@@ -717,7 +735,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileGender => 'Gender';
 
   @override
-  String get profileCatalogEmpty => 'No avatars are available. Please try again later';
+  String get profileCatalogEmpty =>
+      'No avatars are available. Please try again later';
 
   @override
   String get profileVerified => 'Verified';
@@ -967,10 +986,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityEmailUpdated => 'Email updated';
 
   @override
-  String get securitySameMobile => 'This is already your mobile number. Enter a different number.';
+  String get securitySameMobile =>
+      'This is already your mobile number. Enter a different number.';
 
   @override
-  String get securitySameEmail => 'This is already your email address. Enter a different address.';
+  String get securitySameEmail =>
+      'This is already your email address. Enter a different address.';
 
   @override
   String get notificationsTitle => 'Notifications';
@@ -991,7 +1012,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsMarkAllRead => 'Mark all read';
 
   @override
-  String get notificationsMarkAllFailed => 'Unable to mark all as read. Try again';
+  String get notificationsMarkAllFailed =>
+      'Unable to mark all as read. Try again';
 
   @override
   String get notificationsTabAll => 'All';
@@ -1015,7 +1037,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsEmptyTitle => 'No notifications yet';
 
   @override
-  String get notificationsEmptyBody => 'Updates about your account will appear here';
+  String get notificationsEmptyBody =>
+      'Updates about your account will appear here';
 
   @override
   String get notificationsLoadMoreFailed => 'Unable to load more notifications';
@@ -1069,16 +1092,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addressSearchSearching => 'Searching…';
 
   @override
-  String get addressSearchNoResults => 'No matching address found. Enter it below';
+  String get addressSearchNoResults =>
+      'No matching address found. Enter it below';
 
   @override
-  String get addressSearchUnavailable => 'Address search is unavailable. Enter your address below';
+  String get addressSearchUnavailable =>
+      'Address search is unavailable. Enter your address below';
 
   @override
   String get addressSearchPoweredBy => 'Powered by Google';
 
   @override
-  String get addressLandmarkLabel => 'House or flat number, landmark (optional)';
+  String get addressLandmarkLabel =>
+      'House or flat number, landmark (optional)';
 
   @override
   String get addressLandmarkHint => 'Flat 4, near the metro station';
@@ -1094,7 +1120,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'We could not verify this address. Please check and try again';
 
   @override
-  String get addressCheckMismatch => 'The pincode does not match the selected city or state';
+  String get addressCheckMismatch =>
+      'The pincode does not match the selected city or state';
 
   @override
   String get addressCheckInvalid => 'Please enter a complete address';
@@ -1107,7 +1134,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellAddPhotosTitle => 'Add Photos';
 
   @override
-  String get sellAddPhotosSubtitle => 'Clear photos sell faster (min 2, max 10)';
+  String get sellAddPhotosSubtitle =>
+      'Clear photos sell faster (min 2, max 10)';
 
   @override
   String sellPhotoCount(int count) {
@@ -1143,7 +1171,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellTipAngles => 'Capture from multiple angles';
 
   @override
-  String get sellTipDetails => 'Include close-ups of important details (e.g. edges, scratches)';
+  String get sellTipDetails =>
+      'Include close-ups of important details (e.g. edges, scratches)';
 
   @override
   String get sellTipAccessories => 'Include all accessories (if available)';
@@ -1191,13 +1220,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellErrorPhotoTooLarge => 'Photo exceeds 10MB limit';
 
   @override
-  String get sellErrorUploadFailed => 'Failed to upload photo. Check your connection';
+  String get sellErrorUploadFailed =>
+      'Failed to upload photo. Check your connection';
 
   @override
-  String get sellErrorCameraDenied => 'Camera access required to capture photos';
+  String get sellErrorCameraDenied =>
+      'Camera access required to capture photos';
 
   @override
-  String get sellErrorGalleryDenied => 'Photo library access required to choose photos';
+  String get sellErrorGalleryDenied =>
+      'Photo library access required to choose photos';
 
   @override
   String get sellErrorNotActive => 'Only active accounts can create listings';
@@ -1218,7 +1250,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemDetailsSubtitleManual => 'Fill in the details';
 
   @override
-  String get itemDetailsAiBanner => 'AI filled these from your photos. Review and edit as needed.';
+  String get itemDetailsAiBanner =>
+      'AI filled these from your photos. Review and edit as needed.';
 
   @override
   String get itemTitleLabel => 'Title';
@@ -1254,7 +1287,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemDescriptionLabel => 'Description';
 
   @override
-  String get itemDescriptionHint => 'Age, how it was used, accessories included';
+  String get itemDescriptionHint =>
+      'Age, how it was used, accessories included';
 
   @override
   String get itemLocationLabel => 'Location';
@@ -1266,7 +1300,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemPriceLabel => 'Price';
 
   @override
-  String get itemPriceNote => 'Buyers can negotiate. You can accept, counter, or reject any offer.';
+  String get itemPriceNote =>
+      'Buyers can negotiate. You can accept, counter, or reject any offer.';
 
   @override
   String get itemChooseListingPlan => 'Choose Listing Plan';
@@ -1320,10 +1355,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemCategoryAll => 'All categories';
 
   @override
-  String get itemCategoryUnavailable => 'This category is not available. Choose another one.';
+  String get itemCategoryUnavailable =>
+      'This category is not available. Choose another one.';
 
   @override
-  String get itemSchemaFailed => 'Unable to load the details for this category. Try again';
+  String get itemSchemaFailed =>
+      'Unable to load the details for this category. Try again';
 
   @override
   String get itemAboutTitle => 'About this item';
@@ -1342,13 +1379,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Scratches, repairs or missing parts. Write none if there are none.';
 
   @override
-  String get itemConditionNotesRequired => 'Describe the condition, or write that there are none';
+  String get itemConditionNotesRequired =>
+      'Describe the condition, or write that there are none';
 
   @override
   String get itemNegotiableLabel => 'Price is negotiable';
 
   @override
-  String get itemNegotiableRequired => 'Say whether the price can be negotiated';
+  String get itemNegotiableRequired =>
+      'Say whether the price can be negotiated';
 
   @override
   String get itemQuantityLabel => 'Quantity';
@@ -1412,7 +1451,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get itemAttributeError => 'Check the details you entered and try again';
+  String get itemAttributeError =>
+      'Check the details you entered and try again';
 
   @override
   String get planDevBanner => 'Plan is under revision until US-119';
@@ -1454,7 +1494,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planSupportAiEmailChat => 'AI + Email + Chat (Human) support';
 
   @override
-  String get planSupportAiEmailChatCall => 'AI + Email + Chat + On-call support';
+  String get planSupportAiEmailChatCall =>
+      'AI + Email + Chat + On-call support';
 
   @override
   String get planBadgePopular => 'POPULAR';
@@ -1558,10 +1599,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restrictedAppealSent => 'Appeal sent. We will review it.';
 
   @override
-  String get restrictedErrorItem => 'This item cannot be listed. See prohibited items policy';
+  String get restrictedErrorItem =>
+      'This item cannot be listed. See prohibited items policy';
 
   @override
-  String get restrictedErrorSuspended => 'Your account is suspended due to policy violations';
+  String get restrictedErrorSuspended =>
+      'Your account is suspended due to policy violations';
 
   @override
   String get restrictedErrorUnderReview =>
@@ -1598,10 +1641,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payments are not available at this moment, please try again later';
 
   @override
-  String get paymentErrorFailed => 'Your payment did not go through. You have not been charged.';
+  String get paymentErrorFailed =>
+      'Your payment did not go through. You have not been charged.';
 
   @override
-  String get paymentErrorTimeout => 'We could not confirm your payment yet. We will keep checking.';
+  String get paymentErrorTimeout =>
+      'We could not confirm your payment yet. We will keep checking.';
 
   @override
   String get reviewTitle => 'Review & Publish';
@@ -1656,13 +1701,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submittedApprovalTitle => 'Approved? You are live.';
 
   @override
-  String get submittedApprovalMessage => 'We publish your listing automatically.';
+  String get submittedApprovalMessage =>
+      'We publish your listing automatically.';
 
   @override
   String get submittedActionTitle => 'Anything needed from you?';
 
   @override
-  String get submittedActionMessage => 'We will notify you if any action is required.';
+  String get submittedActionMessage =>
+      'We will notify you if any action is required.';
 
   @override
   String get submittedPreview => 'Preview your listing';
@@ -1671,13 +1718,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submittedHome => 'Back to Home';
 
   @override
-  String get sellErrorIncomplete => 'Complete all required fields before choosing a plan';
+  String get sellErrorIncomplete =>
+      'Complete all required fields before choosing a plan';
 
   @override
-  String get sellErrorMaxListings => 'You\'ve reached the maximum listing limit';
+  String get sellErrorMaxListings =>
+      'You\'ve reached the maximum listing limit';
 
   @override
-  String get planErrorNotAvailable => 'This plan is not available for your listing';
+  String get planErrorNotAvailable =>
+      'This plan is not available for your listing';
 
   @override
   String get notifListingUnderReviewTitle => 'Listing under review';
@@ -1755,7 +1805,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifListingNotFound => 'This listing is no longer available';
 
   @override
-  String get notifListingNotActionable => 'This listing can no longer be changed here';
+  String get notifListingNotActionable =>
+      'This listing can no longer be changed here';
 
   @override
   String get itemResubmitForReview => 'Resubmit for review';
@@ -1951,7 +2002,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previewSaveUnavailable => 'Save is unavailable in preview';
 
   @override
-  String get previewStatusDraft => 'Not submitted yet. Only you can see this listing.';
+  String get previewStatusDraft =>
+      'Not submitted yet. Only you can see this listing.';
 
   @override
   String get previewStatusProcessing =>
@@ -1962,7 +2014,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'re reviewing your listing. Only you can see it until it\'s approved.';
 
   @override
-  String get previewStatusNeedsChanges => 'Changes are needed before this listing can go live.';
+  String get previewStatusNeedsChanges =>
+      'Changes are needed before this listing can go live.';
 
   @override
   String get previewStatusActive => 'Your listing is visible to buyers.';
@@ -1971,13 +2024,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previewStatusSold => 'This item has been sold.';
 
   @override
-  String get previewStatusExpired => 'Your listing plan has ended. Buyers can no longer see it.';
+  String get previewStatusExpired =>
+      'Your listing plan has ended. Buyers can no longer see it.';
 
   @override
   String get previewStatusRejected => 'This listing was not approved.';
 
   @override
-  String get previewStatusUnavailable => 'This listing is not available to buyers.';
+  String get previewStatusUnavailable =>
+      'This listing is not available to buyers.';
 
   @override
   String previewReason(String reason) {
@@ -2038,7 +2093,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previewPhotoFailed => 'This photo could not be loaded';
 
   @override
-  String get previewBuyerActionsUnavailable => 'Buyer actions are unavailable in preview';
+  String get previewBuyerActionsUnavailable =>
+      'Buyer actions are unavailable in preview';
 
   @override
   String get previewChat => 'Chat';
@@ -2062,7 +2118,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingViewNotAvailable => 'This listing is no longer available';
 
   @override
-  String get listingViewSellerSuspended => 'This seller\'s listings are not available right now';
+  String get listingViewSellerSuspended =>
+      'This seller\'s listings are not available right now';
 
   @override
   String get listingViewSellerNotFound => 'This seller could not be found';
@@ -2196,13 +2253,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellErrorMainPhoto => 'The main photo can\'t be deleted';
 
   @override
-  String get sellErrorActiveOrder => 'This listing has an active order and can\'t be deleted';
+  String get sellErrorActiveOrder =>
+      'This listing has an active order and can\'t be deleted';
 
   @override
   String get itemEditTitle => 'Edit Listing';
 
   @override
-  String get itemEditSubtitle => 'Your listing stays live unless a change needs a review';
+  String get itemEditSubtitle =>
+      'Your listing stays live unless a change needs a review';
 
   @override
   String get itemSaveChanges => 'Save changes';
@@ -2226,7 +2285,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemPhotosMinHint => 'A listing needs at least 2 photos';
 
   @override
-  String get itemPhotosAddedNote => 'Added photos are checked before they go live';
+  String get itemPhotosAddedNote =>
+      'Added photos are checked before they go live';
 
   @override
   String get itemEditSaved => 'Changes saved';
@@ -2239,16 +2299,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remoderationTitle => 'This change needs a review';
 
   @override
-  String get remoderationBody => 'Your listing will be hidden until it\'s reviewed again.';
+  String get remoderationBody =>
+      'Your listing will be hidden until it\'s reviewed again.';
 
   @override
   String get remoderationPlanRuns => 'Your plan keeps running meanwhile.';
 
   @override
-  String get remoderationReasonPrice => 'The price is more than 20% away from the approved price';
+  String get remoderationReasonPrice =>
+      'The price is more than 20% away from the approved price';
 
   @override
-  String get remoderationReasonContent => 'The new text needs a look from our team';
+  String get remoderationReasonContent =>
+      'The new text needs a look from our team';
 
   @override
   String get remoderationReasonPhotos => 'You added photos';
@@ -2314,7 +2377,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchBrowseAll => 'Browse all categories';
 
   @override
-  String get searchStartHint => 'Type what you are looking for, or pick a category';
+  String get searchStartHint =>
+      'Type what you are looking for, or pick a category';
 
   @override
   String get searchCategoriesTitle => 'Browse categories';
@@ -2357,13 +2421,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchNoResults => 'No items found. Try different keywords';
 
   @override
-  String get searchNoResultsFilters => 'No items match your filters. Try fewer filters';
+  String get searchNoResultsFilters =>
+      'No items match your filters. Try fewer filters';
 
   @override
   String get searchClearFilters => 'Clear filters';
 
   @override
-  String get searchLoadMoreFailed => 'Unable to load more items. Tap to try again';
+  String get searchLoadMoreFailed =>
+      'Unable to load more items. Tap to try again';
 
   @override
   String get searchStartingFrom => 'Starting from';
@@ -2375,7 +2441,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchErrorTooLong => 'Search text is too long';
 
   @override
-  String get searchErrorPriceRange => 'Minimum price cannot be above maximum price';
+  String get searchErrorPriceRange =>
+      'Minimum price cannot be above maximum price';
 
   @override
   String get searchErrorInvalidFilters => 'Invalid filter combination';
@@ -2384,13 +2451,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchErrorIntentRequired => 'Choose Buy, Rent or Lease';
 
   @override
-  String get searchErrorIntentNotSupported => 'This option is not available for this property type';
+  String get searchErrorIntentNotSupported =>
+      'This option is not available for this property type';
 
   @override
-  String get searchErrorUnavailable => 'Search is not available right now. Try again';
+  String get searchErrorUnavailable =>
+      'Search is not available right now. Try again';
 
   @override
-  String get searchErrorRateLimit => 'Too many searches. Wait a moment and try again';
+  String get searchErrorRateLimit =>
+      'Too many searches. Wait a moment and try again';
 
   @override
   String get searchErrorCategoryUnavailable => 'This category is not available';
@@ -2399,7 +2469,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchIntentTitle => 'Choose Buy, Rent or Lease';
 
   @override
-  String get searchIntentPrompt => 'Choose Buy, Rent or Lease to see properties';
+  String get searchIntentPrompt =>
+      'Choose Buy, Rent or Lease to see properties';
 
   @override
   String get searchIntentChoose => 'Choose';
@@ -2571,14 +2642,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Speech recognition is not available in this language on this phone.';
 
   @override
-  String get voiceNoSpeech => 'Didn\'t catch that. Try again or type your search.';
+  String get voiceNoSpeech =>
+      'Didn\'t catch that. Try again or type your search.';
 
   @override
   String get voiceNetworkRequired =>
       'This language needs a network connection or an installed speech pack.';
 
   @override
-  String get voiceBusy => 'The microphone is busy. Try again when it is available.';
+  String get voiceBusy =>
+      'The microphone is busy. Try again when it is available.';
 
   @override
   String get savedSearchesTitle => 'Saved searches';
@@ -2591,7 +2664,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Search for something, then tap Save search to get a daily alert about new items.';
 
   @override
-  String get savedSearchesLoadFailed => 'Unable to load your saved searches. Try again';
+  String get savedSearchesLoadFailed =>
+      'Unable to load your saved searches. Try again';
 
   @override
   String get savedSearchAlerts => 'Alerts';
@@ -2616,7 +2690,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedSearchUndo => 'Undo';
 
   @override
-  String get savedSearchDeleteFailed => 'Unable to delete the saved search. It was put back';
+  String get savedSearchDeleteFailed =>
+      'Unable to delete the saved search. It was put back';
 
   @override
   String get savedSearchInvalid => 'Search criteria no longer valid';
@@ -2630,7 +2705,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedSearchSave => 'Save search';
 
   @override
-  String get savedSearchSaved => 'Search saved. You will get a daily alert about new items';
+  String get savedSearchSaved =>
+      'Search saved. You will get a daily alert about new items';
 
   @override
   String get savedSearchAlreadySaved => 'Already saved';
@@ -2641,7 +2717,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get savedSearchLimitUnknown => 'You have reached the maximum number of saved searches';
+  String get savedSearchLimitUnknown =>
+      'You have reached the maximum number of saved searches';
 
   @override
   String get savedSearchSaveFailed => 'Unable to save this search. Try again';
@@ -2725,10 +2802,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedItemsEmpty => 'No saved items yet';
 
   @override
-  String get savedItemsEmptyHint => 'Tap the heart on a listing to keep it here.';
+  String get savedItemsEmptyHint =>
+      'Tap the heart on a listing to keep it here.';
 
   @override
-  String get savedItemsLoadFailed => 'Unable to load your saved items. Try again';
+  String get savedItemsLoadFailed =>
+      'Unable to load your saved items. Try again';
 
   @override
   String get savedItemsLoadMoreFailed => 'Unable to load more items. Try again';
@@ -2749,7 +2828,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedItemSave => 'Save listing';
 
   @override
-  String get savedItemSaveFailed => 'Unable to update your saved items. Try again';
+  String get savedItemSaveFailed =>
+      'Unable to update your saved items. Try again';
 
   @override
   String savedItemLimit(int count) {
@@ -2777,10 +2857,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'People you block can\'t contact you, and you can\'t contact them.';
 
   @override
-  String get blockedUsersLoadFailed => 'Unable to load your blocked users. Try again';
+  String get blockedUsersLoadFailed =>
+      'Unable to load your blocked users. Try again';
 
   @override
-  String get blockedUsersLoadMoreFailed => 'Unable to load more users. Try again';
+  String get blockedUsersLoadMoreFailed =>
+      'Unable to load more users. Try again';
 
   @override
   String get blockedUserUnblock => 'Unblock';
@@ -2794,7 +2876,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockedUserUnblocked => 'User unblocked';
 
   @override
-  String get blockedUserUnblockFailed => 'Unable to unblock this user. Try again';
+  String get blockedUserUnblockFailed =>
+      'Unable to unblock this user. Try again';
 
   @override
   String get userSafetyMenu => 'More options';
@@ -2865,10 +2948,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFailed => 'Unable to send your report. Try again';
 
   @override
-  String get reportRateLimited => 'You\'ve reached today\'s report limit. Try again tomorrow';
+  String get reportRateLimited =>
+      'You\'ve reached today\'s report limit. Try again tomorrow';
 
   @override
-  String get reportTargetMissing => 'We couldn\'t find what you tried to report';
+  String get reportTargetMissing =>
+      'We couldn\'t find what you tried to report';
 
   @override
   String get chatsTitle => 'Messages';
@@ -2901,7 +2986,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatsLoadFailed => 'Unable to load your conversations. Try again';
 
   @override
-  String get chatsLoadMoreFailed => 'Unable to load more conversations. Try again';
+  String get chatsLoadMoreFailed =>
+      'Unable to load more conversations. Try again';
 
   @override
   String get chatTagBuying => 'Buying';
@@ -2928,7 +3014,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String chatRowLabel(String name, String listing, String preview, String time) {
+  String chatRowLabel(
+    String name,
+    String listing,
+    String preview,
+    String time,
+  ) {
     return '$name, about $listing. $preview. $time';
   }
 
@@ -2949,7 +3040,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatPreviewNone => 'No messages yet';
 
   @override
-  String get chatThreadLoadFailed => 'Unable to load this conversation. Try again';
+  String get chatThreadLoadFailed =>
+      'Unable to load this conversation. Try again';
 
   @override
   String get chatThreadEmpty => 'Say hello to start the conversation';
@@ -3031,7 +3123,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get callConnectionLost => 'The connection was lost. End the call and try again.';
+  String get callConnectionLost =>
+      'The connection was lost. End the call and try again.';
 
   @override
   String get callQualityExcellent => 'Excellent connection';
@@ -3086,7 +3179,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callEndedCancelled => 'Call cancelled';
 
   @override
-  String get callEndedDropped => 'The call ended because the connection was lost';
+  String get callEndedDropped =>
+      'The call ended because the connection was lost';
 
   @override
   String get callEndedMaxDuration => 'The call reached its time limit';
@@ -3104,7 +3198,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callErrorMicrophone => 'Microphone access is required for calls';
 
   @override
-  String get callErrorCamera => 'Camera and microphone access are required for video calls';
+  String get callErrorCamera =>
+      'Camera and microphone access are required for video calls';
 
   @override
   String get callOpenSettings => 'Open settings';
@@ -3113,16 +3208,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callErrorLoad => 'We could not open this call. Please try again.';
 
   @override
-  String get callErrorJoin => 'We could not connect the call. Please try again.';
+  String get callErrorJoin =>
+      'We could not connect the call. Please try again.';
 
   @override
-  String get callErrorUnavailable => 'Calls are not available right now. Please try again later.';
+  String get callErrorUnavailable =>
+      'Calls are not available right now. Please try again later.';
 
   @override
   String get callErrorInProgress => 'You are already on a call';
 
   @override
-  String get callErrorBusy => 'The seller is on another call. Please try again in a moment.';
+  String get callErrorBusy =>
+      'The seller is on another call. Please try again in a moment.';
 
   @override
   String callSummaryCompleted(String kind, String time) {
@@ -3179,7 +3277,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatSafetyBannerDismiss => 'Dismiss safety tip';
 
   @override
-  String get chatSafetyTip => 'For your safety, keep chats and payments on JustQlic.';
+  String get chatSafetyTip =>
+      'For your safety, keep chats and payments on JustQlic.';
 
   @override
   String get chatMenuReportConversation => 'Report conversation';
@@ -3258,10 +3357,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatLoadOlder => 'Load earlier messages';
 
   @override
-  String get chatLoadOlderFailed => 'Unable to load earlier messages. Try again';
+  String get chatLoadOlderFailed =>
+      'Unable to load earlier messages. Try again';
 
   @override
-  String get chatReadOnlyBlocked => 'You can\'t send messages in this conversation.';
+  String get chatReadOnlyBlocked =>
+      'You can\'t send messages in this conversation.';
 
   @override
   String get chatReadOnlyUnavailable =>
@@ -3284,7 +3385,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatErrorEmpty => 'Write a message before sending';
 
   @override
-  String get chatErrorRateLimited => 'You\'re sending messages too fast. Slow down a little';
+  String get chatErrorRateLimited =>
+      'You\'re sending messages too fast. Slow down a little';
 
   @override
   String get chatErrorBlocked => 'You can\'t contact this seller';
@@ -3301,7 +3403,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatErrorImageInvalid => 'This image can\'t be sent';
 
   @override
-  String get chatErrorOverrideLimit => 'You\'ve used all your overrides for today';
+  String get chatErrorOverrideLimit =>
+      'You\'ve used all your overrides for today';
 
   @override
   String get chatErrorAgreementOutdated =>
@@ -3355,7 +3458,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactOwnListing => 'This is your own listing';
 
   @override
-  String get contactAccountNotActive => 'Complete your registration to contact sellers';
+  String get contactAccountNotActive =>
+      'Complete your registration to contact sellers';
 
   @override
   String get contactOpenChat => 'Chat';
@@ -3411,7 +3515,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerAmountRequired => 'Enter your offer';
 
   @override
-  String get offerAmountInvalid => 'Enter a valid amount, for example 850 or 850.50';
+  String get offerAmountInvalid =>
+      'Enter a valid amount, for example 850 or 850.50';
 
   @override
   String offerAmountOutOfRange(String max) {
@@ -3600,35 +3705,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationErrorExpired => 'This negotiation has expired';
 
   @override
-  String get negotiationErrorNotNegotiable => 'This listing does not take offers';
+  String get negotiationErrorNotNegotiable =>
+      'This listing does not take offers';
 
   @override
-  String get negotiationErrorExists => 'You already have an open negotiation on this listing';
+  String get negotiationErrorExists =>
+      'You already have an open negotiation on this listing';
 
   @override
-  String get negotiationErrorCooldown => 'You can make a new offer on this item later';
+  String get negotiationErrorCooldown =>
+      'You can make a new offer on this item later';
 
   @override
   String get negotiationErrorTooMany =>
       'You have too many open negotiations. Finish or cancel one first';
 
   @override
-  String get negotiationErrorNotCurrent => 'This offer has changed. The latest is shown';
+  String get negotiationErrorNotCurrent =>
+      'This offer has changed. The latest is shown';
 
   @override
-  String get negotiationErrorReserved => 'This item is reserved for another buyer right now';
+  String get negotiationErrorReserved =>
+      'This item is reserved for another buyer right now';
 
   @override
   String get negotiationErrorUnavailable => 'This item is no longer available';
 
   @override
-  String get negotiationErrorAlreadyAccepted => 'A price for this item has already been accepted';
+  String get negotiationErrorAlreadyAccepted =>
+      'A price for this item has already been accepted';
 
   @override
-  String get negotiationErrorAadhaar => 'Complete Aadhaar verification to make an offer';
+  String get negotiationErrorAadhaar =>
+      'Complete Aadhaar verification to make an offer';
 
   @override
-  String get negotiationErrorRateLimited => 'Too many offers. Try again in a minute';
+  String get negotiationErrorRateLimited =>
+      'Too many offers. Try again in a minute';
 
   @override
   String get listingViewReserved => 'Reserved right now';
@@ -3660,7 +3773,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerCardWithdrawn => 'The buyer withdrew the offer';
 
   @override
-  String get offerCardEnded => 'Negotiation ended: the item is no longer available';
+  String get offerCardEnded =>
+      'Negotiation ended: the item is no longer available';
 
   @override
   String get offerCardView => 'View offer';
@@ -3744,7 +3858,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifNegotiationCancelledBody => 'This item is no longer available';
+  String get notifNegotiationCancelledBody =>
+      'This item is no longer available';
 
   @override
   String notifOfferSupersededTitle(String title) {
@@ -3784,13 +3899,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offersEmptyTitle => 'No offers here';
 
   @override
-  String get offersEmptyReceivedHint => 'When buyers make offers on your items, they show up here.';
+  String get offersEmptyReceivedHint =>
+      'When buyers make offers on your items, they show up here.';
 
   @override
   String get offersEmptySentHint => 'Offers you make on items show up here.';
 
   @override
-  String get offersLoadFailed => 'Could not load offers. Pull down to try again.';
+  String get offersLoadFailed =>
+      'Could not load offers. Pull down to try again.';
 
   @override
   String get offersLoadMore => 'Load more';
@@ -3831,7 +3948,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String offersCardLabel(String name, String item, String offered, String asking, String ago) {
+  String offersCardLabel(
+    String name,
+    String item,
+    String offered,
+    String asking,
+    String ago,
+  ) {
     return '$name, $item. Offered $offered of $asking. $ago';
   }
 
@@ -3850,10 +3973,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'You agree on this price with the buyer. Other offers on this property stay open.';
 
   @override
-  String get negotiationSellerAcceptedNote => 'The buyer has been told and can now go to checkout.';
+  String get negotiationSellerAcceptedNote =>
+      'The buyer has been told and can now go to checkout.';
 
   @override
-  String get negotiationRoundCap => 'This is the last round. You can only accept or decline.';
+  String get negotiationRoundCap =>
+      'This is the last round. You can only accept or decline.';
 
   @override
   String get negotiationErrorOfferExpired => 'This offer has expired';
@@ -3869,10 +3994,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buyers can reserve this item at your asking price without making an offer.';
 
   @override
-  String get itemPurchaseOptionRequired => 'Turn on Buy Now or allow offers so buyers can purchase';
+  String get itemPurchaseOptionRequired =>
+      'Turn on Buy Now or allow offers so buyers can purchase';
 
   @override
-  String get listingViewBuyNowOff => 'Seller requires price negotiation for this item';
+  String get listingViewBuyNowOff =>
+      'Seller requires price negotiation for this item';
 
   @override
   String get buyNowErrorSold => 'This item is no longer available';
@@ -3881,17 +4008,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buyNowErrorPriceChanged => 'Price has changed. Please review';
 
   @override
-  String get buyNowErrorDisabled => 'Seller requires price negotiation for this item';
+  String get buyNowErrorDisabled =>
+      'Seller requires price negotiation for this item';
 
   @override
-  String get buyNowErrorNotApplicable => 'Buy Now is not available for property';
+  String get buyNowErrorNotApplicable =>
+      'Buy Now is not available for property';
 
   @override
   String get buyNowErrorCheckoutUnavailable =>
       'Buy Now is not available yet. Please try again later';
 
   @override
-  String get buyNowErrorRateLimited => 'Too many Buy Now attempts. Try again later';
+  String get buyNowErrorRateLimited =>
+      'Too many Buy Now attempts. Try again later';
 
   @override
   String get buyNowReserved => 'Reserved for you. Checkout is coming soon';
@@ -4013,7 +4143,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartLoadFailed => 'We couldn\'t load your cart';
 
   @override
-  String get cartRefreshFailed => 'Couldn\'t refresh your cart. Showing what it held a moment ago';
+  String get cartRefreshFailed =>
+      'Couldn\'t refresh your cart. Showing what it held a moment ago';
 
   @override
   String get cartAdded => 'Added to your cart';
@@ -4034,10 +4165,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartProblemExpired => 'Cart item expired. Please add again';
 
   @override
-  String get cartProblemAcceptanceExpired => 'Price acceptance expired. Make a new offer';
+  String get cartProblemAcceptanceExpired =>
+      'Price acceptance expired. Make a new offer';
 
   @override
-  String cartLineLabel(String title, String price, String status, String seller) {
+  String cartLineLabel(
+    String title,
+    String price,
+    String status,
+    String seller,
+  ) {
     return '$title, $price, $status, from $seller';
   }
 
@@ -4047,7 +4184,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cartErrorMaxGeneric => 'Cart limit reached. Remove an item to add another';
+  String get cartErrorMaxGeneric =>
+      'Cart limit reached. Remove an item to add another';
 
   @override
   String get cartErrorNotAccepted =>
@@ -4057,13 +4195,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartErrorOwnListing => 'You can\'t add your own item to the cart';
 
   @override
-  String get cartErrorNotApplicable => 'This item can\'t be bought through the cart';
+  String get cartErrorNotApplicable =>
+      'This item can\'t be bought through the cart';
 
   @override
   String get cartErrorNotInCart => 'This item is not in your cart';
 
   @override
-  String get cartErrorUnavailableYet => 'The cart is not available yet. Please try again later';
+  String get cartErrorUnavailableYet =>
+      'The cart is not available yet. Please try again later';
 
   @override
   String get pushPromptTitle => 'Hear about messages and offers';
@@ -4082,7 +4222,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushOffTitle => 'Notifications are off on this phone';
 
   @override
-  String get pushOffBody => 'Turn them on in Settings to hear about messages and offers.';
+  String get pushOffBody =>
+      'Turn them on in Settings to hear about messages and offers.';
 
   @override
   String get pushOffAction => 'Open Settings';
@@ -4126,7 +4267,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartDeliveryAddAddress => 'Add a new address';
 
   @override
-  String get cartDeliveryNoAddress => 'Add an address to see the shipping cost and date';
+  String get cartDeliveryNoAddress =>
+      'Add an address to see the shipping cost and date';
 
   @override
   String cartDeliveryCost(String cost) {
@@ -4145,13 +4287,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartDeliveryPricing => 'Working out the shipping cost…';
 
   @override
-  String get cartDeliveryPriceFailed => 'We couldn\'t work out the shipping cost. Please try again';
+  String get cartDeliveryPriceFailed =>
+      'We couldn\'t work out the shipping cost. Please try again';
 
   @override
-  String get cartDeliveryUnavailableReason => 'Seller doesn\'t offer delivery to your location';
+  String get cartDeliveryUnavailableReason =>
+      'Seller doesn\'t offer delivery to your location';
 
   @override
-  String get cartPickupUnavailableReason => 'Self-pickup not available for this item';
+  String get cartPickupUnavailableReason =>
+      'Self-pickup not available for this item';
 
   @override
   String get cartPickupHeading => 'Pickup location';
@@ -4172,7 +4317,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartPayNow => 'Pay Now';
 
   @override
-  String get cartPayNowHint => 'Held safely in escrow until you confirm the item';
+  String get cartPayNowHint =>
+      'Held safely in escrow until you confirm the item';
 
   @override
   String get cartPayAtPickup => 'Pay at Pickup';
@@ -4181,11 +4327,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartPayAtPickupHint => 'Pay the seller directly when you collect';
 
   @override
-  String get cartPayAtPickupBanner => 'Pay at Pickup is not protected by escrow';
+  String get cartPayAtPickupBanner =>
+      'Pay at Pickup is not protected by escrow';
 
   @override
   String get cartTermsDelivery =>
-      'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.';
+      'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner, and that my name, phone number and delivery address are shared with the courier for this. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.';
 
   @override
   String get cartTermsPickupNow =>
@@ -4208,13 +4355,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartDeliveryLoadFailed => 'We couldn\'t load the delivery options';
 
   @override
-  String get cartErrorNoDelivery => 'Seller doesn\'t offer delivery to your location';
+  String get cartErrorNoDelivery =>
+      'Seller doesn\'t offer delivery to your location';
 
   @override
   String get cartErrorNoPickup => 'Self-pickup not available for this item';
 
   @override
-  String get cartErrorInvalidAddress => 'Please enter complete delivery address';
+  String get cartErrorInvalidAddress =>
+      'Please enter complete delivery address';
 
   @override
   String cartErrorShippingChanged(String cost) {
@@ -4222,7 +4371,79 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cartErrorShippingChangedGeneric => 'Shipping cost has changed. Please review';
+  String get cartErrorShippingChangedGeneric =>
+      'Shipping cost has changed. Please review';
+
+  @override
+  String get cartDeliveryCouriersHeading => 'Choose a courier';
+
+  @override
+  String get cartDeliverySortPrice => 'Cheapest first';
+
+  @override
+  String get cartDeliverySortSpeed => 'Fastest first';
+
+  @override
+  String get cartCourierCheapest => 'Cheapest';
+
+  @override
+  String get cartCourierFastest => 'Fastest';
+
+  @override
+  String cartCourierOption(String name, String cost, String date) {
+    return '$name, $cost, arrives by $date';
+  }
+
+  @override
+  String cartCourierOptionNoDate(String name, String cost) {
+    return '$name, $cost';
+  }
+
+  @override
+  String cartDeliverySummaryCourier(String courier, String cost, String date) {
+    return 'Delivery by $courier, $cost, by $date';
+  }
+
+  @override
+  String get cartDeliveryNotAvailableItem =>
+      'Delivery is not available for this item';
+
+  @override
+  String get cartDeliveryNotAvailablePin =>
+      'Delivery is not available to this PIN code. Try another address';
+
+  @override
+  String get cartErrorCourierGone =>
+      'This courier is no longer available. Please choose another';
+
+  @override
+  String get itemPackageHeading => 'Packed size and weight';
+
+  @override
+  String get itemPackageHelp =>
+      'Used to book a courier. Measure the item as it will be packed.';
+
+  @override
+  String get itemPackageWeightLabel => 'Weight (kg)';
+
+  @override
+  String get itemPackageLengthLabel => 'Length (cm)';
+
+  @override
+  String get itemPackageBreadthLabel => 'Breadth (cm)';
+
+  @override
+  String get itemPackageHeightLabel => 'Height (cm)';
+
+  @override
+  String get itemPackageWeightInvalid => 'Enter a weight from 0.05 to 30 kg';
+
+  @override
+  String get itemPackageSizeInvalid => 'Enter each side from 1 to 150 cm';
+
+  @override
+  String get itemPackageRequired =>
+      'Enter the packed weight and size of your item';
 
   @override
   String get cartAddressTitle => 'New address';
@@ -4261,10 +4482,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartAddressSaved => 'Address saved';
 
   @override
-  String get cartAddressSaveFailed => 'We couldn\'t save the address. Please try again';
+  String get cartAddressSaveFailed =>
+      'We couldn\'t save the address. Please try again';
 
   @override
-  String get cartAddressFirstIsDefault => 'Your first address is saved as your default';
+  String get cartAddressFirstIsDefault =>
+      'Your first address is saved as your default';
 
   @override
   String get addressEditTitle => 'Edit address';
@@ -4273,7 +4496,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myAddressesEmpty => 'You have no saved addresses';
 
   @override
-  String get myAddressesEmptyHint => 'Add one to use it for delivery and pickup';
+  String get myAddressesEmptyHint =>
+      'Add one to use it for delivery and pickup';
 
   @override
   String get myAddressesAdd => 'Add address';
@@ -4329,7 +4553,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'This address is used by an item in your cart or a listing. Remove it there first';
 
   @override
-  String get addressErrorLimit => 'You can save up to 10 addresses. Delete one to add another';
+  String get addressErrorLimit =>
+      'You can save up to 10 addresses. Delete one to add another';
 
   @override
   String get addressActionFailed => 'Something went wrong. Please try again';
@@ -4437,7 +4662,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerOrdersItemPhoto => 'Item photo';
 
   @override
-  String get sellerOrdersHandOverQuestion => 'Has the buyer collected the item?';
+  String get sellerOrdersHandOverQuestion =>
+      'Has the buyer collected the item?';
 
   @override
   String get sellerOrdersHandOverConfirm => 'Yes, handed over';
@@ -4446,7 +4672,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerOrdersPickupDetailsTitle => 'Pickup details';
 
   @override
-  String get sellerOrdersPickupDetailsHint => 'The buyer collects the item from this address';
+  String get sellerOrdersPickupDetailsHint =>
+      'The buyer collects the item from this address';
 
   @override
   String get sellerOrdersEmpty =>
@@ -4469,10 +4696,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerOrdersNotFound => 'This order is no longer available';
 
   @override
-  String get sellerOrdersBookingFailed => 'We could not arrange the shipment. Please try again';
+  String get sellerOrdersBookingFailed =>
+      'We could not arrange the shipment. Please try again';
 
   @override
-  String get sellerOrdersNoLogistics => 'No pickup service in your area. Contact support';
+  String get sellerOrdersNoLogistics =>
+      'No pickup service in your area. Contact support';
 
   @override
   String get packingTitle => 'Pack & Upload Proof';
@@ -4562,7 +4791,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packingSizeTitle => 'Packed size and weight';
 
   @override
-  String get packingSizeHint => 'Used to book a courier. Measure the item as it will be packed';
+  String get packingSizeHint =>
+      'Used to book a courier. Measure the item as it will be packed';
 
   @override
   String get packingWeight => 'Weight (kg)';
@@ -4577,7 +4807,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packingHeight => 'Height (cm)';
 
   @override
-  String get packingWeightInvalid => 'Enter a packed weight between 0.05 and 30 kg';
+  String get packingWeightInvalid =>
+      'Enter a packed weight between 0.05 and 30 kg';
 
   @override
   String get packingSideInvalid => 'Enter each side between 1 and 150 cm';
@@ -4608,19 +4839,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get packingErrorImageRequired => 'Please upload package images before scheduling pickup';
+  String get packingErrorImageRequired =>
+      'Please upload package images before scheduling pickup';
 
   @override
   String get packingErrorUploadFailed => 'Failed to upload images. Try again';
 
   @override
-  String get packingErrorQualityLow => 'Image quality low. Upload clearer photo';
+  String get packingErrorQualityLow =>
+      'Image quality low. Upload clearer photo';
 
   @override
   String get packingErrorLimit => 'You can\'t add more photos here';
 
   @override
-  String get packingErrorPhotoInvalid => 'This photo can\'t be used. Choose another';
+  String get packingErrorPhotoInvalid =>
+      'This photo can\'t be used. Choose another';
 
   @override
   String get packingPhotoDenied =>

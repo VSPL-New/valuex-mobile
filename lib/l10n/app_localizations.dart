@@ -62,7 +62,8 @@ import 'app_localizations_hi.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,14 +86,17 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('hi'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -6679,7 +6684,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name}, {item}. Offered {offered} of {asking}. {ago}'**
-  String offersCardLabel(String name, String item, String offered, String asking, String ago);
+  String offersCardLabel(
+    String name,
+    String item,
+    String offered,
+    String asking,
+    String ago,
+  );
 
   /// No description provided for @negotiationAcceptTitle.
   ///
@@ -7015,7 +7026,12 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{title}, {price}, {status}, from {seller}'**
-  String cartLineLabel(String title, String price, String status, String seller);
+  String cartLineLabel(
+    String title,
+    String price,
+    String status,
+    String seller,
+  );
 
   /// No description provided for @cartErrorMax.
   ///
@@ -7278,7 +7294,7 @@ abstract class AppLocalizations {
   /// No description provided for @cartTermsDelivery.
   ///
   /// In en, this message translates to:
-  /// **'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.'**
+  /// **'I agree that this item will be delivered to the address I chose by JustQlic\'s delivery partner, and that my name, phone number and delivery address are shared with the courier for this. The shipping cost and date shown are estimates and may change if the address is wrong or incomplete. My payment stays in escrow until I confirm that I received the item.'**
   String get cartTermsDelivery;
 
   /// No description provided for @cartTermsPickupNow.
@@ -7346,6 +7362,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shipping cost has changed. Please review'**
   String get cartErrorShippingChangedGeneric;
+
+  /// No description provided for @cartDeliveryCouriersHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a courier'**
+  String get cartDeliveryCouriersHeading;
+
+  /// No description provided for @cartDeliverySortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest first'**
+  String get cartDeliverySortPrice;
+
+  /// No description provided for @cartDeliverySortSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest first'**
+  String get cartDeliverySortSpeed;
+
+  /// No description provided for @cartCourierCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get cartCourierCheapest;
+
+  /// No description provided for @cartCourierFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get cartCourierFastest;
+
+  /// No description provided for @cartCourierOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {cost}, arrives by {date}'**
+  String cartCourierOption(String name, String cost, String date);
+
+  /// No description provided for @cartCourierOptionNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {cost}'**
+  String cartCourierOptionNoDate(String name, String cost);
+
+  /// No description provided for @cartDeliverySummaryCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery by {courier}, {cost}, by {date}'**
+  String cartDeliverySummaryCourier(String courier, String cost, String date);
+
+  /// No description provided for @cartDeliveryNotAvailableItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery is not available for this item'**
+  String get cartDeliveryNotAvailableItem;
+
+  /// No description provided for @cartDeliveryNotAvailablePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery is not available to this PIN code. Try another address'**
+  String get cartDeliveryNotAvailablePin;
+
+  /// No description provided for @cartErrorCourierGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This courier is no longer available. Please choose another'**
+  String get cartErrorCourierGone;
+
+  /// No description provided for @itemPackageHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed size and weight'**
+  String get itemPackageHeading;
+
+  /// No description provided for @itemPackageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to book a courier. Measure the item as it will be packed.'**
+  String get itemPackageHelp;
+
+  /// No description provided for @itemPackageWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get itemPackageWeightLabel;
+
+  /// No description provided for @itemPackageLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length (cm)'**
+  String get itemPackageLengthLabel;
+
+  /// No description provided for @itemPackageBreadthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Breadth (cm)'**
+  String get itemPackageBreadthLabel;
+
+  /// No description provided for @itemPackageHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get itemPackageHeightLabel;
+
+  /// No description provided for @itemPackageWeightInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight from 0.05 to 30 kg'**
+  String get itemPackageWeightInvalid;
+
+  /// No description provided for @itemPackageSizeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter each side from 1 to 150 cm'**
+  String get itemPackageSizeInvalid;
+
+  /// No description provided for @itemPackageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the packed weight and size of your item'**
+  String get itemPackageRequired;
 
   /// No description provided for @cartAddressTitle.
   ///
@@ -8062,7 +8198,8 @@ abstract class AppLocalizations {
   String get packingDone;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -8071,7 +8208,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -8087,8 +8225,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
