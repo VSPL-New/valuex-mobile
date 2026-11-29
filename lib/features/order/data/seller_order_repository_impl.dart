@@ -5,10 +5,11 @@ import '../../../core/network/api_client.dart';
 import '../../listing/data/listing_repository.dart';
 import '../domain/entities/incoming_order.dart';
 import '../domain/entities/packing.dart';
+import '../domain/entities/pickup.dart';
 import '../domain/repositories/seller_order_repository.dart';
 
-/// Calls the seller order endpoints of the backend: Incoming Orders (US-112, LLD A.4) and Pack &
-/// Upload Proof (US-026, LLD D.3).
+/// Calls the seller order endpoints of the backend: Incoming Orders (US-112, LLD A.4), Pack &
+/// Upload Proof (US-026, LLD D.3) and pickup scheduling (US-027, LLD E.3).
 class SellerOrderRepositoryImpl implements SellerOrderRepository {
   final ApiClient _client;
   final ListingRepository _uploads;
@@ -110,7 +111,141 @@ class SellerOrderRepositoryImpl implements SellerOrderRepository {
         },
         parse: (data) => parseIncomingOrder(data as Map<String, dynamic>),
       );
+
+  @override
+  Future<PickupOptions> pickupOptions(String orderId) => _client.get(
+        ApiConstants.sellerOrderPickupOptions(orderId),
+        parse: (data) => parsePickupOptions(data as Map<String, dynamic>),
+      );
+
+  @override
+  Future<IncomingOrder> schedulePickup(String orderId,
+          {required DateTime date,
+          required PickupSlotCode slot,
+          required String addressId,
+          required bool consent}) =>
+      _client.post(
+        ApiConstants.sellerOrderPickup(orderId),
+        data: {
+          'date': pickupDateWire(date),
+          'slot': slot.wire,
+          'addressId': addressId,
+          'available': true,
+          'consent': consent,
+        },
+        parse: (data) => parseIncomingOrder(data as Map<String, dynamic>),
+      );
+
+  @override
+  Future<PickupSchedule> pickupSchedule(String orderId) => _client.get(
+        ApiConstants.sellerOrderPickup(orderId),
+        parse: (data) => parsePickupSchedule(data as Map<String, dynamic>),
+      );
+
+  @override
+  Future<IncomingOrder> reschedulePickup(String orderId,
+          {required DateTime date, required PickupSlotCode slot}) =>
+      _client.post(
+        ApiConstants.sellerOrderPickupReschedule(orderId),
+        data: {'date': pickupDateWire(date), 'slot': slot.wire, 'available': true},
+        parse: (data) => parseIncomingOrder(data as Map<String, dynamic>),
+      );
 }
+
+/// A pickup date as the API takes it, `yyyy-MM-dd`.
+String pickupDateWire(DateTime date) =>
+    '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-'
+    '${date.day.toString().padLeft(2, '0')}';
+
+/// Reads `GET /seller/orders/{id}/pickup/options`. A slot this app does not know is left out.
+PickupOptions parsePickupOptions(Map<String, dynamic> json) {
+  final slots = [
+    for (final value in _maps(json['slots']))
+      if (_slot(value) case final slot?) slot,
+  ];
+  return PickupOptions(
+    order: parseIncomingOrder(json['order'] as Map<String, dynamic>),
+    mode: json['mode'] == 'RESCHEDULE' ? PickupMode.reschedule : PickupMode.schedule,
+    dates: [
+      for (final value in _maps(json['dates']))
+        if (_date(value['date']) case final date?)
+          PickupDateOption(date: date, openSlots: [
+            for (final code in _list(value['slots']))
+              if (PickupSlotCode.fromWire(code) case final slot?) slot,
+          ]),
+    ],
+    slots: slots,
+    addresses: [
+      for (final value in _maps(json['addresses']))
+        PickupAddressOption(
+          id: value['id'] as String,
+          label: value['label'] as String?,
+          line1: value['line1'] as String? ?? '',
+          line2: value['line2'] as String?,
+          city: value['city'] as String? ?? '',
+          state: value['state'] as String? ?? '',
+          pincode: value['pincode'] as String? ?? '',
+          isDefault: value['defaultAddress'] as bool? ?? false,
+          complete: value['complete'] as bool? ?? true,
+          preselected: value['preselected'] as bool? ?? false,
+          consentRequired: value['consentRequired'] as bool? ?? true,
+        ),
+    ],
+    courierName: json['courierName'] as String?,
+    scheduleBy: DateTime.tryParse(json['scheduleBy'] as String? ?? '')?.toLocal(),
+    reschedulesLeft: (json['reschedulesLeft'] as num?)?.toInt() ?? 0,
+    current: json['current'] is Map<String, dynamic>
+        ? parsePickupSchedule(json['current'] as Map<String, dynamic>)
+        : null,
+  );
+}
+
+/// Reads `GET /seller/orders/{id}/pickup`.
+PickupSchedule parsePickupSchedule(Map<String, dynamic> json) {
+  final courier =
+      json['courier'] is Map<String, dynamic> ? json['courier'] as Map<String, dynamic> : null;
+  return PickupSchedule(
+    state: json['state'] as String? ?? '',
+    date: _date(json['date']),
+    slot: json['slot'] is Map<String, dynamic> ? _slot(json['slot'] as Map<String, dynamic>) : null,
+    address: _pickupAddress(json['address']),
+    courierName: courier?['name'] as String?,
+    awb: courier?['awb'] as String?,
+    pickupToken: json['pickupToken'] as String?,
+    labelUrl: json['labelUrl'] as String?,
+    reschedulesLeft: (json['reschedulesLeft'] as num?)?.toInt() ?? 0,
+    bookingError: json['bookingError'] as String?,
+    requestedDate: _date(json['requestedDate']),
+    requestedSlot: json['requestedSlot'] is Map<String, dynamic>
+        ? _slot(json['requestedSlot'] as Map<String, dynamic>)
+        : null,
+  );
+}
+
+PickupSlotOption? _slot(Map<String, dynamic> json) {
+  final code = PickupSlotCode.fromWire(json['code']);
+  if (code == null) return null;
+  return PickupSlotOption(code: code, from: _time(json['from']), to: _time(json['to']));
+}
+
+/// "10:00:00" or "10:00" as "10:00".
+String _time(Object? value) {
+  final text = value as String? ?? '';
+  return text.length >= 5 ? text.substring(0, 5) : text;
+}
+
+/// A calendar date with no time of day (local midnight).
+DateTime? _date(Object? value) {
+  final parsed = DateTime.tryParse(value as String? ?? '');
+  return parsed == null ? null : DateTime(parsed.year, parsed.month, parsed.day);
+}
+
+List<Map<String, dynamic>> _maps(Object? value) => value is List<dynamic>
+    ? [
+        for (final item in value)
+          if (item is Map<String, dynamic>) item
+      ]
+    : const [];
 
 /// Reads `GET /seller/orders/{id}/packing`. A photo of a kind this app does not know is left out.
 PackingView parsePackingView(Map<String, dynamic> json) {

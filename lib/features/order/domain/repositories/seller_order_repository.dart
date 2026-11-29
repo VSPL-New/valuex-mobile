@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import '../entities/incoming_order.dart';
 import '../entities/packing.dart';
+import '../entities/pickup.dart';
 
 /// The seller's Incoming Orders (US-112, Sprint 6 LLD A.4). The real implementation calls the
 /// backend; the mock one serves the Figma Make sample orders.
@@ -40,4 +41,23 @@ abstract class SellerOrderRepository {
 
   /// Submits the photos and the packed size; the order then waits for pickup scheduling.
   Future<IncomingOrder> completePacking(String orderId, PackageSize size);
+
+  /// Schedule Pickup (US-027): the dates, slots, addresses and courier, or the booked pickup when
+  /// rescheduling.
+  Future<PickupOptions> pickupOptions(String orderId);
+
+  /// Schedules the first pickup; the courier is booked in the background, so the order comes back
+  /// arranging the pickup.
+  Future<IncomingOrder> schedulePickup(String orderId,
+      {required DateTime date,
+      required PickupSlotCode slot,
+      required String addressId,
+      required bool consent});
+
+  /// View Schedule: the booked pickup, or how far the booking has got.
+  Future<PickupSchedule> pickupSchedule(String orderId);
+
+  /// Asks the courier for a new date and slot; the address and courier stay.
+  Future<IncomingOrder> reschedulePickup(String orderId,
+      {required DateTime date, required PickupSlotCode slot});
 }

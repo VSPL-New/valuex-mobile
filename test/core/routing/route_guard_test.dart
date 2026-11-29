@@ -69,6 +69,16 @@ void main() {
       );
     });
 
+    test('Schedule Pickup is guarded like Incoming Orders (US-027)', () {
+      final pickup = RouteNames.sellerOrderPickup('o1');
+      expect(redirectFor(session: _signedOut(), location: pickup), RouteNames.signIn);
+      expect(redirectFor(session: _signedIn(AccountStatus.active), location: pickup), isNull);
+      expect(
+        redirectFor(session: _signedIn(AccountStatus.suspended), location: pickup),
+        RouteNames.accountBlocked,
+      );
+    });
+
     test('cannot open the Chats tab or a conversation', () {
       for (final route in [RouteNames.chats, RouteNames.chatThread('t1'), RouteNames.call('c1')]) {
         expect(

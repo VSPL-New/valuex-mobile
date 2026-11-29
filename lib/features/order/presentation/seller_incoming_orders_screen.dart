@@ -16,6 +16,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../home/presentation/main_nav.dart';
 import '../../profile/data/profile_repository.dart';
 import '../domain/entities/incoming_order.dart';
+import 'pickup/pickup_schedule_sheet.dart';
 import 'providers/seller_order_providers.dart';
 import 'widgets/incoming_order_card.dart';
 import 'widgets/incoming_orders_header.dart';
@@ -81,22 +82,44 @@ class _SellerIncomingOrdersScreenState extends ConsumerState<SellerIncomingOrder
         _afterAction(await _controller.markHandedOver(order.id));
       case SellerOrderAction.viewPickupDetails:
         await _showPickupDetails(order);
-      case SellerOrderAction.reject:
       case SellerOrderAction.schedulePickup:
-      case SellerOrderAction.viewSchedule:
       case SellerOrderAction.reschedulePickup:
-        // Reject is US-059 (Sprint 7); pickup scheduling is US-027.
+        await _openPickup(order);
+      case SellerOrderAction.viewSchedule:
+        final reschedule = await showPickupScheduleSheet(context, order.id);
+        if ((reschedule ?? false) && mounted) await _openPickup(order);
+      case SellerOrderAction.reject:
+        // Reject is US-059 (Sprint 7).
         showComingSoon(context);
     }
   }
 
-  /// Pack & Upload Proof (US-026). The list reloads on return; finishing packing says so, and the
-  /// card then offers Schedule Pickup (US-027, plan G6).
+  /// Pack & Upload Proof (US-026). The list reloads on return; once packing is done, Schedule
+  /// Pickup opens straight away (US-027, plan G8).
   Future<void> _openPacking(IncomingOrder order) async {
     final done = await context.push<bool>(RouteNames.sellerOrderPacking(order.id));
     if (!mounted) return;
     unawaited(_controller.load());
-    if (done ?? false) _say(AppLocalizations.of(context).packingDone);
+    if (done ?? false) {
+      _say(AppLocalizations.of(context).packingDone);
+      await _openPickup(order);
+    }
+  }
+
+  /// Schedule or Reschedule Pickup (US-027). The list reloads on return and says whether the
+  /// pickup was booked or is still being arranged.
+  Future<void> _openPickup(IncomingOrder order) async {
+    final accepted = await context.push<bool>(RouteNames.sellerOrderPickup(order.id));
+    if (!mounted) return;
+    await _controller.load();
+    if (!(accepted ?? false) || !mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final arranging = ref
+        .read(sellerOrdersControllerProvider)
+        .items
+        .where((o) => o.id == order.id)
+        .any((o) => o.tags.contains(OrderTag.arrangingPickup));
+    _say(arranging ? l10n.sellerOrdersPickupArranging : l10n.sellerOrdersPickupBooked);
   }
 
   /// The list has already reloaded; tells the seller why the action did not happen, and keeps the

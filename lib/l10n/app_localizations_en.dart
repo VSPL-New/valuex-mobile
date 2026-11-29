@@ -4698,4 +4698,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packingDone => 'Proof uploaded. Schedule the pickup next';
+
+  @override
+  String get pickupTitle => 'Schedule Pickup';
+
+  @override
+  String get pickupRescheduleTitle => 'Reschedule Pickup';
+
+  @override
+  String get pickupSubtitle => 'Choose a convenient time for pickup';
+
+  @override
+  String get pickupAddressLabel => 'Pickup Address';
+
+  @override
+  String get pickupChangeAddress => 'Change';
+
+  @override
+  String get pickupChangeAddressLabel => 'Change pickup address';
+
+  @override
+  String get pickupChooseAddress => 'Choose pickup address';
+
+  @override
+  String get pickupAddAddress => 'Add a new address';
+
+  @override
+  String get pickupNoAddress => 'Add the address the courier collects from';
+
+  @override
+  String get pickupAddressIncomplete => 'This address is incomplete. Update it or choose another';
+
+  @override
+  String get pickupSelectDate => 'Select Date';
+
+  @override
+  String get pickupSelectSlot => 'Select Time Slot';
+
+  @override
+  String get pickupSlotMorning => 'Morning';
+
+  @override
+  String get pickupSlotAfternoon => 'Afternoon';
+
+  @override
+  String get pickupSlotEvening => 'Evening';
+
+  @override
+  String pickupSlotTime(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get pickupSlotClosed => 'Closed';
+
+  @override
+  String get pickupPartnerLabel => 'Logistics Partner';
+
+  @override
+  String get pickupPartnerFeatures => 'Tracked • Insured • Door-to-door';
+
+  @override
+  String get pickupPartnerFallback => 'Courier partner';
+
+  @override
+  String get pickupAvailable => 'I will be available at this address during this slot';
+
+  @override
+  String get pickupConsent =>
+      'I agree to share my name, phone number and this address with the courier';
+
+  @override
+  String pickupScheduleBy(String time) {
+    return 'Schedule by $time';
+  }
+
+  @override
+  String pickupReschedulesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reschedules left',
+      one: '1 reschedule left',
+      zero: 'No reschedules left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickupConfirm => 'Confirm Pickup';
+
+  @override
+  String get pickupArranging => 'Arranging your pickup…';
+
+  @override
+  String get pickupArrangingHint => 'We\'re booking the courier. This takes a few seconds';
+
+  @override
+  String get pickupBooked => 'Pickup Scheduled!';
+
+  @override
+  String pickupBookedCourier(String courier) {
+    return '$courier will collect your item';
+  }
+
+  @override
+  String pickupAwb(String awb) {
+    return 'Tracking number $awb';
+  }
+
+  @override
+  String get pickupDone => 'Done';
+
+  @override
+  String get pickupStillArranging => 'We\'ll notify you when the pickup is booked';
+
+  @override
+  String get pickupFailedTitle => 'We couldn\'t book the pickup';
+
+  @override
+  String get pickupRescheduleFailed =>
+      'The courier could not take the new date. Your pickup stays as booked';
+
+  @override
+  String get pickupTryAgain => 'Try again';
+
+  @override
+  String get pickupLoadFailed => 'Unable to load the pickup options. Tap Retry';
+
+  @override
+  String get pickupErrorInvalidTimeslot => 'Selected time slot unavailable';
+
+  @override
+  String get pickupErrorMaxReschedules => 'Pickup can be rescheduled only twice. Contact support';
+
+  @override
+  String get pickupScheduleTitle => 'Pickup schedule';
+
+  @override
+  String get pickupScheduleDate => 'Date';
+
+  @override
+  String get pickupScheduleSlot => 'Time slot';
+
+  @override
+  String get pickupScheduleCourier => 'Courier';
+
+  @override
+  String get pickupScheduleAwb => 'Tracking number (AWB)';
+
+  @override
+  String get pickupScheduleContact => 'Contact support for the courier\'s contact details';
+
+  @override
+  String pickupScheduleRequested(String date) {
+    return 'New date requested: $date';
+  }
+
+  @override
+  String get pickupScheduleDownloadLabel => 'Download label';
+
+  @override
+  String get pickupScheduleLabelCopied => 'Label link copied. Open it in your browser to print';
+
+  @override
+  String get pickupScheduleReschedule => 'Reschedule';
+
+  @override
+  String get pickupScheduleLoadFailed => 'Unable to load the pickup schedule. Tap Retry';
+
+  @override
+  String get notifPickupScheduledTitle => 'Pickup booked';
+
+  @override
+  String notifPickupScheduledBody(String courier, String item, String date) {
+    return '$courier will collect $item on $date';
+  }
+
+  @override
+  String get notifPickupReminderTitle => 'Schedule your pickup';
+
+  @override
+  String get notifPickupReminderBody =>
+      'Pack the item and schedule the pickup now so the order is not delayed';
+
+  @override
+  String get notifPickupDelayedTitle => 'Pickup delayed';
+
+  @override
+  String get notifPickupDelayedBody => 'Pickup delayed. We\'ll notify you when rescheduled';
+
+  @override
+  String get sellerOrdersPickupBooked => 'Pickup booked';
+
+  @override
+  String get sellerOrdersPickupArranging =>
+      'We\'re arranging your pickup. We\'ll notify you when it\'s booked';
 }

@@ -8,6 +8,7 @@ import 'package:valuex_mobile/core/routing/route_names.dart';
 import 'package:valuex_mobile/core/theme/app_theme.dart';
 import 'package:valuex_mobile/features/order/data/mock_seller_order_repository.dart';
 import 'package:valuex_mobile/features/order/domain/entities/incoming_order.dart';
+import 'package:valuex_mobile/features/order/domain/entities/pickup.dart';
 import 'package:valuex_mobile/features/order/domain/repositories/seller_order_repository.dart';
 import 'package:valuex_mobile/features/order/presentation/providers/seller_order_providers.dart';
 import 'package:valuex_mobile/features/order/presentation/seller_incoming_orders_screen.dart';
@@ -90,6 +91,16 @@ void main() {
               Text('packing ${state.pathParameters['orderId']}'),
               TextButton(onPressed: () => context.pop(true), child: const Text('finish')),
               TextButton(onPressed: () => context.pop(false), child: const Text('leave')),
+            ]),
+          ),
+        ),
+        GoRoute(
+          path: RouteNames.sellerOrderPickupPattern,
+          builder: (context, state) => Scaffold(
+            body: Column(children: [
+              Text('pickup ${state.pathParameters['orderId']}'),
+              TextButton(onPressed: () => context.pop(true), child: const Text('accepted')),
+              TextButton(onPressed: () => context.pop(false), child: const Text('back out')),
             ]),
           ),
         ),
@@ -196,7 +207,7 @@ void main() {
     expect(find.text('This is coming soon'), findsNothing);
   });
 
-  testWidgets('Continue Packing opens packing; finishing reloads and says pickup is next',
+  testWidgets('Continue Packing opens packing; finishing opens Schedule Pickup straight away (G8)',
       (tester) async {
     serve([
       _order('a',
@@ -210,9 +221,11 @@ void main() {
     await tester.tap(find.text('finish'));
     await tester.pumpAndSettle();
 
+    expect(find.text('pickup a'), findsOneWidget);
+    await tester.tap(find.text('back out'));
+    await tester.pumpAndSettle();
     expect(find.text('Incoming Orders'), findsOneWidget);
-    expect(find.text('Proof uploaded. Schedule the pickup next'), findsOneWidget);
-    verify(() => repository.summary()).called(2);
+    verify(() => repository.summary()).called(3);
   });
 
   testWidgets('leaving packing without finishing only reloads the list', (tester) async {
@@ -310,7 +323,7 @@ void main() {
     expect(find.text('Kolkata, West Bengal 700016'), findsOneWidget);
   });
 
-  testWidgets('buttons of screens not built yet, and order details, say coming soon',
+  testWidgets('Schedule Pickup opens the pickup page and says the pickup is booked (US-027)',
       (tester) async {
     serve([
       _order('a',
@@ -319,6 +332,83 @@ void main() {
     await pump(tester);
 
     await tester.tap(find.text('Schedule Pickup'));
+    await tester.pumpAndSettle();
+    expect(find.text('pickup a'), findsOneWidget);
+    await tester.tap(find.text('accepted'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pickup booked'), findsOneWidget);
+    verify(() => repository.summary()).called(2);
+  });
+
+  testWidgets('a pickup still being arranged says the seller will be notified', (tester) async {
+    serve([
+      _order('a',
+          bucket: FulfilmentBucket.packing,
+          tags: const [OrderTag.arrangingPickup],
+          actions: const [SellerOrderAction.schedulePickup]),
+    ]);
+    await pump(tester);
+
+    await tester.tap(find.text('Schedule Pickup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('accepted'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("We're arranging your pickup. We'll notify you when it's booked"),
+        findsOneWidget);
+  });
+
+  testWidgets('Reschedule Pickup opens the pickup page; backing out says nothing', (tester) async {
+    serve([
+      _order('a',
+          bucket: FulfilmentBucket.scheduled,
+          actions: const [SellerOrderAction.viewSchedule, SellerOrderAction.reschedulePickup]),
+    ]);
+    await pump(tester);
+
+    await tester.tap(find.text('Reschedule Pickup'));
+    await tester.pumpAndSettle();
+    expect(find.text('pickup a'), findsOneWidget);
+    await tester.tap(find.text('back out'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pickup booked'), findsNothing);
+  });
+
+  testWidgets('View Schedule shows the booked pickup and Reschedule opens the pickup page',
+      (tester) async {
+    serve([
+      _order('a',
+          bucket: FulfilmentBucket.scheduled, actions: const [SellerOrderAction.viewSchedule]),
+    ]);
+    when(() => repository.pickupSchedule('a')).thenAnswer((_) async => PickupSchedule(
+          state: 'PICKUP_SCHEDULED',
+          date: DateTime(2026, 12, 1),
+          slot: const PickupSlotOption(code: PickupSlotCode.morning, from: '10:00', to: '13:00'),
+          courierName: 'Delhivery',
+          awb: 'AWB9',
+          reschedulesLeft: 2,
+        ));
+    await pump(tester);
+
+    await tester.tap(find.text('View Schedule'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pickup schedule'), findsOneWidget);
+    expect(find.text('AWB9'), findsOneWidget);
+    await tester.tap(find.text('Reschedule'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('pickup a'), findsOneWidget);
+  });
+
+  testWidgets('Reject and order details still say coming soon', (tester) async {
+    serve([
+      _order('a', actions: const [SellerOrderAction.startPacking, SellerOrderAction.reject]),
+    ]);
+    await pump(tester);
+
+    await tester.tap(find.text('Reject'));
     await tester.pumpAndSettle();
     expect(find.text('This is coming soon'), findsOneWidget);
 

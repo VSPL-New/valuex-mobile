@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/app_notification.dart';
@@ -16,6 +17,9 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'LISTING_REMOVED_BY_ADMIN' => l10n.notifListingRemovedTitle,
     'SAVED_SEARCH_MATCHES' => l10n.notifSavedSearchTitle,
     'SAVED_LISTING_UNAVAILABLE' => l10n.notifSavedListingTitle,
+    'PICKUP_SCHEDULED' => l10n.notifPickupScheduledTitle,
+    'PICKUP_SCHEDULE_REMINDER' => l10n.notifPickupReminderTitle,
+    'PICKUP_ESCALATED' => l10n.notifPickupDelayedTitle,
     _ => _offerTitle(l10n, notification) ?? notification.title,
   };
 }
@@ -75,12 +79,26 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'LISTING_REMOVED_BY_ADMIN' => title == null ? null : l10n.notifListingRemovedBody(title),
     'SAVED_SEARCH_MATCHES' => _savedSearchBody(l10n, params),
     'SAVED_LISTING_UNAVAILABLE' => _savedListingBody(l10n, params),
+    'PICKUP_SCHEDULED' => _pickupScheduledBody(l10n, params),
+    'PICKUP_SCHEDULE_REMINDER' => l10n.notifPickupReminderBody,
+    'PICKUP_ESCALATED' => l10n.notifPickupDelayedBody,
     _ => null,
   };
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
 }
 
 String? _text(Object? value) => value is String && value.isNotEmpty ? value : null;
+
+/// "Delhivery will collect Hero phone on Tue, 1 Dec" from the courier, item and date (US-027); null
+/// when one is missing, so the server's English text shows instead.
+String? _pickupScheduledBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final courier = _text(params['courier']);
+  final item = _text(params['item']);
+  final date = DateTime.tryParse(_text(params['date']) ?? '');
+  if (courier == null || item == null || date == null) return null;
+  return l10n.notifPickupScheduledBody(
+      courier, item, DateFormat.MMMEd(l10n.localeName).format(date));
+}
 
 /// The item title and the amount of an offer message, from the server's values; null for the message
 /// of another kind, or when a value is missing, so the server's English text shows instead (US-017).

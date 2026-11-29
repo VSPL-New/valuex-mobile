@@ -51,6 +51,13 @@ class ApiConstants {
   static String sellerOrderPackingComplete(String orderId) =>
       '/seller/orders/$orderId/packing/complete';
 
+  // Seller pickup scheduling (US-027)
+  static String sellerOrderPickup(String orderId) => '/seller/orders/$orderId/pickup';
+  static String sellerOrderPickupOptions(String orderId) =>
+      '/seller/orders/$orderId/pickup/options';
+  static String sellerOrderPickupReschedule(String orderId) =>
+      '/seller/orders/$orderId/pickup/reschedule';
+
   static const String listings = '/listings';
   static const String myListings = '/listings/mine';
   static const String sellerPlans = '/plans/seller';

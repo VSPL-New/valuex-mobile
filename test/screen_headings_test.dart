@@ -25,6 +25,7 @@ void main() {
     RouteNames.signupMobile: ('Create Account', null),
     RouteNames.sellerOrders: ('Incoming Orders', AccountStatus.active),
     RouteNames.sellerOrderPacking('mock-1000'): ('Pack & Upload Proof', AccountStatus.active),
+    RouteNames.sellerOrderPickup('mock-0999'): ('Reschedule Pickup', AccountStatus.active),
   };
 
   for (final entry in titles.entries) {
