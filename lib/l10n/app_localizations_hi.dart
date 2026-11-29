@@ -4692,4 +4692,203 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get packingDone => 'प्रमाण अपलोड हो गया। अब पिकअप शेड्यूल करें';
+
+  @override
+  String get pickupTitle => 'पिकअप तय करें';
+
+  @override
+  String get pickupRescheduleTitle => 'पिकअप दोबारा तय करें';
+
+  @override
+  String get pickupSubtitle => 'पिकअप के लिए सुविधाजनक समय चुनें';
+
+  @override
+  String get pickupAddressLabel => 'पिकअप पता';
+
+  @override
+  String get pickupChangeAddress => 'बदलें';
+
+  @override
+  String get pickupChangeAddressLabel => 'पिकअप पता बदलें';
+
+  @override
+  String get pickupChooseAddress => 'पिकअप पता चुनें';
+
+  @override
+  String get pickupAddAddress => 'नया पता जोड़ें';
+
+  @override
+  String get pickupNoAddress => 'वह पता जोड़ें जहाँ से कूरियर सामान लेगा';
+
+  @override
+  String get pickupAddressIncomplete => 'यह पता अधूरा है। इसे अपडेट करें या दूसरा चुनें';
+
+  @override
+  String get pickupSelectDate => 'तारीख़ चुनें';
+
+  @override
+  String get pickupSelectSlot => 'समय स्लॉट चुनें';
+
+  @override
+  String get pickupSlotMorning => 'सुबह';
+
+  @override
+  String get pickupSlotAfternoon => 'दोपहर';
+
+  @override
+  String get pickupSlotEvening => 'शाम';
+
+  @override
+  String pickupSlotTime(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get pickupSlotClosed => 'बंद';
+
+  @override
+  String get pickupPartnerLabel => 'लॉजिस्टिक्स पार्टनर';
+
+  @override
+  String get pickupPartnerFeatures => 'ट्रैक्ड • बीमित • घर से घर तक';
+
+  @override
+  String get pickupPartnerFallback => 'कूरियर पार्टनर';
+
+  @override
+  String get pickupAvailable => 'मैं इस स्लॉट में इस पते पर उपलब्ध रहूँगा/रहूँगी';
+
+  @override
+  String get pickupConsent =>
+      'मैं अपना नाम, फ़ोन नंबर और यह पता कूरियर के साथ साझा करने के लिए सहमत हूँ';
+
+  @override
+  String pickupScheduleBy(String time) {
+    return '$time तक तय करें';
+  }
+
+  @override
+  String pickupReschedulesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बार और दोबारा तय कर सकते हैं',
+      one: '1 बार और दोबारा तय कर सकते हैं',
+      zero: 'अब दोबारा तय नहीं कर सकते',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickupConfirm => 'पिकअप पक्का करें';
+
+  @override
+  String get pickupArranging => 'आपके पिकअप की व्यवस्था हो रही है…';
+
+  @override
+  String get pickupArrangingHint => 'हम कूरियर बुक कर रहे हैं। इसमें कुछ सेकंड लगते हैं';
+
+  @override
+  String get pickupBooked => 'पिकअप तय हो गया!';
+
+  @override
+  String pickupBookedCourier(String courier) {
+    return '$courier आपका सामान ले जाएगा';
+  }
+
+  @override
+  String pickupAwb(String awb) {
+    return 'ट्रैकिंग नंबर $awb';
+  }
+
+  @override
+  String get pickupDone => 'हो गया';
+
+  @override
+  String get pickupStillArranging => 'पिकअप बुक होते ही हम आपको सूचित करेंगे';
+
+  @override
+  String get pickupFailedTitle => 'हम पिकअप बुक नहीं कर सके';
+
+  @override
+  String get pickupRescheduleFailed => 'कूरियर नई तारीख़ नहीं ले सका। आपका पिकअप पहले जैसा तय है';
+
+  @override
+  String get pickupTryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get pickupLoadFailed => 'पिकअप के विकल्प लोड नहीं हो सके। फिर से कोशिश करें पर टैप करें';
+
+  @override
+  String get pickupErrorInvalidTimeslot => 'चुना गया समय स्लॉट उपलब्ध नहीं है';
+
+  @override
+  String get pickupErrorMaxReschedules =>
+      'पिकअप केवल दो बार दोबारा तय किया जा सकता है। सहायता से संपर्क करें';
+
+  @override
+  String get pickupScheduleTitle => 'पिकअप का समय';
+
+  @override
+  String get pickupScheduleDate => 'तारीख़';
+
+  @override
+  String get pickupScheduleSlot => 'समय स्लॉट';
+
+  @override
+  String get pickupScheduleCourier => 'कूरियर';
+
+  @override
+  String get pickupScheduleAwb => 'ट्रैकिंग नंबर (AWB)';
+
+  @override
+  String get pickupScheduleContact => 'कूरियर के संपर्क की जानकारी के लिए सहायता से संपर्क करें';
+
+  @override
+  String pickupScheduleRequested(String date) {
+    return 'नई तारीख़ का अनुरोध: $date';
+  }
+
+  @override
+  String get pickupScheduleDownloadLabel => 'लेबल डाउनलोड करें';
+
+  @override
+  String get pickupScheduleLabelCopied =>
+      'लेबल का लिंक कॉपी हो गया। प्रिंट करने के लिए इसे ब्राउज़र में खोलें';
+
+  @override
+  String get pickupScheduleReschedule => 'दोबारा तय करें';
+
+  @override
+  String get pickupScheduleLoadFailed =>
+      'पिकअप का समय लोड नहीं हो सका। फिर से कोशिश करें पर टैप करें';
+
+  @override
+  String get notifPickupScheduledTitle => 'पिकअप बुक हो गया';
+
+  @override
+  String notifPickupScheduledBody(String courier, String item, String date) {
+    return '$courier $date को $item ले जाएगा';
+  }
+
+  @override
+  String get notifPickupReminderTitle => 'अपना पिकअप तय करें';
+
+  @override
+  String get notifPickupReminderBody =>
+      'सामान पैक करें और अभी पिकअप तय करें ताकि ऑर्डर में देरी न हो';
+
+  @override
+  String get notifPickupDelayedTitle => 'पिकअप में देरी';
+
+  @override
+  String get notifPickupDelayedBody =>
+      'पिकअप में देरी हुई है। दोबारा तय होने पर हम आपको सूचित करेंगे';
+
+  @override
+  String get sellerOrdersPickupBooked => 'पिकअप बुक हो गया';
+
+  @override
+  String get sellerOrdersPickupArranging =>
+      'हम आपके पिकअप की व्यवस्था कर रहे हैं। बुक होते ही हम आपको सूचित करेंगे';
 }

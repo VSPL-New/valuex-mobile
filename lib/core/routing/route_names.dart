@@ -45,6 +45,10 @@ class RouteNames {
   static String sellerOrderPacking(String orderId) => '$sellerOrders/$orderId/packing';
   static const String sellerOrderPackingPattern = '$sellerOrders/:orderId/packing';
 
+  /// Schedule Pickup and Reschedule Pickup (US-027); the server says which.
+  static String sellerOrderPickup(String orderId) => '$sellerOrders/$orderId/pickup';
+  static const String sellerOrderPickupPattern = '$sellerOrders/:orderId/pickup';
+
   /// The buyer's cart (US-019).
   static const String cart = '/cart';
 

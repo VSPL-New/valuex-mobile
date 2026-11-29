@@ -31,6 +31,10 @@ IconData notificationIcon(AppNotification notification) {
     'LISTING_REMOVED_BY_ADMIN' => Icons.remove_circle_outline,
     'SAVED_SEARCH_MATCHES' => Icons.notifications_active_outlined,
     'SAVED_LISTING_UNAVAILABLE' => Icons.heart_broken_outlined,
+    'PICKUP_SCHEDULED' ||
+    'PICKUP_SCHEDULE_REMINDER' ||
+    'PICKUP_ESCALATED' =>
+      Icons.local_shipping_outlined,
     _ => switch (notification.category) {
         NotificationCategory.account => Icons.person_outline,
         NotificationCategory.orders => Icons.inventory_2_outlined,

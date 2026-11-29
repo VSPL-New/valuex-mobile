@@ -46,6 +46,7 @@ import '../../features/negotiation/presentation/offers_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/cart/presentation/delivery_screen.dart';
 import '../../features/order/presentation/packing/pack_and_upload_proof_screen.dart';
+import '../../features/order/presentation/pickup/schedule_pickup_screen.dart';
 import '../../features/order/presentation/seller_incoming_orders_screen.dart';
 import '../../features/saved_listings/presentation/saved_items_screen.dart';
 import '../../features/saved_searches/presentation/saved_search_results_screen.dart';
@@ -146,6 +147,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.sellerOrders,
         name: 'sellerOrders',
         builder: (context, state) => const SellerIncomingOrdersScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.sellerOrderPickupPattern,
+        name: 'sellerOrderPickup',
+        builder: (context, state) =>
+            SchedulePickupScreen(orderId: state.pathParameters['orderId']!),
       ),
       GoRoute(
         path: RouteNames.sellerOrderPackingPattern,

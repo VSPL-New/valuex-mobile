@@ -8180,6 +8180,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Proof uploaded. Schedule the pickup next'**
   String get packingDone;
+
+  /// No description provided for @pickupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Pickup'**
+  String get pickupTitle;
+
+  /// No description provided for @pickupRescheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule Pickup'**
+  String get pickupRescheduleTitle;
+
+  /// No description provided for @pickupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a convenient time for pickup'**
+  String get pickupSubtitle;
+
+  /// No description provided for @pickupAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Address'**
+  String get pickupAddressLabel;
+
+  /// No description provided for @pickupChangeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get pickupChangeAddress;
+
+  /// No description provided for @pickupChangeAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change pickup address'**
+  String get pickupChangeAddressLabel;
+
+  /// No description provided for @pickupChooseAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pickup address'**
+  String get pickupChooseAddress;
+
+  /// No description provided for @pickupAddAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new address'**
+  String get pickupAddAddress;
+
+  /// No description provided for @pickupNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the address the courier collects from'**
+  String get pickupNoAddress;
+
+  /// No description provided for @pickupAddressIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'This address is incomplete. Update it or choose another'**
+  String get pickupAddressIncomplete;
+
+  /// No description provided for @pickupSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date'**
+  String get pickupSelectDate;
+
+  /// No description provided for @pickupSelectSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time Slot'**
+  String get pickupSelectSlot;
+
+  /// No description provided for @pickupSlotMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get pickupSlotMorning;
+
+  /// No description provided for @pickupSlotAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get pickupSlotAfternoon;
+
+  /// No description provided for @pickupSlotEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get pickupSlotEvening;
+
+  /// No description provided for @pickupSlotTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String pickupSlotTime(String from, String to);
+
+  /// No description provided for @pickupSlotClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get pickupSlotClosed;
+
+  /// No description provided for @pickupPartnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Logistics Partner'**
+  String get pickupPartnerLabel;
+
+  /// No description provided for @pickupPartnerFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked • Insured • Door-to-door'**
+  String get pickupPartnerFeatures;
+
+  /// No description provided for @pickupPartnerFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier partner'**
+  String get pickupPartnerFallback;
+
+  /// No description provided for @pickupAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'I will be available at this address during this slot'**
+  String get pickupAvailable;
+
+  /// No description provided for @pickupConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to share my name, phone number and this address with the courier'**
+  String get pickupConsent;
+
+  /// No description provided for @pickupScheduleBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule by {time}'**
+  String pickupScheduleBy(String time);
+
+  /// No description provided for @pickupReschedulesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reschedules left} =1{1 reschedule left} other{{count} reschedules left}}'**
+  String pickupReschedulesLeft(int count);
+
+  /// No description provided for @pickupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Pickup'**
+  String get pickupConfirm;
+
+  /// No description provided for @pickupArranging.
+  ///
+  /// In en, this message translates to:
+  /// **'Arranging your pickup…'**
+  String get pickupArranging;
+
+  /// No description provided for @pickupArrangingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re booking the courier. This takes a few seconds'**
+  String get pickupArrangingHint;
+
+  /// No description provided for @pickupBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Scheduled!'**
+  String get pickupBooked;
+
+  /// No description provided for @pickupBookedCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'{courier} will collect your item'**
+  String pickupBookedCourier(String courier);
+
+  /// No description provided for @pickupAwb.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking number {awb}'**
+  String pickupAwb(String awb);
+
+  /// No description provided for @pickupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get pickupDone;
+
+  /// No description provided for @pickupStillArranging.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll notify you when the pickup is booked'**
+  String get pickupStillArranging;
+
+  /// No description provided for @pickupFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t book the pickup'**
+  String get pickupFailedTitle;
+
+  /// No description provided for @pickupRescheduleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier could not take the new date. Your pickup stays as booked'**
+  String get pickupRescheduleFailed;
+
+  /// No description provided for @pickupTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get pickupTryAgain;
+
+  /// No description provided for @pickupLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the pickup options. Tap Retry'**
+  String get pickupLoadFailed;
+
+  /// No description provided for @pickupErrorInvalidTimeslot.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected time slot unavailable'**
+  String get pickupErrorInvalidTimeslot;
+
+  /// No description provided for @pickupErrorMaxReschedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup can be rescheduled only twice. Contact support'**
+  String get pickupErrorMaxReschedules;
+
+  /// No description provided for @pickupScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup schedule'**
+  String get pickupScheduleTitle;
+
+  /// No description provided for @pickupScheduleDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get pickupScheduleDate;
+
+  /// No description provided for @pickupScheduleSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Time slot'**
+  String get pickupScheduleSlot;
+
+  /// No description provided for @pickupScheduleCourier.
+  ///
+  /// In en, this message translates to:
+  /// **'Courier'**
+  String get pickupScheduleCourier;
+
+  /// No description provided for @pickupScheduleAwb.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking number (AWB)'**
+  String get pickupScheduleAwb;
+
+  /// No description provided for @pickupScheduleContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support for the courier\'s contact details'**
+  String get pickupScheduleContact;
+
+  /// No description provided for @pickupScheduleRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'New date requested: {date}'**
+  String pickupScheduleRequested(String date);
+
+  /// No description provided for @pickupScheduleDownloadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download label'**
+  String get pickupScheduleDownloadLabel;
+
+  /// No description provided for @pickupScheduleLabelCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Label link copied. Open it in your browser to print'**
+  String get pickupScheduleLabelCopied;
+
+  /// No description provided for @pickupScheduleReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get pickupScheduleReschedule;
+
+  /// No description provided for @pickupScheduleLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load the pickup schedule. Tap Retry'**
+  String get pickupScheduleLoadFailed;
+
+  /// No description provided for @notifPickupScheduledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup booked'**
+  String get notifPickupScheduledTitle;
+
+  /// No description provided for @notifPickupScheduledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{courier} will collect {item} on {date}'**
+  String notifPickupScheduledBody(String courier, String item, String date);
+
+  /// No description provided for @notifPickupReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule your pickup'**
+  String get notifPickupReminderTitle;
+
+  /// No description provided for @notifPickupReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack the item and schedule the pickup now so the order is not delayed'**
+  String get notifPickupReminderBody;
+
+  /// No description provided for @notifPickupDelayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup delayed'**
+  String get notifPickupDelayedTitle;
+
+  /// No description provided for @notifPickupDelayedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup delayed. We\'ll notify you when rescheduled'**
+  String get notifPickupDelayedBody;
+
+  /// No description provided for @sellerOrdersPickupBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup booked'**
+  String get sellerOrdersPickupBooked;
+
+  /// No description provided for @sellerOrdersPickupArranging.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re arranging your pickup. We\'ll notify you when it\'s booked'**
+  String get sellerOrdersPickupArranging;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
