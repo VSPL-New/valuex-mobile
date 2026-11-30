@@ -18,6 +18,18 @@ enum ReceiptProofKind {
 abstract final class ReceiptActions {
   static const String confirmReceipt = 'CONFIRM_RECEIPT';
   static const String reportProblem = 'REPORT_PROBLEM';
+
+  /// A completed order: the buyer may rate the seller (US-031; ratings come in Sprint 8).
+  static const String rateSeller = 'RATE_SELLER';
+}
+
+/// Why the server refused the confirmation (US-031, Sprint 6 LLD 0.4).
+abstract final class ReceiptErrors {
+  /// The order is already completed (by the buyer elsewhere, or auto-confirmed).
+  static const String alreadyConfirmed = 'ERROR_ALREADY_CONFIRMED';
+
+  /// A dispute or an admin hold on the payment.
+  static const String disputePending = 'ERROR_DISPUTE_PENDING';
 }
 
 /// One photo the server has attached. [url] is a short-lived link, null when the server could not
@@ -91,6 +103,9 @@ class ReceiptView {
 
   /// Still waiting for the buyer; once completed the screen is read-only.
   bool get isOpen => actions.contains(ReceiptActions.confirmReceipt);
+
+  /// Completed: the rating card shows (US-031).
+  bool get canRate => actions.contains(ReceiptActions.rateSeller);
 
   List<ReceiptProof> of(ReceiptProofKind kind) => [
         for (final proof in proofs)

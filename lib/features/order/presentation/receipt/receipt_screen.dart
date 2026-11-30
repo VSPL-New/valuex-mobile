@@ -19,14 +19,15 @@ import '../../../listing/data/photo_source.dart';
 import '../../domain/entities/receipt.dart';
 import '../providers/packing_providers.dart';
 import '../providers/receipt_providers.dart';
+import 'confirm_receipt_dialog.dart';
 import 'widgets/receipt_cards.dart';
 import 'widgets/receipt_photo_grid.dart';
 
 /// Confirm Delivery (US-030, Sprint 6 LLD I.5, Figma Make "Confirm Delivery"), opened from the
 /// delivery notification and from tracking. Photos are optional (validation rule "upload optional
-/// but recommended"), so the confirm button never waits for them. Confirming is US-031 and
-/// reporting a problem comes with support or disputes; both say "coming soon" until then (plan G2,
-/// G5).
+/// but recommended"), so the confirm button never waits for them. Confirming opens the two-step
+/// dialog and completes the order (US-031); reporting a problem comes with support or disputes and
+/// says "coming soon" until then (US-030 plan G5), as does rating the seller (US-031 plan G7).
 class ReceiptScreen extends ConsumerStatefulWidget {
   final String orderId;
 
@@ -215,8 +216,8 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
               borderRadius: BorderRadius.circular(AppRadius.xl),
             ),
           ),
-          // Photos are optional (plan G13); confirming itself is US-031 (plan G2).
-          onPressed: () => showComingSoon(context),
+          // Photos are optional (plan G13): confirming never waits for them.
+          onPressed: state.isConfirming ? null : () => unawaited(_confirm(view)),
           child: Text(
             view.paidOnline ? l10n.receiptConfirm : l10n.receiptConfirmNoEscrow,
           ),
@@ -227,13 +228,34 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
         const SizedBox(height: AppSpacing.lg),
         ReceiptAcknowledgeNote(view: view),
       ] else
-        Text(
-          l10n.receiptCompleted,
-          key: const ValueKey('receipt-completed'),
-          textAlign: TextAlign.center,
-          style: AppTextStyles.label.copyWith(color: AppColors.brandSuccess),
+        ReceiptCompletedCard(
+          view: view,
+          justConfirmed: state.justConfirmed,
+          // Ratings are Sprint 8 (plan G7).
+          onRate: () => showComingSoon(context),
         ),
     ];
+  }
+
+  /// The two-step confirmation (US-031); the screen turns into the completed view on success.
+  Future<void> _confirm(ReceiptView view) async {
+    _controller.beginConfirm();
+    final outcome = await ConfirmReceiptDialog.show(
+      context,
+      paidOnline: view.paidOnline,
+      onConfirm: _controller.confirm,
+    );
+    final error = outcome?.error;
+    if (error == null || !mounted) return;
+    final l10n = AppLocalizations.of(context);
+    switch (error.code) {
+      case ReceiptErrors.alreadyConfirmed:
+        _say(l10n.receiptAlreadyConfirmed);
+      case ReceiptErrors.disputePending:
+        _say(l10n.receiptDisputePending);
+      default:
+        _onError(error);
+    }
   }
 }
 

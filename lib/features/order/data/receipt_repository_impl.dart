@@ -7,7 +7,7 @@ import '../domain/entities/receipt.dart';
 import '../domain/repositories/receipt_repository.dart';
 import 'evidence_upload.dart';
 
-/// Calls the buyer's receipt endpoints (US-030, LLD I.3).
+/// Calls the buyer's receipt endpoints (US-030, LLD I.3) and the confirmation (US-031, LLD J.2).
 class ReceiptRepositoryImpl implements ReceiptRepository {
   final ApiClient _client;
   final ListingRepository _uploads;
@@ -56,6 +56,14 @@ class ReceiptRepositoryImpl implements ReceiptRepository {
   @override
   Future<void> removeProof(String orderId, String proofId) =>
       _client.delete<void>(ApiConstants.orderReceiptProof(orderId, proofId));
+
+  @override
+  Future<ReceiptView> confirm(String orderId, String idempotencyKey) => _client.post(
+        ApiConstants.orderConfirmReceipt(orderId),
+        data: const {'confirmed': true},
+        headers: {'Idempotency-Key': idempotencyKey},
+        parse: (data) => parseReceiptView(data as Map<String, dynamic>),
+      );
 }
 
 /// Reads `GET /orders/{id}/receipt`. A photo of a kind this app does not know is left out, and so

@@ -72,6 +72,12 @@ void main() {
                 },
               }),
             '/orders/order-1/receipt/proofs/p1' => FakeHttpAdapter.json(204, ''),
+            '/orders/order-1/confirm-receipt' => FakeHttpAdapter.ok({
+                ..._view,
+                'actions': ['RATE_SELLER'],
+              }),
+            '/orders/order-3/confirm-receipt' =>
+              FakeHttpAdapter.error(409, 'ERROR_ALREADY_CONFIRMED', 'Item already confirmed'),
             _ => FakeHttpAdapter.error(
                 409, 'ERROR_ORDER_ACTION_NOT_ALLOWED', 'Photos can be added only after delivery'),
           });
@@ -166,6 +172,21 @@ void main() {
       expect(proof.uploadedAt, DateTime.utc(2026, 11, 30, 10, 10).toLocal());
       expect(adapter.requests[0].data, {'mediaId': 'media-1', 'kind': 'ITEM_RECEIVED'});
       expect(adapter.requests[1].method, 'DELETE');
+    });
+
+    test('confirms with the idempotency key and reads the completed order (US-031)', () async {
+      final view = await repository.confirm('order-1', 'key-1');
+
+      final request = adapter.requests.single;
+      expect(request.method, 'POST');
+      expect(request.data, {'confirmed': true});
+      expect(request.headers['Idempotency-Key'], 'key-1');
+      expect(view.isOpen, isFalse);
+      expect(view.canRate, isTrue);
+      await expectLater(
+        repository.confirm('order-3', 'key-2'),
+        throwsA(isA<ApiError>().having((e) => e.code, 'code', ReceiptErrors.alreadyConfirmed)),
+      );
     });
 
     test('passes on the server refusal with its code', () async {

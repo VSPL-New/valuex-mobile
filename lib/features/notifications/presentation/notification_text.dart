@@ -32,6 +32,9 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredTitle,
     'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedTitle,
     'RECEIPT_PROOF_REQUESTED' => l10n.notifReceiptRequestedTitle,
+    'ORDER_CONFIRMED' => l10n.notifOrderConfirmedTitle,
+    'ORDER_AUTO_CONFIRMED' => l10n.notifOrderAutoConfirmedTitle,
+    'RECEIPT_CONFIRM_REMINDER' => l10n.notifReceiptReminderTitle,
     _ => _offerTitle(l10n, notification) ?? notification.title,
   };
 }
@@ -110,6 +113,11 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredBody,
     'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedBody,
     'RECEIPT_PROOF_REQUESTED' => _receiptRequestedBody(l10n, params),
+    'ORDER_CONFIRMED' => _orderConfirmedBody(l10n, params),
+    'ORDER_AUTO_CONFIRMED' => l10n.notifOrderAutoConfirmedBody,
+    'RECEIPT_CONFIRM_REMINDER' => params['hours'] is num
+        ? l10n.notifReceiptReminderBody((params['hours'] as num).toInt())
+        : null,
     _ => null,
   };
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
@@ -178,6 +186,16 @@ String? _text(Object? value) => value is String && value.isNotEmpty ? value : nu
 String? _receiptRequestedBody(AppLocalizations l10n, Map<String, dynamic> params) {
   final days = params['days'] is num ? (params['days'] as num).toInt() : null;
   return days == null ? null : l10n.notifReceiptRequestedBody(days);
+}
+
+/// "Ravi confirmed receipt of VX-1" for the seller (US-031); null when the buyer or the order
+/// number is missing, so the server's English text shows instead.
+String? _orderConfirmedBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final buyer = _text(params['buyer']);
+  final orderNumber = _text(params['orderNumber']);
+  return buyer == null || orderNumber == null
+      ? null
+      : l10n.notifOrderConfirmedBody(buyer, orderNumber);
 }
 
 /// "Delhivery will collect Hero phone on Tue, 1 Dec" from the courier, item and date (US-027); null
