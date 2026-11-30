@@ -5273,4 +5273,126 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifOrderRefundedBody => 'हम आपकी एक वस्तु पूरी नहीं कर सके, राशि वापस कर दी गई है';
+  String get receiptTitle => 'डिलीवरी की पुष्टि करें';
+
+  @override
+  String get receiptSubtitle => 'प्रमाण की फ़ोटो अपलोड करें';
+
+  @override
+  String receiptOrderId(String orderNumber) {
+    return 'ऑर्डर आईडी: $orderNumber';
+  }
+
+  @override
+  String receiptConfirmBy(String date) {
+    return '$date तक पुष्टि करें या समस्या बताएँ';
+  }
+
+  @override
+  String get receiptPhotosTitle => 'पैकेज और सामान की फ़ोटो अपलोड करें';
+
+  @override
+  String get receiptPhotosIntro =>
+      'सील पैकेज और खोलने के बाद सामान की साफ़ फ़ोटो लें। इससे ख़रीदार और विक्रेता दोनों सुरक्षित रहते हैं।';
+
+  @override
+  String get receiptCheckSealed => 'सील पैकेज की फ़ोटो';
+
+  @override
+  String get receiptCheckOpened => 'खोलने के बाद सामान की फ़ोटो';
+
+  @override
+  String get receiptCheckCloseUp => 'सामान की हालत की नज़दीकी फ़ोटो';
+
+  @override
+  String receiptPhotoSlot(int number) {
+    return 'फ़ोटो $number';
+  }
+
+  @override
+  String receiptSlotLabel(int number, int total, String what) {
+    return 'फ़ोटो $number, कुल $total, $what';
+  }
+
+  @override
+  String get receiptKindPackage => 'सील पैकेज';
+
+  @override
+  String get receiptKindItem => 'खोलने के बाद सामान';
+
+  @override
+  String receiptPhotosUploaded(int count, int total) {
+    return '$count/$total फ़ोटो अपलोड हुईं';
+  }
+
+  @override
+  String receiptSellerPhotos(int count) {
+    return 'विक्रेता की पैकिंग फ़ोटो ($count)';
+  }
+
+  @override
+  String receiptSellerPhotoLabel(int number, int total) {
+    return 'विक्रेता की पैकिंग फ़ोटो $number, कुल $total';
+  }
+
+  @override
+  String get receiptConfirm => 'पुष्टि करें और भुगतान जारी करें';
+
+  @override
+  String get receiptConfirmNoEscrow => 'सामान मिलने की पुष्टि करें';
+
+  @override
+  String get receiptImportant => 'ज़रूरी:';
+
+  @override
+  String get receiptImportantBody =>
+      'डिलीवरी की पुष्टि तभी करें जब आपको सामान मिल गया हो और वह विवरण से मेल खाता हो।';
+
+  @override
+  String get receiptImportantHint =>
+      'अगर कोई समस्या है, तो पुष्टि करने से पहले रिटर्न का अनुरोध करें।';
+
+  @override
+  String get receiptReportProblem => 'समस्या बताएँ';
+
+  @override
+  String get receiptItemMismatch => 'सामान मेल नहीं खाता? पुष्टि करने से पहले विवाद दर्ज करें';
+
+  @override
+  String get receiptAcknowledge =>
+      'पुष्टि करके आप मानते हैं कि आपको सामान ठीक हालत में मिल गया है।';
+
+  @override
+  String receiptEscrowRelease(String amount) {
+    return '$amount का भुगतान एस्क्रो से विक्रेता को जारी कर दिया जाएगा।';
+  }
+
+  @override
+  String get receiptErrorUploadFailed => 'फ़ोटो अपलोड नहीं हुईं। आप फिर भी पुष्टि कर सकते हैं';
+
+  @override
+  String get receiptCompleted => 'डिलीवरी की पुष्टि हो गई';
+
+  @override
+  String get receiptNotOpen => 'इस ऑर्डर की पुष्टि पहले ही हो चुकी है';
+
+  @override
+  String get receiptNotYet => 'सामान डिलीवर होने के बाद आप फ़ोटो जोड़ सकते हैं';
+
+  @override
+  String get receiptNotFound => 'यह ऑर्डर नहीं मिला';
+
+  @override
+  String get receiptLoadFailed => 'यह ऑर्डर लोड नहीं हो सका। फिर से कोशिश करें';
+
+  @override
+  String get trackingConfirmDelivery => 'डिलीवरी की पुष्टि करें';
+
+  @override
+  String get notifReceiptRequestedTitle => 'आपका सामान डिलीवर हो गया है';
+
+  @override
+  String notifReceiptRequestedBody(int days) {
+    return 'इसे जाँचें और $days दिनों में पुष्टि करें';
+  }
 }

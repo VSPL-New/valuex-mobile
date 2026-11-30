@@ -31,6 +31,7 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'PAYMENT_REFUNDED' => l10n.notifPaymentRefundedTitle,
     'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredTitle,
     'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedTitle,
+    'RECEIPT_PROOF_REQUESTED' => l10n.notifReceiptRequestedTitle,
     _ => _offerTitle(l10n, notification) ?? notification.title,
   };
 }
@@ -108,6 +109,7 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'PAYMENT_REFUNDED' => l10n.notifPaymentRefundedBody,
     'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredBody,
     'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedBody,
+    'RECEIPT_PROOF_REQUESTED' => _receiptRequestedBody(l10n, params),
     _ => null,
   };
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
@@ -170,6 +172,13 @@ String? _orderStatusBody(AppLocalizations l10n, Map<String, dynamic> params) {
 }
 
 String? _text(Object? value) => value is String && value.isNotEmpty ? value : null;
+
+/// "Check it and confirm within 7 days" (US-030); null without the days, so the server's English
+/// text shows instead.
+String? _receiptRequestedBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final days = params['days'] is num ? (params['days'] as num).toInt() : null;
+  return days == null ? null : l10n.notifReceiptRequestedBody(days);
+}
 
 /// "Delhivery will collect Hero phone on Tue, 1 Dec" from the courier, item and date (US-027); null
 /// when one is missing, so the server's English text shows instead.

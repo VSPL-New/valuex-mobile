@@ -61,6 +61,12 @@ class ApiConstants {
   // Shipment tracking for the buyer and the seller (US-029)
   static String orderTracking(String orderId) => '/orders/$orderId/tracking';
 
+  // The buyer's receipt photos after delivery (US-030)
+  static String orderReceipt(String orderId) => '/orders/$orderId/receipt';
+  static String orderReceiptProofs(String orderId) => '/orders/$orderId/receipt/proofs';
+  static String orderReceiptProof(String orderId, String proofId) =>
+      '/orders/$orderId/receipt/proofs/$proofId';
+
   static const String listings = '/listings';
   static const String myListings = '/listings/mine';
   static const String sellerPlans = '/plans/seller';
