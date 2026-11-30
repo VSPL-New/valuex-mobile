@@ -16,6 +16,7 @@ String listingBadgeLabel(AppLocalizations l10n, ListingBadge badge) => switch (b
       ListingBadge.expired => l10n.myListingsBadgeExpired,
       ListingBadge.rejected => l10n.myListingsBadgeRejected,
       ListingBadge.unavailable => l10n.myListingsBadgeUnavailable,
+      ListingBadge.orderPlaced => l10n.myListingsBadgeOrderPlaced,
     };
 
 /// Sold, Rented or Leased, for a property the owner closed (US-118).
@@ -61,7 +62,10 @@ class ListingStatusBadge extends StatelessWidget {
 
   static (Color, Color) _colors(ListingBadge badge) => switch (badge) {
         ListingBadge.active => (AppColors.brandSuccessTint, AppColors.brandSuccessText),
-        ListingBadge.sold => (AppColors.brandSurfaceTint, AppColors.brandLink),
+        ListingBadge.sold || ListingBadge.orderPlaced => (
+            AppColors.brandSurfaceTint,
+            AppColors.brandLink
+          ),
         ListingBadge.processingPayment || ListingBadge.underReview => (
             AppColors.sellNoteTint,
             AppColors.brandForeground

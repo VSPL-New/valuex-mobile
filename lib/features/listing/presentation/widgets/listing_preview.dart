@@ -139,6 +139,7 @@ class _StatusBanner extends StatelessWidget {
         ListingBadge.expired => l10n.previewStatusExpired,
         ListingBadge.rejected => l10n.previewStatusRejected,
         ListingBadge.unavailable => l10n.previewStatusUnavailable,
+        ListingBadge.orderPlaced => l10n.previewStatusOrderPlaced,
       };
 }
 

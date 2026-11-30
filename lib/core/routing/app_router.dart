@@ -45,6 +45,8 @@ import '../../features/negotiation/presentation/negotiation_screen.dart';
 import '../../features/negotiation/presentation/offers_screen.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/cart/presentation/delivery_screen.dart';
+import '../../features/checkout/presentation/checkout_screen.dart';
+import '../../features/checkout/presentation/order_confirmation_screen.dart';
 import '../../features/order/presentation/packing/pack_and_upload_proof_screen.dart';
 import '../../features/order/presentation/pickup/schedule_pickup_screen.dart';
 import '../../features/order/presentation/tracking/tracking_screen.dart';
@@ -130,6 +132,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.cartDeliveryPattern,
         name: 'cartDelivery',
         builder: (context, state) => DeliveryScreen(itemId: state.pathParameters['itemId']!),
+      ),
+      GoRoute(
+        path: RouteNames.checkoutPattern,
+        name: 'checkout',
+        builder: (context, state) => CheckoutScreen.fromRoute(
+          checkoutId: state.pathParameters['checkoutId']!,
+          items: state.uri.queryParameters['items'],
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.checkoutConfirmationPattern,
+        name: 'checkoutConfirmation',
+        builder: (context, state) =>
+            OrderConfirmationScreen(checkoutId: state.pathParameters['checkoutId']!),
       ),
       GoRoute(
         path: RouteNames.negotiationPattern,

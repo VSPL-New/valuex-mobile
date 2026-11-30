@@ -1828,6 +1828,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myListingsBadgeUnavailable => 'Unavailable';
 
   @override
+  String get myListingsBadgeOrderPlaced => 'Order placed';
+
+  @override
   String myListingsViews(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1978,6 +1981,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewStatusUnavailable => 'This listing is not available to buyers.';
+
+  @override
+  String get previewStatusOrderPlaced => 'A buyer has paid for this item and an order is placed.';
 
   @override
   String previewReason(String reason) {
@@ -3894,9 +3900,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buyNowErrorRateLimited => 'Too many Buy Now attempts. Try again later';
 
   @override
-  String get buyNowReserved => 'Reserved for you. Checkout is coming soon';
-
-  @override
   String reservationTimeLeft(String time) {
     return '$time left';
   }
@@ -5062,4 +5065,209 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifPickedUpNoAwbBody(String courier, String orderNumber, String time) {
     return 'Picked up by $courier. Order $orderNumber, $time';
   }
+
+  @override
+  String get cartPickupNeedsPayNow => 'Checkout needs Pay Now. Choose Pay Now to include this item';
+
+  @override
+  String get checkoutTitle => 'Checkout';
+
+  @override
+  String get checkoutSummaryTitle => 'Order summary';
+
+  @override
+  String get checkoutRowItems => 'Item price';
+
+  @override
+  String get checkoutRowShipping => 'Shipping';
+
+  @override
+  String get checkoutRowFee => 'Platform fee';
+
+  @override
+  String get checkoutRowTotal => 'Total';
+
+  @override
+  String get checkoutTermsLabel =>
+      'I agree to the terms of this purchase. My payment is held in escrow until I confirm that I received the item.';
+
+  @override
+  String get checkoutContinue => 'Continue to payment';
+
+  @override
+  String checkoutPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get checkoutTryAgain => 'Try again';
+
+  @override
+  String get checkoutCancel => 'Cancel checkout';
+
+  @override
+  String checkoutLineLabel(String title, String amount, String seller) {
+    return '$title, $amount, from $seller';
+  }
+
+  @override
+  String get checkoutEmptyTitle => 'Nothing to check out';
+
+  @override
+  String get checkoutEmptyBody =>
+      'The items you chose are no longer in your cart or can\'t be bought.';
+
+  @override
+  String get checkoutBackToCart => 'Back to cart';
+
+  @override
+  String get checkoutTimedOutTitle => 'Payment timed out';
+
+  @override
+  String get checkoutLoadFailed => 'We couldn\'t load this checkout';
+
+  @override
+  String get checkoutInProgressTitle => 'You already have a checkout in progress';
+
+  @override
+  String get checkoutInProgressBody =>
+      'Resume it, or cancel it and start a new one with these items.';
+
+  @override
+  String get checkoutResume => 'Resume checkout';
+
+  @override
+  String get checkoutCancelAndContinue => 'Cancel it and continue';
+
+  @override
+  String get checkoutCheckAgain => 'Check again';
+
+  @override
+  String get checkoutErrorPaymentFailed => 'Payment unsuccessful. Please try again';
+
+  @override
+  String get checkoutErrorTimeout => 'Payment timed out. Your cart is still saved';
+
+  @override
+  String get checkoutErrorGatewayUnavailable => 'Payment service temporarily unavailable';
+
+  @override
+  String get checkoutErrorInsufficientBalance => 'Payment failed due to insufficient funds';
+
+  @override
+  String get checkoutErrorNotFound => 'This checkout was not found';
+
+  @override
+  String get checkoutErrorPickupPayment => 'Choose Pay Now to continue';
+
+  @override
+  String get checkoutErrorDeliveryNotChosen => 'Choose how to receive each item';
+
+  @override
+  String get checkoutErrorInProgress => 'You already have a checkout in progress';
+
+  @override
+  String get checkoutErrorAlreadyPaid => 'This checkout is already paid';
+
+  @override
+  String get checkoutErrorClosed => 'This checkout is closed. Your cart is still saved';
+
+  @override
+  String get checkoutClosedTitle => 'Checkout closed';
+
+  @override
+  String get checkoutConfirmedTitle => 'Order confirmed';
+
+  @override
+  String checkoutConfirmedSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your $count orders are placed',
+      one: 'Your order is placed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checkoutOrderNumber(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String checkoutSoldBy(String seller) {
+    return 'Sold by $seller';
+  }
+
+  @override
+  String get checkoutPaidByEscrow => 'Paid by escrow';
+
+  @override
+  String get checkoutTrackOrder => 'Track order';
+
+  @override
+  String get checkoutContinueShopping => 'Continue shopping';
+
+  @override
+  String get checkoutRefundedHeading => 'Refunded';
+
+  @override
+  String get checkoutRefundedNote =>
+      'We could not complete this item. The money for it has been refunded.';
+
+  @override
+  String checkoutOrdersPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'We\'re still placing $count orders. Check again in a moment.',
+      one: 'We\'re still placing 1 order. Check again in a moment.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifOrderPlacedTitle => 'Order placed';
+
+  @override
+  String notifOrderPlacedBody(String orderNumber) {
+    return 'Your order $orderNumber is confirmed';
+  }
+
+  @override
+  String get notifNewOrderTitle => 'New order';
+
+  @override
+  String notifNewOrderBody(String buyer, String item) {
+    return '$buyer bought $item';
+  }
+
+  @override
+  String get notifPaymentFailedTitle => 'Payment unsuccessful';
+
+  @override
+  String get notifPaymentFailedBody => 'Your cart is still saved';
+
+  @override
+  String get notifPaymentFailedFundsBody =>
+      'Payment failed due to insufficient funds. Your cart is still saved';
+
+  @override
+  String get notifPaymentRefundedTitle => 'Payment refunded';
+
+  @override
+  String get notifPaymentRefundedBody =>
+      'Your payment arrived after the checkout expired and has been refunded';
+
+  @override
+  String get notifCheckoutExpiredTitle => 'Payment timed out';
+
+  @override
+  String get notifCheckoutExpiredBody => 'Your cart is still saved';
+
+  @override
+  String get notifOrderRefundedTitle => 'Item refunded';
+
+  @override
+  String get notifOrderRefundedBody => 'We could not complete one of your items, refunded';
 }

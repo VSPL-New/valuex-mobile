@@ -42,11 +42,15 @@ enum ListingBadge {
   needsChanges,
   expired,
   rejected,
-  unavailable;
+  unavailable,
+
+  /// A buyer paid and an order exists (US-021); the listing is off sale.
+  orderPlaced;
 
   static ListingBadge forStatus(String status) => switch (status) {
         'PUBLISHED' => ListingBadge.active,
         'SOLD' => ListingBadge.sold,
+        'ORDER_CREATED' => ListingBadge.orderPlaced,
         'DRAFT' || 'PLAN_SELECTION_PENDING' || 'PLAN_PAYMENT_FAILED' => ListingBadge.draft,
         'PLAN_PAYMENT_PENDING' || 'PLAN_PAYMENT_SUCCESS' => ListingBadge.processingPayment,
         'TRUST_SAFETY_REVIEW' || 'APPROVED' => ListingBadge.underReview,

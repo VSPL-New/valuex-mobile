@@ -26,6 +26,15 @@ ApiError _refusal(String code, {Map<String, String> details = const {}}) => ApiE
       details: details,
     );
 
+/// Whether the Proceed to checkout button reacts to a tap.
+bool _checkoutButtonEnabled(WidgetTester tester) {
+  final inkWells = tester.widgetList<InkWell>(find.ancestor(
+    of: find.text('Proceed to checkout'),
+    matching: find.byType(InkWell),
+  ));
+  return inkWells.any((inkWell) => inkWell.onTap != null);
+}
+
 void main() {
   setUpAll(loadBrandFonts);
 
@@ -62,6 +71,17 @@ void main() {
           path: RouteNames.cartDeliveryPattern,
           builder: (context, state) =>
               Scaffold(body: Text('delivery screen ${state.pathParameters['itemId']}')),
+        ),
+        GoRoute(
+          path: RouteNames.checkoutPattern,
+          builder: (context, state) => Scaffold(
+            body: Column(
+              children: [
+                Text('checkout screen ${state.uri.queryParameters['items']}'),
+                TextButton(onPressed: () => context.pop(), child: const Text('leave checkout')),
+              ],
+            ),
+          ),
         ),
         GoRoute(
           path: RouteNames.home,
@@ -135,22 +155,18 @@ void main() {
       expect(find.text('No longer available'), findsNWidgets(2));
     });
 
-    testWidgets('the total counts only what can be bought now and checkout stays off',
-        (tester) async {
+    testWidgets(
+        'the total counts only what can be bought now and checkout stays off without a '
+        'delivery choice', (tester) async {
       cartHolds(mixed);
       await open(tester);
 
       expect(find.text('Total'), findsOneWidget);
       expect(find.textContaining('4,500.50'), findsWidgets);
       expect(find.text('Proceed to checkout'), findsOneWidget);
-      expect(find.text('Checkout is coming soon'), findsOneWidget);
-      final button = find.ancestor(
-        of: find.text('Proceed to checkout'),
-        matching: find.byWidgetPredicate((w) => w is InkWell || w is ElevatedButton),
-      );
-      for (final widget in tester.widgetList<Widget>(button)) {
-        if (widget is InkWell) expect(widget.onTap, isNull);
-      }
+      expect(find.text('Checkout is coming soon'), findsNothing);
+      expect(find.text('Choose how to receive each item'), findsOneWidget);
+      expect(_checkoutButtonEnabled(tester), isFalse);
     });
 
     testWidgets('an expired line says it left the cart and shows no countdown for the line',
@@ -166,6 +182,88 @@ void main() {
       expect(find.text('Cart item expired. Please add again'), findsOneWidget);
       expect(find.text('Price acceptance expired. Make a new offer'), findsOneWidget);
       expect(find.textContaining('Leaves your cart in'), findsOneWidget);
+    });
+  });
+
+  group('checkout from the cart (US-021)', () {
+    final delivered =
+        deliveryJson(mode: 'DELIVERY', addressId: 'a1', cost: '60.00', eta: '2026-11-25');
+
+    testWidgets('a line with a delivery choice enables checkout and the caption goes',
+        (tester) async {
+      cartHolds([
+        groupJson('s1', 'Asha K', [lineJson('i1', delivery: delivered)]),
+      ]);
+      await open(tester);
+
+      expect(_checkoutButtonEnabled(tester), isTrue);
+      expect(find.text('Checkout is coming soon'), findsNothing);
+      expect(find.text('Choose how to receive each item'), findsNothing);
+    });
+
+    testWidgets(
+        'checkout opens with only the lines that are ready and the cart is read again after',
+        (tester) async {
+      cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson('i1', delivery: delivered),
+          lineJson('i2', title: 'Desk'),
+          lineJson(
+            'i3',
+            title: 'Sofa',
+            delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_NOW'),
+          ),
+          lineJson(
+            'i4',
+            title: 'Lamp',
+            delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_AT_PICKUP'),
+          ),
+          lineJson('i5', title: 'Chair', status: 'PENDING', delivery: delivered),
+        ]),
+      ]);
+      await open(tester, size: const Size(390, 2400));
+
+      await tester.tap(find.text('Proceed to checkout'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('checkout screen i1,i3'), findsOneWidget);
+
+      await tester.tap(find.text('leave checkout'));
+      await tester.pumpAndSettle();
+
+      verify(() => cart.get()).called(2);
+    });
+
+    testWidgets('a Pay at Pickup line says checkout needs Pay Now and does not enable checkout',
+        (tester) async {
+      cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson(
+            'i1',
+            delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_AT_PICKUP'),
+          ),
+        ]),
+      ]);
+      await open(tester);
+
+      expect(
+          find.text('Checkout needs Pay Now. Choose Pay Now to include this item'), findsOneWidget);
+      expect(_checkoutButtonEnabled(tester), isFalse);
+    });
+
+    testWidgets('a line that cannot be bought gets no Pay Now note', (tester) async {
+      cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson(
+            'i1',
+            status: 'PENDING',
+            delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_AT_PICKUP'),
+          ),
+        ]),
+      ]);
+      await open(tester);
+
+      expect(find.textContaining('Checkout needs Pay Now'), findsNothing);
     });
   });
 

@@ -51,6 +51,14 @@ class CartLine {
     this.delivery = CartDelivery.none,
   });
 
+  /// The line can go to checkout now: it can be bought, its delivery is chosen and, for self-pickup, it
+  /// is paid now (checkout takes only Pay Now lines until Pay at Pickup ships, US-022).
+  bool get readyForCheckout =>
+      status.payable && delivery.chosen && delivery.paymentOption != PaymentOption.payAtPickup;
+
+  /// A line that can be bought but is set to Pay at Pickup, which checkout cannot take yet.
+  bool get needsPayNow => status.payable && delivery.paymentOption == PaymentOption.payAtPickup;
+
   factory CartLine.fromJson(Map<String, dynamic> json) => CartLine(
         itemId: json['itemId'] as String,
         listingId: json['listingId'] as String,
@@ -106,6 +114,13 @@ class CartData {
   });
 
   bool get isEmpty => itemCount == 0;
+
+  /// The lines that can go to checkout now (see [CartLine.readyForCheckout]).
+  List<CartLine> get checkoutLines => [
+        for (final group in groups)
+          for (final line in group.items)
+            if (line.readyForCheckout) line,
+      ];
 
   /// The total of the lines that can be bought now, at their agreed prices.
   num get payableTotal => [

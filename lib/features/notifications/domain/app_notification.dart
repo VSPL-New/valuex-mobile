@@ -17,7 +17,9 @@ const Map<NotificationCategory, List<String>> _categoryPrefixes = {
   NotificationCategory.account: ['ACCOUNT_', 'AADHAAR_'],
   NotificationCategory.orders: [
     'ORDER_',
+    'NEW_ORDER',
     'PAYMENT_',
+    'CHECKOUT_',
     'ESCROW_',
     'SHIPMENT_',
     'DELIVERY_',

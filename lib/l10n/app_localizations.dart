@@ -3309,6 +3309,12 @@ abstract class AppLocalizations {
   /// **'Unavailable'**
   String get myListingsBadgeUnavailable;
 
+  /// No description provided for @myListingsBadgeOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed'**
+  String get myListingsBadgeOrderPlaced;
+
   /// No description provided for @myListingsViews.
   ///
   /// In en, this message translates to:
@@ -3536,6 +3542,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This listing is not available to buyers.'**
   String get previewStatusUnavailable;
+
+  /// No description provided for @previewStatusOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'A buyer has paid for this item and an order is placed.'**
+  String get previewStatusOrderPlaced;
 
   /// No description provided for @previewReason.
   ///
@@ -6789,12 +6801,6 @@ abstract class AppLocalizations {
   /// **'Too many Buy Now attempts. Try again later'**
   String get buyNowErrorRateLimited;
 
-  /// No description provided for @buyNowReserved.
-  ///
-  /// In en, this message translates to:
-  /// **'Reserved for you. Checkout is coming soon'**
-  String get buyNowReserved;
-
   /// No description provided for @reservationTimeLeft.
   ///
   /// In en, this message translates to:
@@ -8828,6 +8834,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Picked up by {courier}. Order {orderNumber}, {time}'**
   String notifPickedUpNoAwbBody(String courier, String orderNumber, String time);
+
+  /// No description provided for @cartPickupNeedsPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout needs Pay Now. Choose Pay Now to include this item'**
+  String get cartPickupNeedsPayNow;
+
+  /// No description provided for @checkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkoutTitle;
+
+  /// No description provided for @checkoutSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order summary'**
+  String get checkoutSummaryTitle;
+
+  /// No description provided for @checkoutRowItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Item price'**
+  String get checkoutRowItems;
+
+  /// No description provided for @checkoutRowShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get checkoutRowShipping;
+
+  /// No description provided for @checkoutRowFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform fee'**
+  String get checkoutRowFee;
+
+  /// No description provided for @checkoutRowTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get checkoutRowTotal;
+
+  /// No description provided for @checkoutTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms of this purchase. My payment is held in escrow until I confirm that I received the item.'**
+  String get checkoutTermsLabel;
+
+  /// No description provided for @checkoutContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get checkoutContinue;
+
+  /// No description provided for @checkoutPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String checkoutPay(String amount);
+
+  /// No description provided for @checkoutTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get checkoutTryAgain;
+
+  /// No description provided for @checkoutCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel checkout'**
+  String get checkoutCancel;
+
+  /// No description provided for @checkoutLineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {amount}, from {seller}'**
+  String checkoutLineLabel(String title, String amount, String seller);
+
+  /// No description provided for @checkoutEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check out'**
+  String get checkoutEmptyTitle;
+
+  /// No description provided for @checkoutEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The items you chose are no longer in your cart or can\'t be bought.'**
+  String get checkoutEmptyBody;
+
+  /// No description provided for @checkoutBackToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to cart'**
+  String get checkoutBackToCart;
+
+  /// No description provided for @checkoutTimedOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment timed out'**
+  String get checkoutTimedOutTitle;
+
+  /// No description provided for @checkoutLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this checkout'**
+  String get checkoutLoadFailed;
+
+  /// No description provided for @checkoutInProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a checkout in progress'**
+  String get checkoutInProgressTitle;
+
+  /// No description provided for @checkoutInProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume it, or cancel it and start a new one with these items.'**
+  String get checkoutInProgressBody;
+
+  /// No description provided for @checkoutResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume checkout'**
+  String get checkoutResume;
+
+  /// No description provided for @checkoutCancelAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel it and continue'**
+  String get checkoutCancelAndContinue;
+
+  /// No description provided for @checkoutCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get checkoutCheckAgain;
+
+  /// No description provided for @checkoutErrorPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment unsuccessful. Please try again'**
+  String get checkoutErrorPaymentFailed;
+
+  /// No description provided for @checkoutErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment timed out. Your cart is still saved'**
+  String get checkoutErrorTimeout;
+
+  /// No description provided for @checkoutErrorGatewayUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment service temporarily unavailable'**
+  String get checkoutErrorGatewayUnavailable;
+
+  /// No description provided for @checkoutErrorInsufficientBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed due to insufficient funds'**
+  String get checkoutErrorInsufficientBalance;
+
+  /// No description provided for @checkoutErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkout was not found'**
+  String get checkoutErrorNotFound;
+
+  /// No description provided for @checkoutErrorPickupPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Pay Now to continue'**
+  String get checkoutErrorPickupPayment;
+
+  /// No description provided for @checkoutErrorDeliveryNotChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to receive each item'**
+  String get checkoutErrorDeliveryNotChosen;
+
+  /// No description provided for @checkoutErrorInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a checkout in progress'**
+  String get checkoutErrorInProgress;
+
+  /// No description provided for @checkoutErrorAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkout is already paid'**
+  String get checkoutErrorAlreadyPaid;
+
+  /// No description provided for @checkoutErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkout is closed. Your cart is still saved'**
+  String get checkoutErrorClosed;
+
+  /// No description provided for @checkoutClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout closed'**
+  String get checkoutClosedTitle;
+
+  /// No description provided for @checkoutConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmed'**
+  String get checkoutConfirmedTitle;
+
+  /// No description provided for @checkoutConfirmedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your order is placed} other{Your {count} orders are placed}}'**
+  String checkoutConfirmedSubtitle(int count);
+
+  /// No description provided for @checkoutOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String checkoutOrderNumber(String number);
+
+  /// No description provided for @checkoutSoldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by {seller}'**
+  String checkoutSoldBy(String seller);
+
+  /// No description provided for @checkoutPaidByEscrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by escrow'**
+  String get checkoutPaidByEscrow;
+
+  /// No description provided for @checkoutTrackOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get checkoutTrackOrder;
+
+  /// No description provided for @checkoutContinueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get checkoutContinueShopping;
+
+  /// No description provided for @checkoutRefundedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get checkoutRefundedHeading;
+
+  /// No description provided for @checkoutRefundedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not complete this item. The money for it has been refunded.'**
+  String get checkoutRefundedNote;
+
+  /// No description provided for @checkoutOrdersPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{We\'re still placing 1 order. Check again in a moment.} other{We\'re still placing {count} orders. Check again in a moment.}}'**
+  String checkoutOrdersPending(int count);
+
+  /// No description provided for @notifOrderPlacedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed'**
+  String get notifOrderPlacedTitle;
+
+  /// No description provided for @notifOrderPlacedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order {orderNumber} is confirmed'**
+  String notifOrderPlacedBody(String orderNumber);
+
+  /// No description provided for @notifNewOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get notifNewOrderTitle;
+
+  /// No description provided for @notifNewOrderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{buyer} bought {item}'**
+  String notifNewOrderBody(String buyer, String item);
+
+  /// No description provided for @notifPaymentFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment unsuccessful'**
+  String get notifPaymentFailedTitle;
+
+  /// No description provided for @notifPaymentFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is still saved'**
+  String get notifPaymentFailedBody;
+
+  /// No description provided for @notifPaymentFailedFundsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed due to insufficient funds. Your cart is still saved'**
+  String get notifPaymentFailedFundsBody;
+
+  /// No description provided for @notifPaymentRefundedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment refunded'**
+  String get notifPaymentRefundedTitle;
+
+  /// No description provided for @notifPaymentRefundedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment arrived after the checkout expired and has been refunded'**
+  String get notifPaymentRefundedBody;
+
+  /// No description provided for @notifCheckoutExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment timed out'**
+  String get notifCheckoutExpiredTitle;
+
+  /// No description provided for @notifCheckoutExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is still saved'**
+  String get notifCheckoutExpiredBody;
+
+  /// No description provided for @notifOrderRefundedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item refunded'**
+  String get notifOrderRefundedTitle;
+
+  /// No description provided for @notifOrderRefundedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not complete one of your items, refunded'**
+  String get notifOrderRefundedBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
