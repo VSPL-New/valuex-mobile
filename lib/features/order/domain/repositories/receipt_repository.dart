@@ -25,4 +25,8 @@ abstract class ReceiptRepository {
 
   /// Removes a draft photo; a photo already gone is not an error.
   Future<void> removeProof(String orderId, String proofId);
+
+  /// Confirms the item arrived in good condition and completes the order (US-031, one-time). The
+  /// same [idempotencyKey] again answers with the completed order.
+  Future<ReceiptView> confirm(String orderId, String idempotencyKey);
 }

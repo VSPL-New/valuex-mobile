@@ -5393,4 +5393,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifReceiptRequestedBody(int days) {
     return 'Check it and confirm within $days days';
   }
+
+  @override
+  String get confirmReceiptQuestion => 'Confirm item received in good condition?';
+
+  @override
+  String get confirmReceiptQuestionBody =>
+      'Check the item matches the description before you confirm.';
+
+  @override
+  String get confirmReceiptContinue => 'Yes, continue';
+
+  @override
+  String get confirmReceiptWarningTitle => 'This can\'t be undone';
+
+  @override
+  String get confirmReceiptCannotUndo => 'Once confirmed, you cannot dispute quality';
+
+  @override
+  String get confirmReceiptReleaseNote =>
+      'The payment will be released from escrow to the seller and the order will be completed.';
+
+  @override
+  String get confirmReceiptCompleteNote => 'The order will be completed.';
+
+  @override
+  String get confirmReceiptConfirm => 'Confirm';
+
+  @override
+  String get confirmReceiptSending => 'Confirming';
+
+  @override
+  String get receiptThanksPaid => 'Thanks! The seller will be paid';
+
+  @override
+  String get receiptThanksComplete => 'Thanks! The order is complete';
+
+  @override
+  String get receiptRateTitle => 'How was your experience?';
+
+  @override
+  String get receiptRateBody => 'Your rating helps other buyers choose with confidence.';
+
+  @override
+  String get receiptRateSeller => 'Rate the seller';
+
+  @override
+  String get receiptAlreadyConfirmed => 'Item already confirmed';
+
+  @override
+  String get receiptDisputePending => 'Cannot release payment during active dispute';
+
+  @override
+  String get notifOrderConfirmedTitle => 'Item received';
+
+  @override
+  String notifOrderConfirmedBody(String buyer, String orderNumber) {
+    return '$buyer confirmed receipt of $orderNumber';
+  }
+
+  @override
+  String get notifOrderAutoConfirmedTitle => 'Order completed';
+
+  @override
+  String get notifOrderAutoConfirmedBody => 'Payment auto-released due to no response';
+
+  @override
+  String get notifReceiptReminderTitle => 'Confirm your item';
+
+  @override
+  String notifReceiptReminderBody(int hours) {
+    return '$hours hours left to confirm or report a problem';
+  }
 }

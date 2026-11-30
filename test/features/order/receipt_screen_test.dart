@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -164,13 +165,151 @@ void main() {
     expect(find.text('Item doesn\'t match? File a dispute before confirming'), findsOneWidget);
     expect(find.byKey(const ValueKey('receipt-seller-photos')), findsNothing);
 
-    // Photos are optional (plan G13): the button works at 0/3; confirming is US-031 (plan G2).
+    // Photos are optional (plan G13): the button works at 0/3 and opens the confirmation (US-031).
     final confirm = find.byKey(const ValueKey('receipt-confirm'));
     await tester.ensureVisible(confirm);
     expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
     await tester.tap(confirm);
-    await tester.pump();
-    expect(find.byType(SnackBar), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('confirm-receipt-step-1')), findsOneWidget);
+  });
+
+  group('confirm (US-031)', () {
+    Future<void> openDialog(WidgetTester tester) async {
+      final confirm = find.byKey(const ValueKey('receipt-confirm'));
+      await tester.ensureVisible(confirm);
+      await tester.tap(confirm);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> goThrough(WidgetTester tester) async {
+      await openDialog(tester);
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-continue')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-send')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('asks twice, warns it cannot be undone, then shows the thank-you and rating card',
+        (tester) async {
+      await pump(tester);
+
+      await openDialog(tester);
+      expect(find.text('Confirm item received in good condition?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-continue')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('confirm-receipt-step-2')), findsOneWidget);
+      expect(find.text('Once confirmed, you cannot dispute quality'), findsOneWidget);
+      expect(
+        find.text(
+            'The payment will be released from escrow to the seller and the order will be completed.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-send')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.text('Thanks! The seller will be paid'), findsOneWidget);
+      expect(find.byKey(const ValueKey('receipt-confirm')), findsNothing);
+      expect(find.byKey(const ValueKey('receipt-report-problem')), findsNothing);
+      final rate = find.byKey(const ValueKey('receipt-rate-seller'));
+      await tester.ensureVisible(rate);
+      await tester.tap(rate);
+      await tester.pump();
+      expect(find.byType(SnackBar), findsOneWidget);
+    });
+
+    testWidgets('Cancel and Back leave the order as it is', (tester) async {
+      final repo = mockRepo(_view());
+      await pump(tester, repo: repo);
+
+      await openDialog(tester);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+
+      await openDialog(tester);
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-continue')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Back'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('confirm-receipt-step-1')), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      verifyNever(() => repo.confirm(any(), any()));
+      expect(find.byKey(const ValueKey('receipt-confirm')), findsOneWidget);
+    });
+
+    testWidgets('shows a spinner while sending and says the Pay at Pickup thank-you',
+        (tester) async {
+      final repo = mockRepo(_view(paidOnline: false));
+      final done = Completer<ReceiptView>();
+      when(() => repo.confirm('o1', any())).thenAnswer((_) => done.future);
+      await pump(tester, repo: repo);
+
+      await openDialog(tester);
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-continue')));
+      await tester.pumpAndSettle();
+      expect(find.text('The order will be completed.'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-send')));
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(
+          tester.widget<FilledButton>(find.byKey(const ValueKey('confirm-receipt-send'))).onPressed,
+          isNull);
+
+      done.complete(_view(paidOnline: false, actions: const [ReceiptActions.rateSeller]));
+      await tester.pumpAndSettle();
+      expect(find.text('Thanks! The order is complete'), findsOneWidget);
+    });
+
+    testWidgets('says the item is already confirmed and reloads', (tester) async {
+      final repo = mockRepo(_view());
+      when(() => repo.confirm('o1', any())).thenAnswer((_) async {
+        when(() => repo.receipt('o1'))
+            .thenAnswer((_) async => _view(actions: const [ReceiptActions.rateSeller]));
+        throw const ApiError(
+            type: ApiErrorType.business,
+            message: 'Item already confirmed',
+            code: ReceiptErrors.alreadyConfirmed);
+      });
+      await pump(tester, repo: repo);
+
+      await goThrough(tester);
+
+      expect(find.text('Item already confirmed'), findsOneWidget);
+      expect(find.text('Delivery confirmed'), findsOneWidget);
+      expect(find.byKey(const ValueKey('receipt-rate-seller')), findsOneWidget);
+    });
+
+    testWidgets('says a dispute or hold stops the payment, and other errors as usual',
+        (tester) async {
+      final repo = mockRepo(_view());
+      when(() => repo.confirm('o1', any())).thenThrow(const ApiError(
+          type: ApiErrorType.business, message: 'x', code: ReceiptErrors.disputePending));
+      await pump(tester, repo: repo);
+
+      await goThrough(tester);
+      expect(find.text('Cannot release payment during active dispute'), findsOneWidget);
+      expect(find.byKey(const ValueKey('receipt-confirm')), findsOneWidget);
+
+      when(() => repo.confirm('o1', any())).thenThrow(
+          const ApiError(type: ApiErrorType.business, message: 'x', code: 'ERROR_ORDER_NOT_FOUND'));
+      await goThrough(tester);
+      expect(find.text('This order was not found'), findsOneWidget);
+    });
+
+    testWidgets('the dialog fits 320 px with 200 % text in Hindi', (tester) async {
+      await pump(tester, locale: const Locale('hi'), textScale: 2, width: 960);
+
+      await openDialog(tester);
+      expect(find.text('क्या सामान अच्छी हालत में मिल गया है?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('confirm-receipt-continue')));
+      await tester.pumpAndSettle();
+      expect(find.text('पुष्टि के बाद आप गुणवत्ता पर विवाद नहीं कर सकते'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   testWidgets('adds a package photo to slot 1 and item photos to slots 2 and 3', (tester) async {

@@ -5397,4 +5397,76 @@ class AppLocalizationsHi extends AppLocalizations {
   String notifReceiptRequestedBody(int days) {
     return 'इसे जाँचें और $days दिनों में पुष्टि करें';
   }
+
+  @override
+  String get confirmReceiptQuestion => 'क्या सामान अच्छी हालत में मिल गया है?';
+
+  @override
+  String get confirmReceiptQuestionBody =>
+      'पुष्टि करने से पहले जाँच लें कि सामान विवरण से मेल खाता है।';
+
+  @override
+  String get confirmReceiptContinue => 'हाँ, आगे बढ़ें';
+
+  @override
+  String get confirmReceiptWarningTitle => 'इसे वापस नहीं लिया जा सकता';
+
+  @override
+  String get confirmReceiptCannotUndo => 'पुष्टि के बाद आप गुणवत्ता पर विवाद नहीं कर सकते';
+
+  @override
+  String get confirmReceiptReleaseNote =>
+      'भुगतान एस्क्रो से विक्रेता को भेज दिया जाएगा और ऑर्डर पूरा हो जाएगा।';
+
+  @override
+  String get confirmReceiptCompleteNote => 'ऑर्डर पूरा हो जाएगा।';
+
+  @override
+  String get confirmReceiptConfirm => 'पुष्टि करें';
+
+  @override
+  String get confirmReceiptSending => 'पुष्टि हो रही है';
+
+  @override
+  String get receiptThanksPaid => 'धन्यवाद! विक्रेता को भुगतान कर दिया जाएगा';
+
+  @override
+  String get receiptThanksComplete => 'धन्यवाद! ऑर्डर पूरा हो गया है';
+
+  @override
+  String get receiptRateTitle => 'आपका अनुभव कैसा रहा?';
+
+  @override
+  String get receiptRateBody => 'आपकी रेटिंग दूसरे खरीदारों को भरोसे से चुनने में मदद करती है।';
+
+  @override
+  String get receiptRateSeller => 'विक्रेता को रेटिंग दें';
+
+  @override
+  String get receiptAlreadyConfirmed => 'सामान की पुष्टि पहले ही हो चुकी है';
+
+  @override
+  String get receiptDisputePending => 'विवाद चलने के दौरान भुगतान जारी नहीं किया जा सकता';
+
+  @override
+  String get notifOrderConfirmedTitle => 'सामान मिल गया';
+
+  @override
+  String notifOrderConfirmedBody(String buyer, String orderNumber) {
+    return '$buyer ने $orderNumber मिलने की पुष्टि की';
+  }
+
+  @override
+  String get notifOrderAutoConfirmedTitle => 'ऑर्डर पूरा हुआ';
+
+  @override
+  String get notifOrderAutoConfirmedBody => 'कोई जवाब न मिलने पर भुगतान अपने आप जारी कर दिया गया';
+
+  @override
+  String get notifReceiptReminderTitle => 'अपने सामान की पुष्टि करें';
+
+  @override
+  String notifReceiptReminderBody(int hours) {
+    return 'पुष्टि करने या समस्या बताने के लिए $hours घंटे बचे हैं';
+  }
 }

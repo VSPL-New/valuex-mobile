@@ -48,6 +48,7 @@ class _FakeApi extends Fake implements ApiClient {
     bool authenticated = true,
     String? bearerToken,
     Duration? receiveTimeout,
+    Map<String, String>? headers,
     T Function(Object? data)? parse,
   }) async {
     method = 'POST';

@@ -9380,6 +9380,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check it and confirm within {days} days'**
   String notifReceiptRequestedBody(int days);
+
+  /// No description provided for @confirmReceiptQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm item received in good condition?'**
+  String get confirmReceiptQuestion;
+
+  /// No description provided for @confirmReceiptQuestionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the item matches the description before you confirm.'**
+  String get confirmReceiptQuestionBody;
+
+  /// No description provided for @confirmReceiptContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, continue'**
+  String get confirmReceiptContinue;
+
+  /// No description provided for @confirmReceiptWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone'**
+  String get confirmReceiptWarningTitle;
+
+  /// No description provided for @confirmReceiptCannotUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Once confirmed, you cannot dispute quality'**
+  String get confirmReceiptCannotUndo;
+
+  /// No description provided for @confirmReceiptReleaseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment will be released from escrow to the seller and the order will be completed.'**
+  String get confirmReceiptReleaseNote;
+
+  /// No description provided for @confirmReceiptCompleteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The order will be completed.'**
+  String get confirmReceiptCompleteNote;
+
+  /// No description provided for @confirmReceiptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmReceiptConfirm;
+
+  /// No description provided for @confirmReceiptSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming'**
+  String get confirmReceiptSending;
+
+  /// No description provided for @receiptThanksPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! The seller will be paid'**
+  String get receiptThanksPaid;
+
+  /// No description provided for @receiptThanksComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! The order is complete'**
+  String get receiptThanksComplete;
+
+  /// No description provided for @receiptRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your experience?'**
+  String get receiptRateTitle;
+
+  /// No description provided for @receiptRateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating helps other buyers choose with confidence.'**
+  String get receiptRateBody;
+
+  /// No description provided for @receiptRateSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the seller'**
+  String get receiptRateSeller;
+
+  /// No description provided for @receiptAlreadyConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Item already confirmed'**
+  String get receiptAlreadyConfirmed;
+
+  /// No description provided for @receiptDisputePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot release payment during active dispute'**
+  String get receiptDisputePending;
+
+  /// No description provided for @notifOrderConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item received'**
+  String get notifOrderConfirmedTitle;
+
+  /// No description provided for @notifOrderConfirmedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{buyer} confirmed receipt of {orderNumber}'**
+  String notifOrderConfirmedBody(String buyer, String orderNumber);
+
+  /// No description provided for @notifOrderAutoConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order completed'**
+  String get notifOrderAutoConfirmedTitle;
+
+  /// No description provided for @notifOrderAutoConfirmedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment auto-released due to no response'**
+  String get notifOrderAutoConfirmedBody;
+
+  /// No description provided for @notifReceiptReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your item'**
+  String get notifReceiptReminderTitle;
+
+  /// No description provided for @notifReceiptReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours left to confirm or report a problem'**
+  String notifReceiptReminderBody(int hours);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

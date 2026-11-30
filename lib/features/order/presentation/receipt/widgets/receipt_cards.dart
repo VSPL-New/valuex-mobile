@@ -312,3 +312,81 @@ class ReceiptAcknowledgeNote extends StatelessWidget {
     );
   }
 }
+
+/// The order is completed (US-031): a thank-you line right after the buyer confirmed (escrow or
+/// Pay at Pickup wording), otherwise "Delivery confirmed", and the card to rate the seller, which
+/// says "coming soon" until ratings (Sprint 8, plan G7).
+class ReceiptCompletedCard extends StatelessWidget {
+  final ReceiptView view;
+  final bool justConfirmed;
+  final VoidCallback onRate;
+
+  const ReceiptCompletedCard({
+    super.key,
+    required this.view,
+    required this.justConfirmed,
+    required this.onRate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final message = !justConfirmed
+        ? l10n.receiptCompleted
+        : view.paidOnline
+            ? l10n.receiptThanksPaid
+            : l10n.receiptThanksComplete;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DecoratedBox(
+          decoration: _card(color: AppColors.brandSuccessTint, border: AppColors.brandSuccess),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: [
+                const Icon(Icons.check_circle, color: AppColors.brandSuccess),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Semantics(
+                    liveRegion: justConfirmed,
+                    child: Text(
+                      message,
+                      key: const ValueKey('receipt-completed'),
+                      style: AppTextStyles.label.copyWith(color: AppColors.brandSuccessText),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (view.canRate) ...[
+          const SizedBox(height: AppSpacing.md),
+          DecoratedBox(
+            decoration: _card(),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.receiptRateTitle, style: AppTextStyles.sectionTitle),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(l10n.receiptRateBody, style: AppTextStyles.caption),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    key: const ValueKey('receipt-rate-seller'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    onPressed: onRate,
+                    icon: const Icon(Icons.star_outline),
+                    label: Text(l10n.receiptRateSeller),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}

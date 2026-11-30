@@ -66,6 +66,8 @@ class ApiConstants {
   static String orderReceiptProofs(String orderId) => '/orders/$orderId/receipt/proofs';
   static String orderReceiptProof(String orderId, String proofId) =>
       '/orders/$orderId/receipt/proofs/$proofId';
+  // The buyer's one-time confirmation that completes the order (US-031)
+  static String orderConfirmReceipt(String orderId) => '/orders/$orderId/confirm-receipt';
 
   static const String listings = '/listings';
   static const String myListings = '/listings/mine';

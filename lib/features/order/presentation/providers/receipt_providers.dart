@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/network/api_client.dart';
@@ -64,11 +66,19 @@ class ReceiptState {
   final Object? error;
   final List<PendingReceiptPhoto> pending;
 
+  /// The confirmation is on its way to the server (US-031).
+  final bool isConfirming;
+
+  /// The buyer confirmed on this screen just now: the thank-you line shows (US-031).
+  final bool justConfirmed;
+
   const ReceiptState({
     this.view,
     this.isLoading = true,
     this.error,
     this.pending = const [],
+    this.isConfirming = false,
+    this.justConfirmed = false,
   });
 
   ReceiptRules get rules => view?.rules ?? const ReceiptRules();
@@ -92,23 +102,33 @@ class ReceiptState {
     Object? error,
     bool clearError = false,
     List<PendingReceiptPhoto>? pending,
+    bool? isConfirming,
+    bool? justConfirmed,
   }) {
     return ReceiptState(
       view: view ?? this.view,
       isLoading: isLoading ?? this.isLoading,
       error: clearError ? null : (error ?? this.error),
       pending: pending ?? this.pending,
+      isConfirming: isConfirming ?? this.isConfirming,
+      justConfirmed: justConfirmed ?? this.justConfirmed,
     );
   }
 }
 
 /// Confirm Delivery (US-030, Sprint 6 LLD I.5) for one order: photos are optional; each uploads
 /// and is attached on its own, so a poor network loses nothing and the buyer can still confirm.
+/// Confirming (US-031) is one-time; each attempt has its own idempotency key, kept for a retry
+/// after a lost connection so the server answers it once.
 class ReceiptController extends Notifier<ReceiptState> {
   final String orderId;
+  final String Function() _newKey;
   int _nextLocalId = 0;
+  String? _confirmKey;
+  bool _keepKey = false;
 
-  ReceiptController(this.orderId);
+  ReceiptController(this.orderId, {String Function()? newKey})
+      : _newKey = newKey ?? const Uuid().v4;
 
   ReceiptRepository get _repository => ref.read(receiptRepositoryProvider);
 
@@ -178,6 +198,32 @@ class ReceiptController extends Notifier<ReceiptState> {
       );
       return null;
     } on ApiError catch (error) {
+      return error;
+    }
+  }
+
+  /// The confirmation dialog opened: a new attempt gets a new key, unless the last one was lost on
+  /// the way and may have reached the server.
+  void beginConfirm() {
+    if (!_keepKey || _confirmKey == null) _confirmKey = _newKey();
+    _keepKey = false;
+  }
+
+  /// Confirms the item and completes the order (US-031). Returns why it did not, or null. An order
+  /// already completed (elsewhere, or by the 7-day auto-confirmation) is reloaded.
+  Future<ApiError?> confirm() async {
+    final key = _confirmKey ??= _newKey();
+    state = state.copyWith(isConfirming: true);
+    try {
+      final view = await _repository.confirm(orderId, key);
+      if (!ref.mounted) return null;
+      state = state.copyWith(view: view, isConfirming: false, justConfirmed: true);
+      return null;
+    } on ApiError catch (error) {
+      if (!ref.mounted) return error;
+      state = state.copyWith(isConfirming: false);
+      _keepKey = _retryable(error);
+      if (error.code == ReceiptErrors.alreadyConfirmed) unawaited(load());
       return error;
     }
   }

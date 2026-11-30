@@ -123,13 +123,15 @@ class ApiClient {
   }
 
   /// [bearerToken] sends that token instead of the stored one, without a refresh on 401.
-  /// [receiveTimeout] waits longer than the default for this one request.
+  /// [receiveTimeout] waits longer than the default for this one request. [headers] are added to
+  /// this request only (for example an `Idempotency-Key`).
   Future<T> post<T>(
     String path, {
     Object? data,
     bool authenticated = true,
     String? bearerToken,
     Duration? receiveTimeout,
+    Map<String, String>? headers,
     T Function(Object? data)? parse,
   }) {
     return _send(
@@ -140,6 +142,7 @@ class ApiClient {
           authenticated && bearerToken == null,
           bearerToken: bearerToken,
           receiveTimeout: receiveTimeout,
+          headers: headers,
         ),
       ),
       parse,
@@ -202,10 +205,19 @@ class ApiClient {
     );
   }
 
-  Options _options(bool authenticated, {String? bearerToken, Duration? receiveTimeout}) {
+  Options _options(
+    bool authenticated, {
+    String? bearerToken,
+    Duration? receiveTimeout,
+    Map<String, String>? headers,
+  }) {
+    final all = {
+      ...?headers,
+      if (bearerToken != null) 'Authorization': 'Bearer $bearerToken',
+    };
     return Options(
       extra: {ApiRequestFlags.authenticated: authenticated},
-      headers: bearerToken == null ? null : {'Authorization': 'Bearer $bearerToken'},
+      headers: all.isEmpty ? null : all,
       receiveTimeout: receiveTimeout,
     );
   }

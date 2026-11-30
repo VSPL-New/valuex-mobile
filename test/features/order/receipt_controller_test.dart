@@ -196,6 +196,94 @@ void main() {
     verifyNever(() => repository.removeProof(any(), any()));
   });
 
+  group('confirm (US-031)', () {
+    const completed = ReceiptView(
+      orderId: 'o1',
+      orderNumber: 'VX-1',
+      itemAmount: 120000,
+      actions: [ReceiptActions.rateSeller],
+    );
+    const already = ApiError(
+      type: ApiErrorType.business,
+      message: 'Item already confirmed',
+      code: ReceiptErrors.alreadyConfirmed,
+    );
+    const dispute = ApiError(
+      type: ApiErrorType.business,
+      message: 'Cannot release payment during active dispute',
+      code: ReceiptErrors.disputePending,
+    );
+    final keys = <String>[];
+
+    setUp(() {
+      keys.clear();
+      when(() => repository.confirm('o1', any())).thenAnswer((call) async {
+        keys.add(call.positionalArguments[1] as String);
+        return completed;
+      });
+    });
+
+    test('completes the order and shows the thank-you view', () async {
+      await controller().load();
+      controller().beginConfirm();
+
+      final error = await controller().confirm();
+
+      expect(error, isNull);
+      expect(state().view!.isOpen, isFalse);
+      expect(state().view!.canRate, isTrue);
+      expect(state().justConfirmed, isTrue);
+      expect(state().isConfirming, isFalse);
+      expect(keys.single, isNotEmpty);
+    });
+
+    test('reuses the key after a lost connection and takes a new one for a new attempt', () async {
+      await controller().load();
+      var calls = 0;
+      when(() => repository.confirm('o1', any())).thenAnswer((call) async {
+        keys.add(call.positionalArguments[1] as String);
+        if (calls++ == 0) throw _offline;
+        throw dispute;
+      });
+
+      controller().beginConfirm();
+      expect(await controller().confirm(), _offline);
+      controller().beginConfirm();
+      expect(await controller().confirm(), dispute);
+      controller().beginConfirm();
+      await controller().confirm();
+
+      expect(keys[0], keys[1]);
+      expect(keys[2], isNot(keys[1]));
+      expect(state().isConfirming, isFalse);
+      expect(state().justConfirmed, isFalse);
+    });
+
+    test('reloads when the order was already confirmed elsewhere', () async {
+      await controller().load();
+      when(() => repository.confirm('o1', any())).thenThrow(already);
+      when(() => repository.receipt('o1')).thenAnswer((_) async => completed);
+
+      final error = await controller().confirm();
+      await pumpEventQueue();
+
+      expect(error, already);
+      expect(state().view!.canRate, isTrue);
+      expect(state().justConfirmed, isFalse);
+    });
+
+    test('the sample repository completes the sample order', () async {
+      final sample = MockReceiptRepository();
+      expect((await sample.receipt('o1')).isOpen, isTrue);
+
+      final view = await sample.confirm('o1', 'key');
+
+      expect(view.isOpen, isFalse);
+      expect(view.canRate, isTrue);
+      expect((await sample.receipt('o1')).canRate, isTrue);
+    });
+  });
+
   test('picks the sample repository in mock mode and the backend otherwise', () {
     final mock = ProviderContainer(overrides: [
       appConfigProvider.overrideWithValue(AppConfig.parse(
