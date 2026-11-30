@@ -5062,4 +5062,127 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifPickedUpNoAwbBody(String courier, String orderNumber, String time) {
     return 'Picked up by $courier. Order $orderNumber, $time';
   }
+
+  @override
+  String get receiptTitle => 'Confirm Delivery';
+
+  @override
+  String get receiptSubtitle => 'Upload proof images';
+
+  @override
+  String receiptOrderId(String orderNumber) {
+    return 'Order ID: $orderNumber';
+  }
+
+  @override
+  String receiptConfirmBy(String date) {
+    return 'Confirm or report a problem by $date';
+  }
+
+  @override
+  String get receiptPhotosTitle => 'Upload Package & Item Photos';
+
+  @override
+  String get receiptPhotosIntro =>
+      'Take clear photos of the sealed package and the item after opening. This helps protect both buyers and sellers.';
+
+  @override
+  String get receiptCheckSealed => 'Photo of sealed package';
+
+  @override
+  String get receiptCheckOpened => 'Photo of item after opening';
+
+  @override
+  String get receiptCheckCloseUp => 'Close-up of item condition';
+
+  @override
+  String receiptPhotoSlot(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String receiptSlotLabel(int number, int total, String what) {
+    return 'Photo $number of $total, $what';
+  }
+
+  @override
+  String get receiptKindPackage => 'sealed package';
+
+  @override
+  String get receiptKindItem => 'item after opening';
+
+  @override
+  String receiptPhotosUploaded(int count, int total) {
+    return '$count/$total photos uploaded';
+  }
+
+  @override
+  String receiptSellerPhotos(int count) {
+    return 'Seller\'s packing photos ($count)';
+  }
+
+  @override
+  String receiptSellerPhotoLabel(int number, int total) {
+    return 'Seller\'s packing photo $number of $total';
+  }
+
+  @override
+  String get receiptConfirm => 'Confirm & Release Payment';
+
+  @override
+  String get receiptConfirmNoEscrow => 'Confirm Item Received';
+
+  @override
+  String get receiptImportant => 'Important:';
+
+  @override
+  String get receiptImportantBody =>
+      'Only confirm delivery if you have received the item and it matches the description.';
+
+  @override
+  String get receiptImportantHint => 'If there\'s an issue, request a return before confirming.';
+
+  @override
+  String get receiptReportProblem => 'Report a problem';
+
+  @override
+  String get receiptItemMismatch => 'Item doesn\'t match? File a dispute before confirming';
+
+  @override
+  String get receiptAcknowledge =>
+      'By confirming, you acknowledge that you have received the item in acceptable condition.';
+
+  @override
+  String receiptEscrowRelease(String amount) {
+    return 'Payment of $amount will be released from escrow to the seller.';
+  }
+
+  @override
+  String get receiptErrorUploadFailed => 'Failed to upload images. You can still confirm';
+
+  @override
+  String get receiptCompleted => 'Delivery confirmed';
+
+  @override
+  String get receiptNotOpen => 'This order is already confirmed';
+
+  @override
+  String get receiptNotYet => 'You can add photos once your item is delivered';
+
+  @override
+  String get receiptNotFound => 'This order was not found';
+
+  @override
+  String get receiptLoadFailed => 'Couldn\'t load this order. Try again';
+
+  @override
+  String get trackingConfirmDelivery => 'Confirm Delivery';
+
+  @override
+  String get notifReceiptRequestedTitle => 'Your item is delivered';
+
+  @override
+  String notifReceiptRequestedBody(int days) {
+    return 'Check it and confirm within $days days';
+  }
 }

@@ -102,6 +102,19 @@ class TrackingScreen extends ConsumerWidget {
         Text(l10n.trackingEmpty, style: AppTextStyles.hint)
       else
         TrackingTimeline(checkpoints: tracking.checkpoints),
+      if (tracking.canConfirmReceipt) ...[
+        const SizedBox(height: AppSpacing.md),
+        FilledButton.icon(
+          key: const ValueKey('tracking-confirm-delivery'),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.brandSuccess,
+            minimumSize: const Size.fromHeight(48),
+          ),
+          icon: const Icon(Icons.check_circle_outline),
+          label: Text(l10n.trackingConfirmDelivery),
+          onPressed: () => context.push(RouteNames.orderReceipt(tracking.orderId)),
+        ),
+      ],
       if (tracking.canContactSupport) ...[
         const SizedBox(height: AppSpacing.md),
         OutlinedButton.icon(

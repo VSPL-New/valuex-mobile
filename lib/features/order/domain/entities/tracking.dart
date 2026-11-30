@@ -49,6 +49,9 @@ abstract final class TrackingCodes {
   static const String shipmentException = 'ERROR_SHIPMENT_EXCEPTION';
   static const String itemLost = 'ERROR_ITEM_LOST';
   static const String contactSupport = 'CONTACT_SUPPORT';
+
+  /// The buyer may check and confirm the delivered item (US-030).
+  static const String confirmReceipt = 'CONFIRM_RECEIPT';
 }
 
 class TrackingCheckpoint {
@@ -104,6 +107,9 @@ class OrderTracking {
   });
 
   bool get canContactSupport => actions.contains(TrackingCodes.contactSupport);
+
+  /// Only the buyer, after delivery and before confirmation, gets Confirm Delivery (US-030).
+  bool get canConfirmReceipt => actions.contains(TrackingCodes.confirmReceipt);
 
   /// A delivery attempt failed, so the attempt count is shown.
   bool get showAttempts => attempts > 0;

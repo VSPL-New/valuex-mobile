@@ -55,6 +55,11 @@ class RouteNames {
   static String orderTracking(String orderId) => '$ordersBase/$orderId/tracking';
   static const String orderTrackingPattern = '$ordersBase/:orderId/tracking';
 
+  /// Confirm Delivery (US-030): the buyer's receipt photos, opened from the delivery notification
+  /// and from tracking once delivered.
+  static String orderReceipt(String orderId) => '$ordersBase/$orderId/receipt';
+  static const String orderReceiptPattern = '$ordersBase/:orderId/receipt';
+
   /// The buyer's cart (US-019).
   static const String cart = '/cart';
 

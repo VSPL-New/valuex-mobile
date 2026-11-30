@@ -7,6 +7,7 @@ import '../domain/entities/incoming_order.dart';
 import '../domain/entities/packing.dart';
 import '../domain/entities/pickup.dart';
 import '../domain/repositories/seller_order_repository.dart';
+import 'evidence_upload.dart';
 
 /// Calls the seller order endpoints of the backend: Incoming Orders (US-112, LLD A.4), Pack &
 /// Upload Proof (US-026, LLD D.3) and pickup scheduling (US-027, LLD E.3).
@@ -59,33 +60,18 @@ class SellerOrderRepositoryImpl implements SellerOrderRepository {
     required Uint8List bytes,
     required int width,
     required int height,
-  }) async {
-    final ticket = await _client.post<UploadTicket>(
-      ApiConstants.mediaUploads,
-      data: {
-        'purpose': 'SELLER_PRE_SHIPMENT_EVIDENCE',
-        'ownerType': 'USER',
-        'ownerId': ownerId,
-        'fileName': fileName,
-        'contentType': contentType,
-        'sizeBytes': bytes.length,
-      },
-      parse: (json) {
-        final map = json as Map<String, dynamic>;
-        return UploadTicket(
-            mediaId: map['mediaId'] as String, uploadUrl: map['uploadUrl'] as String);
-      },
-    );
-    await _uploads.uploadBytes(ticket.uploadUrl, bytes, contentType);
-    await _uploads.completeUpload(
-      mediaId: ticket.mediaId,
-      contentType: contentType,
-      sizeBytes: bytes.length,
-      width: width,
-      height: height,
-    );
-    return ticket.mediaId;
-  }
+  }) =>
+      uploadEvidencePhoto(
+        _client,
+        _uploads,
+        purpose: EvidencePurpose.packing,
+        ownerId: ownerId,
+        fileName: fileName,
+        contentType: contentType,
+        bytes: bytes,
+        width: width,
+        height: height,
+      );
 
   @override
   Future<OrderProof> attachProof(String orderId, String mediaId, ProofKind kind) => _client.post(

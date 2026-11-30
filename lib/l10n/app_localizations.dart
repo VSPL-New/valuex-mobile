@@ -8828,6 +8828,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Picked up by {courier}. Order {orderNumber}, {time}'**
   String notifPickedUpNoAwbBody(String courier, String orderNumber, String time);
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Delivery'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload proof images'**
+  String get receiptSubtitle;
+
+  /// No description provided for @receiptOrderId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID: {orderNumber}'**
+  String receiptOrderId(String orderNumber);
+
+  /// No description provided for @receiptConfirmBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm or report a problem by {date}'**
+  String receiptConfirmBy(String date);
+
+  /// No description provided for @receiptPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Package & Item Photos'**
+  String get receiptPhotosTitle;
+
+  /// No description provided for @receiptPhotosIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take clear photos of the sealed package and the item after opening. This helps protect both buyers and sellers.'**
+  String get receiptPhotosIntro;
+
+  /// No description provided for @receiptCheckSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of sealed package'**
+  String get receiptCheckSealed;
+
+  /// No description provided for @receiptCheckOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of item after opening'**
+  String get receiptCheckOpened;
+
+  /// No description provided for @receiptCheckCloseUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Close-up of item condition'**
+  String get receiptCheckCloseUp;
+
+  /// No description provided for @receiptPhotoSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String receiptPhotoSlot(int number);
+
+  /// No description provided for @receiptSlotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number} of {total}, {what}'**
+  String receiptSlotLabel(int number, int total, String what);
+
+  /// No description provided for @receiptKindPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'sealed package'**
+  String get receiptKindPackage;
+
+  /// No description provided for @receiptKindItem.
+  ///
+  /// In en, this message translates to:
+  /// **'item after opening'**
+  String get receiptKindItem;
+
+  /// No description provided for @receiptPhotosUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{total} photos uploaded'**
+  String receiptPhotosUploaded(int count, int total);
+
+  /// No description provided for @receiptSellerPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller\'s packing photos ({count})'**
+  String receiptSellerPhotos(int count);
+
+  /// No description provided for @receiptSellerPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller\'s packing photo {number} of {total}'**
+  String receiptSellerPhotoLabel(int number, int total);
+
+  /// No description provided for @receiptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & Release Payment'**
+  String get receiptConfirm;
+
+  /// No description provided for @receiptConfirmNoEscrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Item Received'**
+  String get receiptConfirmNoEscrow;
+
+  /// No description provided for @receiptImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Important:'**
+  String get receiptImportant;
+
+  /// No description provided for @receiptImportantBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only confirm delivery if you have received the item and it matches the description.'**
+  String get receiptImportantBody;
+
+  /// No description provided for @receiptImportantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If there\'s an issue, request a return before confirming.'**
+  String get receiptImportantHint;
+
+  /// No description provided for @receiptReportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get receiptReportProblem;
+
+  /// No description provided for @receiptItemMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Item doesn\'t match? File a dispute before confirming'**
+  String get receiptItemMismatch;
+
+  /// No description provided for @receiptAcknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'By confirming, you acknowledge that you have received the item in acceptable condition.'**
+  String get receiptAcknowledge;
+
+  /// No description provided for @receiptEscrowRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount} will be released from escrow to the seller.'**
+  String receiptEscrowRelease(String amount);
+
+  /// No description provided for @receiptErrorUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload images. You can still confirm'**
+  String get receiptErrorUploadFailed;
+
+  /// No description provided for @receiptCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery confirmed'**
+  String get receiptCompleted;
+
+  /// No description provided for @receiptNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is already confirmed'**
+  String get receiptNotOpen;
+
+  /// No description provided for @receiptNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add photos once your item is delivered'**
+  String get receiptNotYet;
+
+  /// No description provided for @receiptNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found'**
+  String get receiptNotFound;
+
+  /// No description provided for @receiptLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this order. Try again'**
+  String get receiptLoadFailed;
+
+  /// No description provided for @trackingConfirmDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Delivery'**
+  String get trackingConfirmDelivery;
+
+  /// No description provided for @notifReceiptRequestedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is delivered'**
+  String get notifReceiptRequestedTitle;
+
+  /// No description provided for @notifReceiptRequestedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it and confirm within {days} days'**
+  String notifReceiptRequestedBody(int days);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
