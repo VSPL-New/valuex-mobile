@@ -68,6 +68,9 @@ final badgeEventsProvider = _eventsWithPrefix(const ['badge.']);
 /// Events of calls (US-014, US-015): `call.incoming` and `call.updated`.
 final callEventsProvider = _eventsWithPrefix(const ['call.']);
 
+/// Events of orders (US-029): `order.updated` when the shipment moves.
+final orderEventsProvider = _eventsWithPrefix(const ['order.']);
+
 /// Keeps the connection open while the account is active and the app is signed in, and mirrors its
 /// status and resync moments into providers. Watched once, by the app.
 final realtimeConnectionProvider = Provider<void>((ref) {

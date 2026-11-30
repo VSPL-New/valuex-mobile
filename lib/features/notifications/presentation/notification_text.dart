@@ -20,6 +20,11 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'PICKUP_SCHEDULED' => l10n.notifPickupScheduledTitle,
     'PICKUP_SCHEDULE_REMINDER' => l10n.notifPickupReminderTitle,
     'PICKUP_ESCALATED' => l10n.notifPickupDelayedTitle,
+    'PICKUP_FAILED' => l10n.notifPickupFailedTitle,
+    'PICKED_UP' => l10n.notifPickedUpTitle,
+    'ORDER_STATUS_CHANGED' => l10n.notifOrderUpdateTitle,
+    'SHIPMENT_DELAYED' => l10n.notifShipmentDelayedTitle,
+    'SHIPMENT_LOST' => l10n.notifShipmentLostTitle,
     _ => _offerTitle(l10n, notification) ?? notification.title,
   };
 }
@@ -82,9 +87,62 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'PICKUP_SCHEDULED' => _pickupScheduledBody(l10n, params),
     'PICKUP_SCHEDULE_REMINDER' => l10n.notifPickupReminderBody,
     'PICKUP_ESCALATED' => l10n.notifPickupDelayedBody,
+    'PICKUP_FAILED' => _pickupFailedBody(l10n, params),
+    'PICKED_UP' => _pickedUpBody(l10n, params),
+    'ORDER_STATUS_CHANGED' => _orderStatusBody(l10n, params),
+    'SHIPMENT_DELAYED' => l10n.trackingExceptionBanner,
+    'SHIPMENT_LOST' => l10n.trackingLostBanner,
     _ => null,
   };
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
+}
+
+/// The pickup failed (US-028): rescheduled with its new date, escalated, or the item did not
+/// match; null for an outcome this app does not know, so the server's English text shows instead.
+String? _pickupFailedBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  switch (_text(params['outcome'])) {
+    case 'RESCHEDULED':
+      final date = DateTime.tryParse(_text(params['date']) ?? '');
+      final left =
+          params['reschedulesLeft'] is num ? (params['reschedulesLeft'] as num).toInt() : 0;
+      return [
+        l10n.notifPickupFailedRescheduledBody,
+        if (date != null)
+          l10n.notifPickupFailedNewDate(DateFormat.MMMEd(l10n.localeName).format(date)),
+        if (left > 0) l10n.notifPickupFailedChooseAnother,
+      ].join('. ');
+    case 'ESCALATED':
+      return l10n.notifPickupFailedEscalatedBody;
+    case 'MISMATCH':
+      return l10n.notifPickupFailedMismatchBody;
+    default:
+      return null;
+  }
+}
+
+/// The seller's pickup receipt (US-028): courier, AWB, order number and time; null when a value
+/// is missing, so the server's English text shows instead.
+String? _pickedUpBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final courier = _text(params['courier']);
+  final orderNumber = _text(params['orderNumber']);
+  final at = DateTime.tryParse(_text(params['pickedUpAt']) ?? '');
+  if (courier == null || orderNumber == null || at == null) return null;
+  final time = DateFormat('d MMM, h:mm a', l10n.localeName).format(at.toLocal());
+  final awb = _text(params['awb']);
+  return awb == null
+      ? l10n.notifPickedUpNoAwbBody(courier, orderNumber, time)
+      : l10n.notifPickedUpBody(courier, awb, orderNumber, time);
+}
+
+/// The buyer's shipping step (US-029); null for a status this app does not tell.
+String? _orderStatusBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  return switch (_text(params['status'])) {
+    'PICKED_UP' => l10n.notifOrderPickedUpBody,
+    'IN_TRANSIT' => l10n.notifOrderInTransitBody,
+    'OUT_FOR_DELIVERY' => l10n.notifOrderOutForDeliveryBody,
+    'DELIVERED' => l10n.notifOrderDeliveredBody,
+    _ => null,
+  };
 }
 
 String? _text(Object? value) => value is String && value.isNotEmpty ? value : null;

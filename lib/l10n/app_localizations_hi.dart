@@ -4891,4 +4891,176 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get sellerOrdersPickupArranging =>
       'हम आपके पिकअप की व्यवस्था कर रहे हैं। बुक होते ही हम आपको सूचित करेंगे';
+
+  @override
+  String get trackingTitle => 'ऑर्डर ट्रैक करें';
+
+  @override
+  String trackingOrderNumber(String orderNumber) {
+    return 'ऑर्डर $orderNumber';
+  }
+
+  @override
+  String trackingEtaPartner(String date) {
+    return 'अनुमानित डिलीवरी $date';
+  }
+
+  @override
+  String trackingEtaQuote(String date) {
+    return '$date तक अपेक्षित';
+  }
+
+  @override
+  String get trackingCopyAwb => 'ट्रैकिंग नंबर कॉपी करें';
+
+  @override
+  String get trackingAwbCopied => 'ट्रैकिंग नंबर कॉपी हो गया';
+
+  @override
+  String get trackingCopyCourierLink => 'कूरियर ट्रैकिंग लिंक कॉपी करें';
+
+  @override
+  String get trackingLinkCopied => 'लिंक कॉपी हो गया। इसे अपने ब्राउज़र में खोलें';
+
+  @override
+  String get trackingStaleBanner => 'ट्रैकिंग अपडेट नहीं हुई है। हम जांच कर रहे हैं';
+
+  @override
+  String get trackingExceptionBanner => 'लॉजिस्टिक समस्याओं के कारण डिलीवरी में देरी हो रही है';
+
+  @override
+  String get trackingLostBanner =>
+      'सामान का पता नहीं चल पा रहा है। विवाद प्रक्रिया शुरू कर दी गई है';
+
+  @override
+  String trackingAttempt(int count, int max) {
+    return 'प्रयास $count / $max';
+  }
+
+  @override
+  String get trackingContactSupport => 'सहायता से संपर्क करें';
+
+  @override
+  String get trackingEmpty => 'कूरियर के सामान लेते ही ट्रैकिंग शुरू हो जाएगी';
+
+  @override
+  String get trackingLoadFailed => 'ट्रैकिंग लोड नहीं हो सकी। फिर से कोशिश करें';
+
+  @override
+  String get trackingProgress => 'शिपमेंट की प्रगति';
+
+  @override
+  String get trackingStepPickedUp => 'विक्रेता से पिकअप किया गया';
+
+  @override
+  String get trackingStepAtHub => 'लॉजिस्टिक्स हब पर';
+
+  @override
+  String get trackingStepInTransit => 'गंतव्य की ओर रास्ते में';
+
+  @override
+  String get trackingStepDelayed => 'देरी';
+
+  @override
+  String get trackingStepOutForDelivery => 'डिलीवरी के लिए निकला';
+
+  @override
+  String get trackingStepDeliveryFailed => 'डिलीवरी का प्रयास विफल';
+
+  @override
+  String get trackingStepDelivered => 'डिलीवर हो गया';
+
+  @override
+  String get trackingStepReturning => 'विक्रेता को वापस भेजा जा रहा है';
+
+  @override
+  String get trackingStepLost => 'सामान का पता नहीं चल रहा';
+
+  @override
+  String get trackingStatusAwaitingPickup => 'पिकअप की प्रतीक्षा';
+
+  @override
+  String get trackingStatusPendingPickupPayment => 'पिकअप पर भुगतान';
+
+  @override
+  String get trackingStatusPickedUp => 'पिकअप हो गया';
+
+  @override
+  String get trackingStatusInTransit => 'रास्ते में';
+
+  @override
+  String get trackingStatusOutForDelivery => 'डिलीवरी के लिए निकला';
+
+  @override
+  String get trackingStatusDelivered => 'डिलीवर हो गया';
+
+  @override
+  String get trackingStatusCompleted => 'पूरा हुआ';
+
+  @override
+  String get trackingStatusCancelled => 'रद्द';
+
+  @override
+  String get trackingStatusReturn => 'वापसी';
+
+  @override
+  String get trackingStatusDispute => 'विवाद';
+
+  @override
+  String get notifOrderUpdateTitle => 'ऑर्डर अपडेट';
+
+  @override
+  String get notifOrderPickedUpBody => 'आपका सामान पिकअप हो गया है';
+
+  @override
+  String get notifOrderInTransitBody => 'आपका सामान रास्ते में है';
+
+  @override
+  String get notifOrderOutForDeliveryBody => 'आपका सामान डिलीवरी के लिए निकल चुका है';
+
+  @override
+  String get notifOrderDeliveredBody => 'आपका सामान डिलीवर हो गया है';
+
+  @override
+  String get notifShipmentDelayedTitle => 'डिलीवरी में देरी';
+
+  @override
+  String get notifShipmentLostTitle => 'सामान का पता नहीं चल रहा';
+
+  @override
+  String get notifPickupFailedTitle => 'पिकअप विफल';
+
+  @override
+  String get notifPickupFailedRescheduledBody =>
+      'विक्रेता उपलब्ध नहीं थे। पिकअप दोबारा तय किया जा रहा है';
+
+  @override
+  String notifPickupFailedNewDate(String date) {
+    return 'नया पिकअप $date को';
+  }
+
+  @override
+  String get notifPickupFailedChooseAnother =>
+      'दूसरी तारीख चुनने के लिए दोबारा तय करें पर टैप करें';
+
+  @override
+  String get notifPickupFailedEscalatedBody =>
+      'पिकअप फिर से विफल हुआ। पिकअप केवल दो बार दोबारा तय किया जा सकता है। सहायता से संपर्क करें';
+
+  @override
+  String get notifPickupFailedMismatchBody =>
+      'सामान ऑर्डर से मेल नहीं खाता। सहायता टीम को भेजा जा रहा है';
+
+  @override
+  String get notifPickedUpTitle => 'सामान पिकअप हो गया';
+
+  @override
+  String notifPickedUpBody(String courier, String awb, String orderNumber, String time) {
+    return '$courier ने पिकअप किया, AWB $awb। ऑर्डर $orderNumber, $time';
+  }
+
+  @override
+  String notifPickedUpNoAwbBody(String courier, String orderNumber, String time) {
+    return '$courier ने पिकअप किया। ऑर्डर $orderNumber, $time';
+  }
 }

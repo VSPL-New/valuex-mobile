@@ -58,6 +58,9 @@ class ApiConstants {
   static String sellerOrderPickupReschedule(String orderId) =>
       '/seller/orders/$orderId/pickup/reschedule';
 
+  // Shipment tracking for the buyer and the seller (US-029)
+  static String orderTracking(String orderId) => '/orders/$orderId/tracking';
+
   static const String listings = '/listings';
   static const String myListings = '/listings/mine';
   static const String sellerPlans = '/plans/seller';

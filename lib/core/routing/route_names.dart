@@ -49,6 +49,12 @@ class RouteNames {
   static String sellerOrderPickup(String orderId) => '$sellerOrders/$orderId/pickup';
   static const String sellerOrderPickupPattern = '$sellerOrders/:orderId/pickup';
 
+  /// Shipment tracking (US-029) for the buyer and the seller: opened from a tracking
+  /// notification and from a shipped order's details button.
+  static const String ordersBase = '/orders';
+  static String orderTracking(String orderId) => '$ordersBase/$orderId/tracking';
+  static const String orderTrackingPattern = '$ordersBase/:orderId/tracking';
+
   /// The buyer's cart (US-019).
   static const String cart = '/cart';
 

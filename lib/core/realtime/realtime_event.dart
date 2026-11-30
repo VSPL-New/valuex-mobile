@@ -37,6 +37,9 @@ abstract final class RealtimeTypes {
   static const String callIncoming = 'call.incoming';
   static const String callUpdated = 'call.updated';
 
+  /// An order's shipment moved (US-029): `orderId` and `shipmentState`.
+  static const String orderUpdated = 'order.updated';
+
   /// Frames the app sends.
   static const String ping = 'ping';
   static const String pong = 'pong';
