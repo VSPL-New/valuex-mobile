@@ -80,8 +80,12 @@ void main() {
               ListingViewScreen(listingId: state.pathParameters['listingId']!),
         ),
         GoRoute(
-          path: RouteNames.cart,
-          builder: (context, state) => const Scaffold(body: Text('cart screen')),
+          path: RouteNames.checkoutPattern,
+          builder: (context, state) => Scaffold(
+            body: Text(
+              'checkout ${state.pathParameters['checkoutId']} ${state.uri.queryParameters['items']}',
+            ),
+          ),
         ),
       ],
     );
@@ -109,10 +113,10 @@ void main() {
       ));
 
   testWidgets(
-      'tapping Buy Now sends the price the buyer saw, adds the line to the cart and opens the cart',
-      (tester) async {
+      'tapping Buy Now sends the price the buyer saw, adds the line to the cart and opens checkout '
+      'with that line chosen', (tester) async {
     whenStarted().thenAnswer((_) async => BuyNowReservation.fromJson(reservationJson()));
-    when(() => cart.add('l1')).thenAnswer((_) async => addedLine());
+    when(() => cart.add('l1')).thenAnswer((_) async => addedLine(id: 'i9'));
     await open(tester, _listing());
 
     await tester.tap(find.text('Buy Now'));
@@ -126,7 +130,8 @@ void main() {
     expect(sent.first, '14500');
     expect(sent.last, isNotEmpty);
     verify(() => cart.add('l1')).called(1);
-    expect(find.text('cart screen'), findsOneWidget);
+    expect(find.text('checkout new i9'), findsOneWidget);
+    expect(find.text('Checkout is coming soon'), findsNothing);
     verify(() => listings.view('l1')).called(2);
   });
 
@@ -138,9 +143,22 @@ void main() {
     await tester.tap(find.text('Buy Now'));
     await tester.pumpAndSettle();
 
-    expect(find.text('cart screen'), findsNothing);
+    expect(find.textContaining('checkout new'), findsNothing);
     expect(find.text('Cart limit reached. Remove an item to add another'), findsOneWidget);
     verify(() => listings.view('l1')).called(2);
+  });
+
+  testWidgets('a checkout that is switched off still says Buy Now is not available yet',
+      (tester) async {
+    whenStarted().thenAnswer((_) async => throw _error('ERROR_CHECKOUT_UNAVAILABLE', status: 503));
+    await open(tester, _listing());
+
+    await tester.tap(find.text('Buy Now'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buy Now is not available yet. Please try again later'), findsOneWidget);
+    verifyNever(() => cart.add(any()));
+    expect(find.textContaining('checkout new'), findsNothing);
   });
 
   testWidgets('a changed price is told and the page is read again to show the new price',

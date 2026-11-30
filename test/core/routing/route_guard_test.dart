@@ -269,6 +269,9 @@ void main() {
       RouteNames.savedSearches,
       RouteNames.cart,
       RouteNames.cartDelivery('i1'),
+      RouteNames.checkoutNew(['i1']),
+      RouteNames.checkout('c1'),
+      RouteNames.checkoutConfirmation('c1'),
     ];
 
     test('signed-out users are sent to Sign In', () {

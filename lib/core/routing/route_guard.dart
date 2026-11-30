@@ -44,6 +44,7 @@ const Map<String, Set<RegistrationStep>> _gatedRoutes = {
   RouteNames.sellerOrders: {RegistrationStep.home},
   RouteNames.cart: {RegistrationStep.home},
   RouteNames.cartItemsBase: {RegistrationStep.home},
+  RouteNames.checkoutBase: {RegistrationStep.home},
   RouteNames.chats: {RegistrationStep.home},
   RouteNames.sell: {RegistrationStep.home},
   RouteNames.sellDetails: {RegistrationStep.home},
@@ -73,6 +74,7 @@ const Set<String> _signedInOnlyRoutes = {
   RouteNames.sellerOrders,
   RouteNames.cart,
   RouteNames.cartItemsBase,
+  RouteNames.checkoutBase,
   RouteNames.chats,
   RouteNames.listingViewBase,
   RouteNames.sellerProfileBase,
@@ -95,6 +97,7 @@ String _gatedBase(String location) {
     RouteNames.sellerProfileBase,
     RouteNames.chatThreadBase,
     RouteNames.cartItemsBase,
+    RouteNames.checkoutBase,
     RouteNames.negotiationBase,
     RouteNames.callBase,
   ]) {

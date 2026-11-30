@@ -54,6 +54,7 @@ class CartLineCard extends StatelessWidget {
         l10n.cartLineLabel(title, price, status, sellerName),
         if (problem != null) problem,
         delivery,
+        if (line.needsPayNow) l10n.cartPickupNeedsPayNow,
       ].join('. '),
       excludeSemantics: true,
       child: Row(
@@ -112,6 +113,11 @@ class CartLineCard extends StatelessWidget {
                   delivery,
                   style: AppTextStyles.caption.copyWith(color: AppColors.brandMutedText),
                 ),
+                if (line.needsPayNow)
+                  Text(
+                    l10n.cartPickupNeedsPayNow,
+                    style: AppTextStyles.caption.copyWith(color: AppColors.brandError),
+                  ),
                 if (line.problem != 'ERROR_CART_EXPIRED')
                   _TimeText(
                     target: line.expiresAt,

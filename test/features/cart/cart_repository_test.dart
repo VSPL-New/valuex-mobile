@@ -50,6 +50,29 @@ void main() {
       expect(data.payableTotal, 800);
     });
 
+    test(
+        'only a line that can be bought, has a delivery choice and is paid now is ready for checkout',
+        () {
+      final data = cartOf([
+        groupJson('s1', 'Asha', [
+          lineJson('ready', delivery: deliveryJson(mode: 'DELIVERY', cost: 60)),
+          lineJson('pickup-now', delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_NOW')),
+          lineJson('pickup-later',
+              delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_AT_PICKUP')),
+          lineJson('no-choice'),
+          lineJson('pending', status: 'PENDING', delivery: deliveryJson(mode: 'DELIVERY')),
+        ]),
+      ]);
+
+      final lines = {for (final line in data.groups.first.items) line.itemId: line};
+      expect(data.checkoutLines.map((l) => l.itemId), ['ready', 'pickup-now']);
+      expect(lines['pickup-later']!.needsPayNow, isTrue);
+      expect(lines['pickup-later']!.readyForCheckout, isFalse);
+      expect(lines['no-choice']!.needsPayNow, isFalse);
+      expect(lines['pending']!.readyForCheckout, isFalse);
+      expect(lines['pending']!.needsPayNow, isFalse);
+    });
+
     test('an empty cart has no id and no groups', () {
       final data = cartOf([]);
 

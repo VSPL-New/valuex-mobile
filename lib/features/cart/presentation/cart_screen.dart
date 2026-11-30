@@ -20,8 +20,8 @@ import 'providers/cart_providers.dart';
 import 'widgets/cart_line_card.dart';
 
 /// The buyer's cart (US-019): the items they hold at an agreed price, grouped by seller with a
-/// header for each seller, the total of what can be bought now and a checkout button that stays off
-/// until checkout ships (US-021). Remove asks nothing: it shows an Undo that adds the item back while
+/// header for each seller, the total of what can be bought now and a checkout button that opens checkout
+/// (US-021) once a line is ready. Remove asks nothing: it shows an Undo that adds the item back while
 /// its price still stands. Pull down to read the cart again.
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -94,10 +94,20 @@ class CartScreen extends ConsumerWidget {
                       )
                     : const LoadingIndicator(),
           ),
-          if (data != null && !data.isEmpty) _Footer(data: data),
+          if (data != null && !data.isEmpty)
+            _Footer(data: data, onCheckout: () => unawaited(_checkout(context, ref, data))),
         ],
       ),
     );
+  }
+
+  /// Opens checkout with the lines that are ready, then reads the cart again: paid lines have left it.
+  Future<void> _checkout(BuildContext context, WidgetRef ref, CartData data) async {
+    final ids = [for (final line in data.checkoutLines) line.itemId];
+    await context.push(RouteNames.checkoutNew(ids));
+    if (!context.mounted) return;
+    ref.invalidate(homeBadgesProvider);
+    await ref.read(cartProvider.notifier).refreshQuietly();
   }
 
   void _back(BuildContext context) =>
@@ -255,15 +265,18 @@ class _Empty extends StatelessWidget {
   }
 }
 
-/// The total of what can be bought now and the checkout button, which stays off until US-021.
+/// The total of what can be bought now and the checkout button, which opens checkout with the lines
+/// that are ready (US-021). It stays off until a line can be bought, has a delivery choice and is paid now.
 class _Footer extends StatelessWidget {
   final CartData data;
+  final VoidCallback onCheckout;
 
-  const _Footer({required this.data});
+  const _Footer({required this.data, required this.onCheckout});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final ready = data.checkoutLines.isNotEmpty;
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.brandSurface,
@@ -292,13 +305,15 @@ class _Footer extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
-              BrandGradientButton(label: l10n.cartProceed, onPressed: null),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                l10n.cartCheckoutSoon,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.caption.copyWith(color: AppColors.brandMutedText),
-              ),
+              BrandGradientButton(label: l10n.cartProceed, onPressed: ready ? onCheckout : null),
+              if (!ready) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l10n.checkoutErrorDeliveryNotChosen,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.caption.copyWith(color: AppColors.brandMutedText),
+                ),
+              ],
             ],
           ),
         ),

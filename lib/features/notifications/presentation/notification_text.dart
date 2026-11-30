@@ -25,6 +25,12 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'ORDER_STATUS_CHANGED' => l10n.notifOrderUpdateTitle,
     'SHIPMENT_DELAYED' => l10n.notifShipmentDelayedTitle,
     'SHIPMENT_LOST' => l10n.notifShipmentLostTitle,
+    'ORDER_PLACED' => l10n.notifOrderPlacedTitle,
+    'NEW_ORDER' => l10n.notifNewOrderTitle,
+    'PAYMENT_FAILED' => l10n.notifPaymentFailedTitle,
+    'PAYMENT_REFUNDED' => l10n.notifPaymentRefundedTitle,
+    'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredTitle,
+    'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedTitle,
     'RECEIPT_PROOF_REQUESTED' => l10n.notifReceiptRequestedTitle,
     _ => _offerTitle(l10n, notification) ?? notification.title,
   };
@@ -93,10 +99,28 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'ORDER_STATUS_CHANGED' => _orderStatusBody(l10n, params),
     'SHIPMENT_DELAYED' => l10n.trackingExceptionBanner,
     'SHIPMENT_LOST' => l10n.trackingLostBanner,
+    'ORDER_PLACED' => _text(params['orderNumber']) == null
+        ? null
+        : l10n.notifOrderPlacedBody(_text(params['orderNumber'])!),
+    'NEW_ORDER' => _newOrderBody(l10n, params),
+    'PAYMENT_FAILED' => _text(params['code']) == 'ERROR_INSUFFICIENT_BALANCE'
+        ? l10n.notifPaymentFailedFundsBody
+        : l10n.notifPaymentFailedBody,
+    'PAYMENT_REFUNDED' => l10n.notifPaymentRefundedBody,
+    'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredBody,
+    'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedBody,
     'RECEIPT_PROOF_REQUESTED' => _receiptRequestedBody(l10n, params),
     _ => null,
   };
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
+}
+
+/// "Ravi bought Hero phone" from the buyer's name and the item; null when one is missing, so the
+/// server's English text shows instead.
+String? _newOrderBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final buyer = _text(params['buyerName']);
+  final item = _text(params['itemTitle']);
+  return buyer == null || item == null ? null : l10n.notifNewOrderBody(buyer, item);
 }
 
 /// The pickup failed (US-028): rescheduled with its new date, escalated, or the item did not

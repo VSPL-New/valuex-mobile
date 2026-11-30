@@ -91,7 +91,7 @@ class ListingViewScreen extends ConsumerWidget {
 
   /// Buy Now (US-068): reserves the listing at the price the buyer saw. A refusal shows its message,
   /// and the page is read again when what the buyer saw is no longer true (sold, reserved, price
-  /// changed, switched off). The reservation then goes to checkout, which arrives with Sprint 5.
+  /// changed, switched off). The reservation then goes to checkout (US-021).
   Future<void> _buyNow(BuildContext context, WidgetRef ref, PublicListing listing) async {
     final price = listing.price;
     if (price == null) return;
@@ -112,8 +112,8 @@ class ListingViewScreen extends ConsumerWidget {
       return;
     }
     if (result.reservation == null) return;
-    // The reservation becomes a cart line and the cart opens (Sprint 5 LLD D3). The reservation
-    // stays when the line cannot be added; the message says why.
+    // The reservation becomes a cart line and checkout opens with that line chosen (Sprint 5 LLD D3).
+    // The reservation stays when the line cannot be added; the message says why.
     final added = await ref.read(cartAdderProvider.notifier).add(listing.listingId);
     if (!context.mounted) return;
     ref.invalidate(publicListingProvider(listingId));
@@ -123,8 +123,10 @@ class ListingViewScreen extends ConsumerWidget {
       messenger.showSnackBar(SnackBar(content: Text(cartErrorMessage(l10n, addError))));
       return;
     }
+    final line = added.added?.line;
+    if (line == null) return;
     messenger.showSnackBar(SnackBar(content: Text(l10n.cartAddedAfterReserve)));
-    await context.push(RouteNames.cart);
+    await context.push(RouteNames.checkoutNew([line.itemId]));
   }
 
   @override

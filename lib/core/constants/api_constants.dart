@@ -141,6 +141,12 @@ class ApiConstants {
   static String cartItemDeliveryOptions(String itemId) => '/cart/items/$itemId/delivery-options';
   static String cartItemDelivery(String itemId) => '/cart/items/$itemId/delivery';
 
+  // Checkout and payment (US-021)
+  static const String checkouts = '/checkouts';
+  static String checkout(String checkoutId) => '/checkouts/$checkoutId';
+  static String checkoutPayment(String checkoutId) => '/checkouts/$checkoutId/payment';
+  static String checkoutCancel(String checkoutId) => '/checkouts/$checkoutId/cancel';
+
   // Seller offers (US-076)
   static const String negotiations = '/negotiations';
   static const String offersReceived = '/offers/received';

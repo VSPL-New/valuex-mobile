@@ -181,12 +181,24 @@ void main() {
         'REVISION_REQUIRED': ListingBadge.needsChanges,
         'EXPIRED': ListingBadge.expired,
         'REJECTED': ListingBadge.rejected,
+        'ORDER_CREATED': ListingBadge.orderPlaced,
         'REMOVED_BY_ADMIN': ListingBadge.unavailable,
         '': ListingBadge.unavailable,
       };
       expected.forEach((status, badge) {
         expect(ListingBadge.forStatus(status), badge, reason: status);
       });
+    });
+
+    test('a listing with an order placed reads as Order placed in both languages', () {
+      final en = AppLocalizationsEn();
+      final hi = AppLocalizationsHi();
+
+      expect(listingBadgeLabel(en, ListingBadge.forStatus('ORDER_CREATED')), 'Order placed');
+      expect(listingBadgeLabel(hi, ListingBadge.orderPlaced), hi.myListingsBadgeOrderPlaced);
+      expect(hi.myListingsBadgeOrderPlaced, isNot('Order placed'));
+      expect(en.previewStatusOrderPlaced, isNot(en.previewStatusUnavailable));
+      expect(hi.previewStatusOrderPlaced, isNotEmpty);
     });
 
     test('the filters send ACTIVE and SOLD, and All sends nothing', () {

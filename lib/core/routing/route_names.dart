@@ -67,6 +67,21 @@ class RouteNames {
   static const String cartItemsBase = '/cart/items';
   static String cartDelivery(String itemId) => '$cartItemsBase/$itemId/delivery';
   static const String cartDeliveryPattern = '$cartItemsBase/:itemId/delivery';
+
+  /// Checkout (US-021). `/checkout/new` reviews the chosen cart lines (their ids in `items`, comma
+  /// separated) and starts the checkout; `/checkout/<id>` shows one that is started, to pay.
+  static const String checkoutBase = '/checkout';
+  static const String checkoutNewId = 'new';
+  static String checkoutNew(Iterable<String> itemIds) => itemIds.isEmpty
+      ? '$checkoutBase/$checkoutNewId'
+      : Uri(
+          path: '$checkoutBase/$checkoutNewId',
+          queryParameters: {'items': itemIds.join(',')},
+        ).toString();
+  static String checkout(String checkoutId) => '$checkoutBase/$checkoutId';
+  static const String checkoutPattern = '$checkoutBase/:checkoutId';
+  static String checkoutConfirmation(String checkoutId) => '$checkoutBase/$checkoutId/confirmation';
+  static const String checkoutConfirmationPattern = '$checkoutBase/:checkoutId/confirmation';
   static const String blockedUsers = '/profile/blocked-users';
   static const String myAddresses = '/profile/addresses';
 

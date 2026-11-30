@@ -1818,6 +1818,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get myListingsBadgeUnavailable => 'उपलब्ध नहीं';
 
   @override
+  String get myListingsBadgeOrderPlaced => 'ऑर्डर दिया गया';
+
+  @override
   String myListingsViews(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1969,6 +1972,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get previewStatusUnavailable => 'यह लिस्टिंग खरीदारों के लिए उपलब्ध नहीं है।';
+
+  @override
+  String get previewStatusOrderPlaced =>
+      'एक खरीदार ने इस सामान का भुगतान कर दिया है और ऑर्डर दे दिया गया है।';
 
   @override
   String previewReason(String reason) {
@@ -3886,9 +3893,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी खरीदें के बहुत ज़्यादा प्रयास हुए। कुछ देर बाद कोशिश करें';
 
   @override
-  String get buyNowReserved => 'वस्तु आपके लिए आरक्षित है। चेकआउट जल्द आ रहा है';
-
-  @override
   String reservationTimeLeft(String time) {
     return '$time बाकी';
   }
@@ -5063,6 +5067,212 @@ class AppLocalizationsHi extends AppLocalizations {
   String notifPickedUpNoAwbBody(String courier, String orderNumber, String time) {
     return '$courier ने पिकअप किया। ऑर्डर $orderNumber, $time';
   }
+
+  @override
+  String get cartPickupNeedsPayNow =>
+      'चेकआउट के लिए \"अभी भुगतान करें\" चुनना होगा। इस वस्तु को शामिल करने के लिए \"अभी भुगतान करें\" चुनें';
+
+  @override
+  String get checkoutTitle => 'चेकआउट';
+
+  @override
+  String get checkoutSummaryTitle => 'ऑर्डर का सारांश';
+
+  @override
+  String get checkoutRowItems => 'वस्तु की कीमत';
+
+  @override
+  String get checkoutRowShipping => 'शिपिंग';
+
+  @override
+  String get checkoutRowFee => 'प्लेटफ़ॉर्म शुल्क';
+
+  @override
+  String get checkoutRowTotal => 'कुल';
+
+  @override
+  String get checkoutTermsLabel =>
+      'मैं इस खरीद की शर्तों से सहमत हूँ। वस्तु मिलने की मेरी पुष्टि तक मेरा भुगतान एस्क्रो में रखा जाएगा।';
+
+  @override
+  String get checkoutContinue => 'भुगतान के लिए आगे बढ़ें';
+
+  @override
+  String checkoutPay(String amount) {
+    return '$amount का भुगतान करें';
+  }
+
+  @override
+  String get checkoutTryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get checkoutCancel => 'चेकआउट रद्द करें';
+
+  @override
+  String checkoutLineLabel(String title, String amount, String seller) {
+    return '$title, $amount, विक्रेता $seller';
+  }
+
+  @override
+  String get checkoutEmptyTitle => 'चेकआउट के लिए कुछ नहीं है';
+
+  @override
+  String get checkoutEmptyBody =>
+      'आपकी चुनी हुई वस्तुएँ अब कार्ट में नहीं हैं या खरीदी नहीं जा सकतीं।';
+
+  @override
+  String get checkoutBackToCart => 'कार्ट पर वापस जाएँ';
+
+  @override
+  String get checkoutTimedOutTitle => 'भुगतान का समय समाप्त हो गया';
+
+  @override
+  String get checkoutLoadFailed => 'हम यह चेकआउट लोड नहीं कर सके';
+
+  @override
+  String get checkoutInProgressTitle => 'आपका एक चेकआउट पहले से चल रहा है';
+
+  @override
+  String get checkoutInProgressBody =>
+      'उसे जारी रखें, या उसे रद्द करके इन वस्तुओं के साथ नया शुरू करें।';
+
+  @override
+  String get checkoutResume => 'चेकआउट जारी रखें';
+
+  @override
+  String get checkoutCancelAndContinue => 'उसे रद्द करके आगे बढ़ें';
+
+  @override
+  String get checkoutCheckAgain => 'फिर से जाँचें';
+
+  @override
+  String get checkoutErrorPaymentFailed => 'भुगतान सफल नहीं हुआ। कृपया फिर से कोशिश करें';
+
+  @override
+  String get checkoutErrorTimeout => 'भुगतान का समय समाप्त हो गया। आपका कार्ट अभी भी सुरक्षित है';
+
+  @override
+  String get checkoutErrorGatewayUnavailable => 'भुगतान सेवा अस्थायी रूप से उपलब्ध नहीं है';
+
+  @override
+  String get checkoutErrorInsufficientBalance => 'अपर्याप्त राशि के कारण भुगतान विफल हुआ';
+
+  @override
+  String get checkoutErrorNotFound => 'यह चेकआउट नहीं मिला';
+
+  @override
+  String get checkoutErrorPickupPayment => 'आगे बढ़ने के लिए \"अभी भुगतान करें\" चुनें';
+
+  @override
+  String get checkoutErrorDeliveryNotChosen => 'हर वस्तु के लिए चुनें कि आप उसे कैसे लेंगे';
+
+  @override
+  String get checkoutErrorInProgress => 'आपका एक चेकआउट पहले से चल रहा है';
+
+  @override
+  String get checkoutErrorAlreadyPaid => 'इस चेकआउट का भुगतान हो चुका है';
+
+  @override
+  String get checkoutErrorClosed => 'यह चेकआउट बंद हो चुका है। आपका कार्ट अभी भी सुरक्षित है';
+
+  @override
+  String get checkoutClosedTitle => 'चेकआउट बंद हो गया';
+
+  @override
+  String get checkoutConfirmedTitle => 'ऑर्डर की पुष्टि हो गई';
+
+  @override
+  String checkoutConfirmedSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आपके $count ऑर्डर दे दिए गए हैं',
+      one: 'आपका ऑर्डर दे दिया गया है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String checkoutOrderNumber(String number) {
+    return 'ऑर्डर $number';
+  }
+
+  @override
+  String checkoutSoldBy(String seller) {
+    return 'विक्रेता: $seller';
+  }
+
+  @override
+  String get checkoutPaidByEscrow => 'एस्क्रो से भुगतान किया गया';
+
+  @override
+  String get checkoutTrackOrder => 'ऑर्डर ट्रैक करें';
+
+  @override
+  String get checkoutContinueShopping => 'खरीदारी जारी रखें';
+
+  @override
+  String get checkoutRefundedHeading => 'रिफ़ंड किया गया';
+
+  @override
+  String get checkoutRefundedNote =>
+      'हम यह वस्तु पूरी नहीं कर सके। इसके लिए आपकी राशि वापस कर दी गई है।';
+
+  @override
+  String checkoutOrdersPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हम अभी भी $count ऑर्डर दे रहे हैं। थोड़ी देर बाद फिर से जाँचें।',
+      one: 'हम अभी भी 1 ऑर्डर दे रहे हैं। थोड़ी देर बाद फिर से जाँचें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifOrderPlacedTitle => 'ऑर्डर दे दिया गया';
+
+  @override
+  String notifOrderPlacedBody(String orderNumber) {
+    return 'आपके ऑर्डर $orderNumber की पुष्टि हो गई है';
+  }
+
+  @override
+  String get notifNewOrderTitle => 'नया ऑर्डर';
+
+  @override
+  String notifNewOrderBody(String buyer, String item) {
+    return '$buyer ने $item खरीदा';
+  }
+
+  @override
+  String get notifPaymentFailedTitle => 'भुगतान सफल नहीं हुआ';
+
+  @override
+  String get notifPaymentFailedBody => 'आपका कार्ट अभी भी सुरक्षित है';
+
+  @override
+  String get notifPaymentFailedFundsBody =>
+      'अपर्याप्त राशि के कारण भुगतान विफल हुआ। आपका कार्ट अभी भी सुरक्षित है';
+
+  @override
+  String get notifPaymentRefundedTitle => 'भुगतान वापस किया गया';
+
+  @override
+  String get notifPaymentRefundedBody =>
+      'आपका भुगतान चेकआउट की समय सीमा खत्म होने के बाद पहुँचा और उसे वापस कर दिया गया है';
+
+  @override
+  String get notifCheckoutExpiredTitle => 'भुगतान का समय समाप्त हो गया';
+
+  @override
+  String get notifCheckoutExpiredBody => 'आपका कार्ट अभी भी सुरक्षित है';
+
+  @override
+  String get notifOrderRefundedTitle => 'वस्तु का रिफ़ंड किया गया';
+
+  @override
+  String get notifOrderRefundedBody => 'हम आपकी एक वस्तु पूरी नहीं कर सके, राशि वापस कर दी गई है';
 
   @override
   String get receiptTitle => 'डिलीवरी की पुष्टि करें';
