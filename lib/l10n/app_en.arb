@@ -1952,7 +1952,7 @@
   "notifCheckoutExpiredTitle": "Payment timed out",
   "notifCheckoutExpiredBody": "Your cart is still saved",
   "notifOrderRefundedTitle": "Item refunded",
-  "notifOrderRefundedBody": "We could not complete one of your items, refunded"
+  "notifOrderRefundedBody": "We could not complete one of your items, refunded",
   "receiptTitle": "Confirm Delivery",
   "receiptSubtitle": "Upload proof images",
   "receiptOrderId": "Order ID: {orderNumber}",

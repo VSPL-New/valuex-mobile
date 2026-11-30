@@ -5270,6 +5270,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifOrderRefundedBody => 'We could not complete one of your items, refunded';
+
+  @override
   String get receiptTitle => 'Confirm Delivery';
 
   @override

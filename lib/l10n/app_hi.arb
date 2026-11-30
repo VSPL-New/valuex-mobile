@@ -1559,7 +1559,7 @@
   "notifCheckoutExpiredTitle": "भुगतान का समय समाप्त हो गया",
   "notifCheckoutExpiredBody": "आपका कार्ट अभी भी सुरक्षित है",
   "notifOrderRefundedTitle": "वस्तु का रिफ़ंड किया गया",
-  "notifOrderRefundedBody": "हम आपकी एक वस्तु पूरी नहीं कर सके, राशि वापस कर दी गई है"
+  "notifOrderRefundedBody": "हम आपकी एक वस्तु पूरी नहीं कर सके, राशि वापस कर दी गई है",
   "receiptTitle": "डिलीवरी की पुष्टि करें",
   "receiptSubtitle": "प्रमाण की फ़ोटो अपलोड करें",
   "receiptOrderId": "ऑर्डर आईडी: {orderNumber}",

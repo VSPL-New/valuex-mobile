@@ -5273,6 +5273,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifOrderRefundedBody => 'हम आपकी एक वस्तु पूरी नहीं कर सके, राशि वापस कर दी गई है';
+
+  @override
   String get receiptTitle => 'डिलीवरी की पुष्टि करें';
 
   @override

@@ -9176,6 +9176,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We could not complete one of your items, refunded'**
   String get notifOrderRefundedBody;
+
   /// No description provided for @receiptTitle.
   ///
   /// In en, this message translates to:
