@@ -99,6 +99,10 @@ void main() {
           ),
         ),
         GoRoute(
+          path: RouteNames.orderReceiptPattern,
+          builder: (context, state) => Text('receipt ${state.pathParameters['orderId']}'),
+        ),
+        GoRoute(
           path: RouteNames.orderTrackingPattern,
           builder: (context, state) => TrackingScreen(orderId: state.pathParameters['orderId']!),
         ),
@@ -280,6 +284,27 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repository.reads, 2);
+  });
+
+  testWidgets('offers Confirm Delivery to the buyer once delivered and opens the receipt',
+      (tester) async {
+    await pump(tester, [
+      _tracking(status: BuyerOrderStatus.delivered, actions: const [TrackingCodes.confirmReceipt]),
+    ]);
+    final button = find.byKey(const ValueKey('tracking-confirm-delivery'));
+    await tester.scrollUntilVisible(button, 300, scrollable: find.byType(Scrollable).first);
+
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.text('receipt o1'), findsOneWidget);
+  });
+
+  testWidgets('shows no Confirm Delivery without the action (the seller, or before delivery)',
+      (tester) async {
+    await pump(tester, [_tracking()]);
+
+    expect(find.byKey(const ValueKey('tracking-confirm-delivery')), findsNothing);
   });
 
   testWidgets('back returns to where the screen was opened from', (tester) async {
