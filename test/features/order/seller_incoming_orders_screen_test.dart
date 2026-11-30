@@ -95,6 +95,11 @@ void main() {
           ),
         ),
         GoRoute(
+          path: RouteNames.orderTrackingPattern,
+          builder: (context, state) =>
+              Scaffold(body: Text('tracking ${state.pathParameters['orderId']}')),
+        ),
+        GoRoute(
           path: RouteNames.sellerOrderPickupPattern,
           builder: (context, state) => Scaffold(
             body: Column(children: [
@@ -417,6 +422,16 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Order details'));
     await tester.pumpAndSettle();
     expect(find.text('This is coming soon'), findsOneWidget);
+  });
+
+  testWidgets('order details of a shipped order open its tracking (US-029)', (tester) async {
+    serve([_order('s', bucket: FulfilmentBucket.shipped)]);
+    await pump(tester);
+
+    await tester.tap(find.bySemanticsLabel('Order details'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('tracking s'), findsOneWidget);
   });
 
   testWidgets('loads more as the seller scrolls, then shows the footer', (tester) async {

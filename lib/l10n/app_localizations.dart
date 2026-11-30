@@ -8522,6 +8522,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We\'re arranging your pickup. We\'ll notify you when it\'s booked'**
   String get sellerOrdersPickupArranging;
+
+  /// No description provided for @trackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get trackingTitle;
+
+  /// No description provided for @trackingOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {orderNumber}'**
+  String trackingOrderNumber(String orderNumber);
+
+  /// No description provided for @trackingEtaPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated delivery {date}'**
+  String trackingEtaPartner(String date);
+
+  /// No description provided for @trackingEtaQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected by {date}'**
+  String trackingEtaQuote(String date);
+
+  /// No description provided for @trackingCopyAwb.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy tracking number'**
+  String get trackingCopyAwb;
+
+  /// No description provided for @trackingAwbCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking number copied'**
+  String get trackingAwbCopied;
+
+  /// No description provided for @trackingCopyCourierLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy courier tracking link'**
+  String get trackingCopyCourierLink;
+
+  /// No description provided for @trackingLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied. Open it in your browser'**
+  String get trackingLinkCopied;
+
+  /// No description provided for @trackingStaleBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking not updated. We\'re investigating'**
+  String get trackingStaleBanner;
+
+  /// No description provided for @trackingExceptionBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery delayed due to logistical issues'**
+  String get trackingExceptionBanner;
+
+  /// No description provided for @trackingLostBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Item cannot be located. Dispute process initiated'**
+  String get trackingLostBanner;
+
+  /// No description provided for @trackingAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempt {count} of {max}'**
+  String trackingAttempt(int count, int max);
+
+  /// No description provided for @trackingContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get trackingContactSupport;
+
+  /// No description provided for @trackingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking starts once the courier collects your item'**
+  String get trackingEmpty;
+
+  /// No description provided for @trackingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load tracking. Try again'**
+  String get trackingLoadFailed;
+
+  /// No description provided for @trackingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipment progress'**
+  String get trackingProgress;
+
+  /// No description provided for @trackingStepPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up from seller'**
+  String get trackingStepPickedUp;
+
+  /// No description provided for @trackingStepAtHub.
+  ///
+  /// In en, this message translates to:
+  /// **'At logistics hub'**
+  String get trackingStepAtHub;
+
+  /// No description provided for @trackingStepInTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'In transit to destination'**
+  String get trackingStepInTransit;
+
+  /// No description provided for @trackingStepDelayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delayed'**
+  String get trackingStepDelayed;
+
+  /// No description provided for @trackingStepOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get trackingStepOutForDelivery;
+
+  /// No description provided for @trackingStepDeliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery attempt failed'**
+  String get trackingStepDeliveryFailed;
+
+  /// No description provided for @trackingStepDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get trackingStepDelivered;
+
+  /// No description provided for @trackingStepReturning.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning to seller'**
+  String get trackingStepReturning;
+
+  /// No description provided for @trackingStepLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Item cannot be located'**
+  String get trackingStepLost;
+
+  /// No description provided for @trackingStatusAwaitingPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting pickup'**
+  String get trackingStatusAwaitingPickup;
+
+  /// No description provided for @trackingStatusPendingPickupPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at pickup'**
+  String get trackingStatusPendingPickupPayment;
+
+  /// No description provided for @trackingStatusPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get trackingStatusPickedUp;
+
+  /// No description provided for @trackingStatusInTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'In transit'**
+  String get trackingStatusInTransit;
+
+  /// No description provided for @trackingStatusOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get trackingStatusOutForDelivery;
+
+  /// No description provided for @trackingStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get trackingStatusDelivered;
+
+  /// No description provided for @trackingStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get trackingStatusCompleted;
+
+  /// No description provided for @trackingStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get trackingStatusCancelled;
+
+  /// No description provided for @trackingStatusReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get trackingStatusReturn;
+
+  /// No description provided for @trackingStatusDispute.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute'**
+  String get trackingStatusDispute;
+
+  /// No description provided for @notifOrderUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order update'**
+  String get notifOrderUpdateTitle;
+
+  /// No description provided for @notifOrderPickedUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item has been picked up'**
+  String get notifOrderPickedUpBody;
+
+  /// No description provided for @notifOrderInTransitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is on its way'**
+  String get notifOrderInTransitBody;
+
+  /// No description provided for @notifOrderOutForDeliveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is out for delivery'**
+  String get notifOrderOutForDeliveryBody;
+
+  /// No description provided for @notifOrderDeliveredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item has been delivered'**
+  String get notifOrderDeliveredBody;
+
+  /// No description provided for @notifShipmentDelayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery delayed'**
+  String get notifShipmentDelayedTitle;
+
+  /// No description provided for @notifShipmentLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item cannot be located'**
+  String get notifShipmentLostTitle;
+
+  /// No description provided for @notifPickupFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup failed'**
+  String get notifPickupFailedTitle;
+
+  /// No description provided for @notifPickupFailedRescheduledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller not available. Rescheduling pickup'**
+  String get notifPickupFailedRescheduledBody;
+
+  /// No description provided for @notifPickupFailedNewDate.
+  ///
+  /// In en, this message translates to:
+  /// **'New pickup on {date}'**
+  String notifPickupFailedNewDate(String date);
+
+  /// No description provided for @notifPickupFailedChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Reschedule to choose another date'**
+  String get notifPickupFailedChooseAnother;
+
+  /// No description provided for @notifPickupFailedEscalatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup failed again. Pickup can be rescheduled only twice. Contact support'**
+  String get notifPickupFailedEscalatedBody;
+
+  /// No description provided for @notifPickupFailedMismatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Item doesn\'t match order. Escalating to support'**
+  String get notifPickupFailedMismatchBody;
+
+  /// No description provided for @notifPickedUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item picked up'**
+  String get notifPickedUpTitle;
+
+  /// No description provided for @notifPickedUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up by {courier}, AWB {awb}. Order {orderNumber}, {time}'**
+  String notifPickedUpBody(String courier, String awb, String orderNumber, String time);
+
+  /// No description provided for @notifPickedUpNoAwbBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up by {courier}. Order {orderNumber}, {time}'**
+  String notifPickedUpNoAwbBody(String courier, String orderNumber, String time);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -53,6 +53,11 @@ NotificationTarget? notificationTargetFor(String? deepLink) {
     // An offer, counter or answer (US-017): opens that negotiation.
     return NotificationTarget(path);
   }
+  final tracking = RegExp('^${RouteNames.ordersBase}/([^/]+)/tracking\$').firstMatch(path);
+  if (tracking != null) {
+    // The shipment moved, was delayed or lost (US-029): opens that order's tracking.
+    return NotificationTarget(RouteNames.orderTracking(tracking.group(1)!));
+  }
   if (path.startsWith('${RouteNames.callBase}/') && path.length > RouteNames.callBase.length + 1) {
     // A ringing call (US-014, US-015): opens the incoming call screen.
     return NotificationTarget(path);

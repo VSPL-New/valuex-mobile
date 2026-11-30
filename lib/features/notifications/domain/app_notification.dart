@@ -22,6 +22,7 @@ const Map<NotificationCategory, List<String>> _categoryPrefixes = {
     'SHIPMENT_',
     'DELIVERY_',
     'PICKUP_',
+    'PICKED_',
     'RETURN_',
     'REFUND_',
   ],

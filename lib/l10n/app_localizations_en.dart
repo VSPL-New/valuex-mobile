@@ -4894,4 +4894,172 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sellerOrdersPickupArranging =>
       'We\'re arranging your pickup. We\'ll notify you when it\'s booked';
+
+  @override
+  String get trackingTitle => 'Track order';
+
+  @override
+  String trackingOrderNumber(String orderNumber) {
+    return 'Order $orderNumber';
+  }
+
+  @override
+  String trackingEtaPartner(String date) {
+    return 'Estimated delivery $date';
+  }
+
+  @override
+  String trackingEtaQuote(String date) {
+    return 'Expected by $date';
+  }
+
+  @override
+  String get trackingCopyAwb => 'Copy tracking number';
+
+  @override
+  String get trackingAwbCopied => 'Tracking number copied';
+
+  @override
+  String get trackingCopyCourierLink => 'Copy courier tracking link';
+
+  @override
+  String get trackingLinkCopied => 'Link copied. Open it in your browser';
+
+  @override
+  String get trackingStaleBanner => 'Tracking not updated. We\'re investigating';
+
+  @override
+  String get trackingExceptionBanner => 'Delivery delayed due to logistical issues';
+
+  @override
+  String get trackingLostBanner => 'Item cannot be located. Dispute process initiated';
+
+  @override
+  String trackingAttempt(int count, int max) {
+    return 'Attempt $count of $max';
+  }
+
+  @override
+  String get trackingContactSupport => 'Contact support';
+
+  @override
+  String get trackingEmpty => 'Tracking starts once the courier collects your item';
+
+  @override
+  String get trackingLoadFailed => 'Couldn\'t load tracking. Try again';
+
+  @override
+  String get trackingProgress => 'Shipment progress';
+
+  @override
+  String get trackingStepPickedUp => 'Picked up from seller';
+
+  @override
+  String get trackingStepAtHub => 'At logistics hub';
+
+  @override
+  String get trackingStepInTransit => 'In transit to destination';
+
+  @override
+  String get trackingStepDelayed => 'Delayed';
+
+  @override
+  String get trackingStepOutForDelivery => 'Out for delivery';
+
+  @override
+  String get trackingStepDeliveryFailed => 'Delivery attempt failed';
+
+  @override
+  String get trackingStepDelivered => 'Delivered';
+
+  @override
+  String get trackingStepReturning => 'Returning to seller';
+
+  @override
+  String get trackingStepLost => 'Item cannot be located';
+
+  @override
+  String get trackingStatusAwaitingPickup => 'Awaiting pickup';
+
+  @override
+  String get trackingStatusPendingPickupPayment => 'Pay at pickup';
+
+  @override
+  String get trackingStatusPickedUp => 'Picked up';
+
+  @override
+  String get trackingStatusInTransit => 'In transit';
+
+  @override
+  String get trackingStatusOutForDelivery => 'Out for delivery';
+
+  @override
+  String get trackingStatusDelivered => 'Delivered';
+
+  @override
+  String get trackingStatusCompleted => 'Completed';
+
+  @override
+  String get trackingStatusCancelled => 'Cancelled';
+
+  @override
+  String get trackingStatusReturn => 'Return';
+
+  @override
+  String get trackingStatusDispute => 'Dispute';
+
+  @override
+  String get notifOrderUpdateTitle => 'Order update';
+
+  @override
+  String get notifOrderPickedUpBody => 'Your item has been picked up';
+
+  @override
+  String get notifOrderInTransitBody => 'Your item is on its way';
+
+  @override
+  String get notifOrderOutForDeliveryBody => 'Your item is out for delivery';
+
+  @override
+  String get notifOrderDeliveredBody => 'Your item has been delivered';
+
+  @override
+  String get notifShipmentDelayedTitle => 'Delivery delayed';
+
+  @override
+  String get notifShipmentLostTitle => 'Item cannot be located';
+
+  @override
+  String get notifPickupFailedTitle => 'Pickup failed';
+
+  @override
+  String get notifPickupFailedRescheduledBody => 'Seller not available. Rescheduling pickup';
+
+  @override
+  String notifPickupFailedNewDate(String date) {
+    return 'New pickup on $date';
+  }
+
+  @override
+  String get notifPickupFailedChooseAnother => 'Tap Reschedule to choose another date';
+
+  @override
+  String get notifPickupFailedEscalatedBody =>
+      'Pickup failed again. Pickup can be rescheduled only twice. Contact support';
+
+  @override
+  String get notifPickupFailedMismatchBody => 'Item doesn\'t match order. Escalating to support';
+
+  @override
+  String get notifPickedUpTitle => 'Item picked up';
+
+  @override
+  String notifPickedUpBody(String courier, String awb, String orderNumber, String time) {
+    return 'Picked up by $courier, AWB $awb. Order $orderNumber, $time';
+  }
+
+  @override
+  String notifPickedUpNoAwbBody(String courier, String orderNumber, String time) {
+    return 'Picked up by $courier. Order $orderNumber, $time';
+  }
 }

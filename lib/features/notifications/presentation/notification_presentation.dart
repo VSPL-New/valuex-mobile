@@ -33,8 +33,13 @@ IconData notificationIcon(AppNotification notification) {
     'SAVED_LISTING_UNAVAILABLE' => Icons.heart_broken_outlined,
     'PICKUP_SCHEDULED' ||
     'PICKUP_SCHEDULE_REMINDER' ||
-    'PICKUP_ESCALATED' =>
+    'PICKUP_ESCALATED' ||
+    'PICKUP_FAILED' ||
+    'PICKED_UP' ||
+    'ORDER_STATUS_CHANGED' ||
+    'SHIPMENT_DELAYED' =>
       Icons.local_shipping_outlined,
+    'SHIPMENT_LOST' => Icons.report_problem_outlined,
     _ => switch (notification.category) {
         NotificationCategory.account => Icons.person_outline,
         NotificationCategory.orders => Icons.inventory_2_outlined,

@@ -234,8 +234,10 @@ class _SellerIncomingOrdersScreenState extends ConsumerState<SellerIncomingOrder
           order: order,
           busy: state.busyOrderId == order.id,
           onAction: (action) => unawaited(_onAction(order, action)),
-          // Order details are US-023.
-          onDetails: () => showComingSoon(context),
+          // A shipped order opens its tracking (US-029); the other order details are US-023.
+          onDetails: () => order.bucket == FulfilmentBucket.shipped
+              ? unawaited(context.push(RouteNames.orderTracking(order.id)))
+              : showComingSoon(context),
         ),
         const SizedBox(height: 12),
       ],
