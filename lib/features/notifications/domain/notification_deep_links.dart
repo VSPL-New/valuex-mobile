@@ -63,6 +63,11 @@ NotificationTarget? notificationTargetFor(String? deepLink) {
     // The item was delivered (US-030): opens Confirm Delivery for that order.
     return NotificationTarget(RouteNames.orderReceipt(receipt.group(1)!));
   }
+  final order = RegExp('^${RouteNames.ordersBase}/([^/]+)\$').firstMatch(path);
+  if (order != null) {
+    // The order was placed, awaits pickup, was cancelled or returned (US-023): its details.
+    return NotificationTarget(RouteNames.orderDetails(order.group(1)!));
+  }
   if (path.startsWith('${RouteNames.callBase}/') && path.length > RouteNames.callBase.length + 1) {
     // A ringing call (US-014, US-015): opens the incoming call screen.
     return NotificationTarget(path);

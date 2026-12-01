@@ -92,6 +92,11 @@ class CheckoutHarness {
               Scaffold(body: Text('tracking screen ${state.pathParameters['orderId']}')),
         ),
         GoRoute(
+          path: RouteNames.orderDetailsPattern,
+          builder: (context, state) =>
+              Scaffold(body: Text('order details ${state.pathParameters['orderId']}')),
+        ),
+        GoRoute(
           path: RouteNames.home,
           builder: (context, state) => const Scaffold(body: Text('home screen')),
         ),

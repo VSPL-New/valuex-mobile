@@ -9632,6 +9632,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} hours left to confirm or report a problem'**
   String notifReceiptReminderBody(int hours);
+
+  /// No description provided for @orderDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get orderDetailsTitle;
+
+  /// No description provided for @orderDetailsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this order'**
+  String get orderDetailsLoadFailed;
+
+  /// No description provided for @orderCopyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy order number'**
+  String get orderCopyNumber;
+
+  /// No description provided for @orderNumberCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Order number copied'**
+  String get orderNumberCopied;
+
+  /// No description provided for @orderArrivingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving today'**
+  String get orderArrivingToday;
+
+  /// No description provided for @orderArrivingTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving tomorrow'**
+  String get orderArrivingTomorrow;
+
+  /// No description provided for @orderArrivingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving {date}'**
+  String orderArrivingOn(String date);
+
+  /// No description provided for @orderStepOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get orderStepOrdered;
+
+  /// No description provided for @orderStepShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get orderStepShipped;
+
+  /// No description provided for @orderStepInTransit.
+  ///
+  /// In en, this message translates to:
+  /// **'In transit'**
+  String get orderStepInTransit;
+
+  /// No description provided for @orderStepDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStepDelivered;
+
+  /// No description provided for @orderStepReadyForPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for pickup'**
+  String get orderStepReadyForPickup;
+
+  /// No description provided for @orderStepCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get orderStepCollected;
+
+  /// No description provided for @orderStepCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get orderStepCompleted;
+
+  /// No description provided for @orderStepCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current step'**
+  String get orderStepCurrent;
+
+  /// No description provided for @orderStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get orderStepDone;
+
+  /// No description provided for @orderStepTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get orderStepTodo;
+
+  /// No description provided for @orderTrackLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Track live shipment'**
+  String get orderTrackLive;
+
+  /// No description provided for @orderPreOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-owned'**
+  String get orderPreOwned;
+
+  /// No description provided for @orderQtyShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty 1 · Shipping included'**
+  String get orderQtyShipping;
+
+  /// No description provided for @orderQtyPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty 1 · Self pickup'**
+  String get orderQtyPickup;
+
+  /// No description provided for @orderEscrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment protected'**
+  String get orderEscrowTitle;
+
+  /// No description provided for @orderEscrowBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'In escrow'**
+  String get orderEscrowBadge;
+
+  /// No description provided for @orderEscrowBuyerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money goes to the seller only after you confirm the item.'**
+  String get orderEscrowBuyerBody;
+
+  /// No description provided for @orderEscrowSellerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The buyer\'s payment is held safely until they confirm the item.'**
+  String get orderEscrowSellerBody;
+
+  /// No description provided for @orderNotProtectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not protected by escrow'**
+  String get orderNotProtectedTitle;
+
+  /// No description provided for @orderNotProtectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at Pickup: the money is paid to the seller directly when the item is collected.'**
+  String get orderNotProtectedBody;
+
+  /// No description provided for @orderSoldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by'**
+  String get orderSoldBy;
+
+  /// No description provided for @orderBoughtBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought by'**
+  String get orderBoughtBy;
+
+  /// No description provided for @orderVerifiedSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get orderVerifiedSeller;
+
+  /// No description provided for @orderChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get orderChat;
+
+  /// No description provided for @orderDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get orderDeliveryAddress;
+
+  /// No description provided for @orderPickupAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup address'**
+  String get orderPickupAddress;
+
+  /// No description provided for @orderPaymentSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment summary'**
+  String get orderPaymentSummary;
+
+  /// No description provided for @orderItemPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Item price'**
+  String get orderItemPrice;
+
+  /// No description provided for @orderShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get orderShipping;
+
+  /// No description provided for @orderShippingFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get orderShippingFree;
+
+  /// No description provided for @orderFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get orderFees;
+
+  /// No description provided for @orderTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get orderTotal;
+
+  /// No description provided for @orderPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String orderPaidOn(String date);
+
+  /// No description provided for @orderPayAtPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at pickup'**
+  String get orderPayAtPickup;
+
+  /// No description provided for @orderDownloadInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Download invoice'**
+  String get orderDownloadInvoice;
+
+  /// No description provided for @orderSellerPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller\'s packing photos'**
+  String get orderSellerPhotos;
+
+  /// No description provided for @orderBuyerPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer\'s photos on receipt'**
+  String get orderBuyerPhotos;
+
+  /// No description provided for @orderTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Order timeline'**
+  String get orderTimeline;
+
+  /// No description provided for @orderReportIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get orderReportIssue;
+
+  /// No description provided for @orderGetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get orderGetHelp;
+
+  /// No description provided for @orderRateSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate seller'**
+  String get orderRateSeller;
+
+  /// No description provided for @orderViewOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'View order'**
+  String get orderViewOrder;
+
+  /// No description provided for @myOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Orders'**
+  String get myOrdersTitle;
+
+  /// No description provided for @myOrdersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t placed any orders yet'**
+  String get myOrdersEmpty;
+
+  /// No description provided for @myOrdersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your orders'**
+  String get myOrdersLoadFailed;
+
+  /// No description provided for @myOrdersSoldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by {name}'**
+  String myOrdersSoldBy(String name);
+
+  /// No description provided for @myOrdersOrderedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered {date}'**
+  String myOrdersOrderedOn(String date);
+
+  /// No description provided for @notifOrderAwaitingPickupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is awaiting pickup by the courier'**
+  String get notifOrderAwaitingPickupBody;
+
+  /// No description provided for @notifOrderCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order was cancelled'**
+  String get notifOrderCancelledBody;
+
+  /// No description provided for @notifOrderReturnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is being returned to the seller'**
+  String get notifOrderReturnedBody;
+
+  /// No description provided for @orderCourierLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{courier} · AWB {awb}'**
+  String orderCourierLine(String courier, String awb);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

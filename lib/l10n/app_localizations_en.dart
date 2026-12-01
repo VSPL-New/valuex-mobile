@@ -5540,4 +5540,191 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifReceiptReminderBody(int hours) {
     return '$hours hours left to confirm or report a problem';
   }
+
+  @override
+  String get orderDetailsTitle => 'Order details';
+
+  @override
+  String get orderDetailsLoadFailed => 'Could not load this order';
+
+  @override
+  String get orderCopyNumber => 'Copy order number';
+
+  @override
+  String get orderNumberCopied => 'Order number copied';
+
+  @override
+  String get orderArrivingToday => 'Arriving today';
+
+  @override
+  String get orderArrivingTomorrow => 'Arriving tomorrow';
+
+  @override
+  String orderArrivingOn(String date) {
+    return 'Arriving $date';
+  }
+
+  @override
+  String get orderStepOrdered => 'Ordered';
+
+  @override
+  String get orderStepShipped => 'Shipped';
+
+  @override
+  String get orderStepInTransit => 'In transit';
+
+  @override
+  String get orderStepDelivered => 'Delivered';
+
+  @override
+  String get orderStepReadyForPickup => 'Ready for pickup';
+
+  @override
+  String get orderStepCollected => 'Collected';
+
+  @override
+  String get orderStepCompleted => 'Completed';
+
+  @override
+  String get orderStepCurrent => 'Current step';
+
+  @override
+  String get orderStepDone => 'Done';
+
+  @override
+  String get orderStepTodo => 'Not yet';
+
+  @override
+  String get orderTrackLive => 'Track live shipment';
+
+  @override
+  String get orderPreOwned => 'Pre-owned';
+
+  @override
+  String get orderQtyShipping => 'Qty 1 · Shipping included';
+
+  @override
+  String get orderQtyPickup => 'Qty 1 · Self pickup';
+
+  @override
+  String get orderEscrowTitle => 'Payment protected';
+
+  @override
+  String get orderEscrowBadge => 'In escrow';
+
+  @override
+  String get orderEscrowBuyerBody =>
+      'Your money goes to the seller only after you confirm the item.';
+
+  @override
+  String get orderEscrowSellerBody =>
+      'The buyer\'s payment is held safely until they confirm the item.';
+
+  @override
+  String get orderNotProtectedTitle => 'Not protected by escrow';
+
+  @override
+  String get orderNotProtectedBody =>
+      'Pay at Pickup: the money is paid to the seller directly when the item is collected.';
+
+  @override
+  String get orderSoldBy => 'Sold by';
+
+  @override
+  String get orderBoughtBy => 'Bought by';
+
+  @override
+  String get orderVerifiedSeller => 'Verified';
+
+  @override
+  String get orderChat => 'Chat';
+
+  @override
+  String get orderDeliveryAddress => 'Delivery address';
+
+  @override
+  String get orderPickupAddress => 'Pickup address';
+
+  @override
+  String get orderPaymentSummary => 'Payment summary';
+
+  @override
+  String get orderItemPrice => 'Item price';
+
+  @override
+  String get orderShipping => 'Shipping';
+
+  @override
+  String get orderShippingFree => 'Free';
+
+  @override
+  String get orderFees => 'Fees';
+
+  @override
+  String get orderTotal => 'Total';
+
+  @override
+  String orderPaidOn(String date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String get orderPayAtPickup => 'Pay at pickup';
+
+  @override
+  String get orderDownloadInvoice => 'Download invoice';
+
+  @override
+  String get orderSellerPhotos => 'Seller\'s packing photos';
+
+  @override
+  String get orderBuyerPhotos => 'Buyer\'s photos on receipt';
+
+  @override
+  String get orderTimeline => 'Order timeline';
+
+  @override
+  String get orderReportIssue => 'Report an issue';
+
+  @override
+  String get orderGetHelp => 'Get help';
+
+  @override
+  String get orderRateSeller => 'Rate seller';
+
+  @override
+  String get orderViewOrder => 'View order';
+
+  @override
+  String get myOrdersTitle => 'My Orders';
+
+  @override
+  String get myOrdersEmpty => 'You haven\'t placed any orders yet';
+
+  @override
+  String get myOrdersLoadFailed => 'Could not load your orders';
+
+  @override
+  String myOrdersSoldBy(String name) {
+    return 'Sold by $name';
+  }
+
+  @override
+  String myOrdersOrderedOn(String date) {
+    return 'Ordered $date';
+  }
+
+  @override
+  String get notifOrderAwaitingPickupBody => 'Your order is awaiting pickup by the courier';
+
+  @override
+  String get notifOrderCancelledBody => 'Your order was cancelled';
+
+  @override
+  String get notifOrderReturnedBody => 'Your item is being returned to the seller';
+
+  @override
+  String orderCourierLine(String courier, String awb) {
+    return '$courier · AWB $awb';
+  }
 }

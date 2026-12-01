@@ -188,13 +188,17 @@ String? _pickedUpBody(AppLocalizations l10n, Map<String, dynamic> params) {
       : l10n.notifPickedUpBody(courier, awb, orderNumber, time);
 }
 
-/// The buyer's shipping step (US-029); null for a status this app does not tell.
+/// The buyer's shipping step (US-029) or order status (US-023); null for a status this app does not
+/// tell.
 String? _orderStatusBody(AppLocalizations l10n, Map<String, dynamic> params) {
   return switch (_text(params['status'])) {
     'PICKED_UP' => l10n.notifOrderPickedUpBody,
     'IN_TRANSIT' => l10n.notifOrderInTransitBody,
     'OUT_FOR_DELIVERY' => l10n.notifOrderOutForDeliveryBody,
     'DELIVERED' => l10n.notifOrderDeliveredBody,
+    'PICKUP_SCHEDULED' => l10n.notifOrderAwaitingPickupBody,
+    'CANCELLED' => l10n.notifOrderCancelledBody,
+    'RETURN_TO_SELLER' => l10n.notifOrderReturnedBody,
     _ => null,
   };
 }

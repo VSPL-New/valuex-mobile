@@ -5544,4 +5544,190 @@ class AppLocalizationsHi extends AppLocalizations {
   String notifReceiptReminderBody(int hours) {
     return 'पुष्टि करने या समस्या बताने के लिए $hours घंटे बचे हैं';
   }
+
+  @override
+  String get orderDetailsTitle => 'ऑर्डर का विवरण';
+
+  @override
+  String get orderDetailsLoadFailed => 'यह ऑर्डर लोड नहीं हो सका';
+
+  @override
+  String get orderCopyNumber => 'ऑर्डर नंबर कॉपी करें';
+
+  @override
+  String get orderNumberCopied => 'ऑर्डर नंबर कॉपी हो गया';
+
+  @override
+  String get orderArrivingToday => 'आज पहुँचेगा';
+
+  @override
+  String get orderArrivingTomorrow => 'कल पहुँचेगा';
+
+  @override
+  String orderArrivingOn(String date) {
+    return '$date तक पहुँचेगा';
+  }
+
+  @override
+  String get orderStepOrdered => 'ऑर्डर किया';
+
+  @override
+  String get orderStepShipped => 'भेजा गया';
+
+  @override
+  String get orderStepInTransit => 'रास्ते में';
+
+  @override
+  String get orderStepDelivered => 'डिलीवर हुआ';
+
+  @override
+  String get orderStepReadyForPickup => 'पिकअप के लिए तैयार';
+
+  @override
+  String get orderStepCollected => 'ले लिया गया';
+
+  @override
+  String get orderStepCompleted => 'पूरा हुआ';
+
+  @override
+  String get orderStepCurrent => 'मौजूदा चरण';
+
+  @override
+  String get orderStepDone => 'पूरा';
+
+  @override
+  String get orderStepTodo => 'अभी नहीं';
+
+  @override
+  String get orderTrackLive => 'शिपमेंट लाइव ट्रैक करें';
+
+  @override
+  String get orderPreOwned => 'पहले इस्तेमाल किया हुआ';
+
+  @override
+  String get orderQtyShipping => 'मात्रा 1 · शिपिंग शामिल';
+
+  @override
+  String get orderQtyPickup => 'मात्रा 1 · खुद पिकअप';
+
+  @override
+  String get orderEscrowTitle => 'भुगतान सुरक्षित';
+
+  @override
+  String get orderEscrowBadge => 'एस्क्रो में';
+
+  @override
+  String get orderEscrowBuyerBody =>
+      'आपके सामान की पुष्टि करने के बाद ही पैसा विक्रेता को जाता है।';
+
+  @override
+  String get orderEscrowSellerBody => 'खरीदार के पुष्टि करने तक उसका भुगतान सुरक्षित रखा गया है।';
+
+  @override
+  String get orderNotProtectedTitle => 'एस्क्रो से सुरक्षित नहीं';
+
+  @override
+  String get orderNotProtectedBody =>
+      'पिकअप पर भुगतान: सामान लेते समय पैसा सीधे विक्रेता को दिया जाता है।';
+
+  @override
+  String get orderSoldBy => 'विक्रेता';
+
+  @override
+  String get orderBoughtBy => 'खरीदार';
+
+  @override
+  String get orderVerifiedSeller => 'सत्यापित';
+
+  @override
+  String get orderChat => 'चैट';
+
+  @override
+  String get orderDeliveryAddress => 'डिलीवरी का पता';
+
+  @override
+  String get orderPickupAddress => 'पिकअप का पता';
+
+  @override
+  String get orderPaymentSummary => 'भुगतान का सारांश';
+
+  @override
+  String get orderItemPrice => 'सामान की कीमत';
+
+  @override
+  String get orderShipping => 'शिपिंग';
+
+  @override
+  String get orderShippingFree => 'मुफ़्त';
+
+  @override
+  String get orderFees => 'शुल्क';
+
+  @override
+  String get orderTotal => 'कुल';
+
+  @override
+  String orderPaidOn(String date) {
+    return '$date को भुगतान किया';
+  }
+
+  @override
+  String get orderPayAtPickup => 'पिकअप पर भुगतान';
+
+  @override
+  String get orderDownloadInvoice => 'इनवॉइस डाउनलोड करें';
+
+  @override
+  String get orderSellerPhotos => 'विक्रेता की पैकिंग फ़ोटो';
+
+  @override
+  String get orderBuyerPhotos => 'सामान मिलने पर खरीदार की फ़ोटो';
+
+  @override
+  String get orderTimeline => 'ऑर्डर की टाइमलाइन';
+
+  @override
+  String get orderReportIssue => 'समस्या बताएं';
+
+  @override
+  String get orderGetHelp => 'मदद लें';
+
+  @override
+  String get orderRateSeller => 'विक्रेता को रेट करें';
+
+  @override
+  String get orderViewOrder => 'ऑर्डर देखें';
+
+  @override
+  String get myOrdersTitle => 'मेरे ऑर्डर';
+
+  @override
+  String get myOrdersEmpty => 'आपने अभी तक कोई ऑर्डर नहीं किया है';
+
+  @override
+  String get myOrdersLoadFailed => 'आपके ऑर्डर लोड नहीं हो सके';
+
+  @override
+  String myOrdersSoldBy(String name) {
+    return 'विक्रेता: $name';
+  }
+
+  @override
+  String myOrdersOrderedOn(String date) {
+    return '$date को ऑर्डर किया';
+  }
+
+  @override
+  String get notifOrderAwaitingPickupBody => 'आपका ऑर्डर कूरियर के पिकअप का इंतज़ार कर रहा है';
+
+  @override
+  String get notifOrderCancelledBody => 'आपका ऑर्डर रद्द कर दिया गया';
+
+  @override
+  String get notifOrderReturnedBody => 'आपका सामान विक्रेता को वापस भेजा जा रहा है';
+
+  @override
+  String orderCourierLine(String courier, String awb) {
+    return '$courier · AWB $awb';
+  }
 }
