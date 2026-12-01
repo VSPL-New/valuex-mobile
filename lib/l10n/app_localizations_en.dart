@@ -3875,6 +3875,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buyers can reserve this item at your asking price without making an offer.';
 
   @override
+  String get itemPayAtPickupLabel => 'Allow Pay at Pickup';
+
+  @override
+  String get itemPayAtPickupHelp =>
+      'Buyers who collect this item from you can pay you directly at pickup. This is not protected by escrow.';
+
+  @override
   String get itemPurchaseOptionRequired => 'Turn on Buy Now or allow offers so buyers can purchase';
 
   @override
@@ -4215,6 +4222,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cartErrorNoPickup => 'Self-pickup not available for this item';
+
+  @override
+  String get cartErrorPayAtPickupDisabled => 'Seller requires advance payment';
 
   @override
   String get cartErrorInvalidAddress => 'Please enter complete delivery address';
@@ -5067,9 +5077,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cartPickupNeedsPayNow => 'Checkout needs Pay Now. Choose Pay Now to include this item';
-
-  @override
   String get checkoutTitle => 'Checkout';
 
   @override
@@ -5088,15 +5095,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutRowTotal => 'Total';
 
   @override
+  String get checkoutRowPayNow => 'Pay now';
+
+  @override
+  String get checkoutRowPayAtPickup => 'Pay at pickup';
+
+  @override
   String get checkoutTermsLabel =>
       'I agree to the terms of this purchase. My payment is held in escrow until I confirm that I received the item.';
+
+  @override
+  String get checkoutTermsLabelPickup =>
+      'I agree to the terms of this purchase. I will pay the seller directly when I collect the item. This is not protected by escrow.';
+
+  @override
+  String get checkoutTermsLabelMixed =>
+      'I agree to the terms of this purchase. Items paid now are held in escrow until I confirm that I received them. Items marked Pay at Pickup are paid to the seller directly and are not protected by escrow.';
 
   @override
   String get checkoutContinue => 'Continue to payment';
 
   @override
+  String get checkoutContinueToConfirm => 'Continue to confirm';
+
+  @override
+  String get checkoutConfirmOrder => 'Confirm order';
+
+  @override
   String checkoutPay(String amount) {
     return 'Pay $amount';
+  }
+
+  @override
+  String checkoutPayAtPickupLineNote(String amount) {
+    return 'Pay $amount to the seller at pickup';
   }
 
   @override
@@ -5158,7 +5190,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutErrorNotFound => 'This checkout was not found';
 
   @override
-  String get checkoutErrorPickupPayment => 'Choose Pay Now to continue';
+  String get checkoutErrorNothingToPay => 'Nothing to pay online. Confirm your order instead';
+
+  @override
+  String get checkoutErrorPaymentRequired => 'This checkout needs an online payment';
 
   @override
   String get checkoutErrorDeliveryNotChosen => 'Choose how to receive each item';
@@ -5203,6 +5238,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutPaidByEscrow => 'Paid by escrow';
 
   @override
+  String get checkoutPendingPickupPayment => 'Pending Pickup Payment';
+
+  @override
+  String get checkoutPayAtPickupConfirmedNote =>
+      'Pay the seller when you collect it. Not protected by escrow.';
+
+  @override
+  String get checkoutDroppedHeading => 'Not ordered';
+
+  @override
+  String get checkoutDroppedNote =>
+      'We could not place this order. Nothing was charged and the item is still in your cart.';
+
+  @override
   String get checkoutTrackOrder => 'Track order';
 
   @override
@@ -5240,6 +5289,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String notifNewOrderBody(String buyer, String item) {
     return '$buyer bought $item';
+  }
+
+  @override
+  String notifNewOrderPickupBody(String buyer, String item) {
+    return '$buyer will collect $item and pay you at pickup';
+  }
+
+  @override
+  String notifOrderPlacedPickupBody(String orderNumber) {
+    return 'Your order $orderNumber is confirmed. Pay the seller when you collect it. Pay at Pickup is not protected by escrow';
+  }
+
+  @override
+  String get notifOrderDroppedTitle => 'Order not placed';
+
+  @override
+  String notifOrderDroppedBody(String item) {
+    return 'We could not place your order for $item. It is still in your cart';
+  }
+
+  @override
+  String get notifPickupCancelledTitle => 'Order cancelled';
+
+  @override
+  String notifPickupCancelledBody(String orderNumber) {
+    return 'Order $orderNumber was cancelled because the item was not collected in time';
   }
 
   @override

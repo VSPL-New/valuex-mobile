@@ -238,7 +238,7 @@ void main() {
       final harness = await open(tester);
       await chooseCategory(tester, harness);
 
-      final buyNow = find.byType(Switch);
+      final buyNow = find.byType(Switch).first;
       expect(find.text('ALLOW BUY NOW'), findsOneWidget);
       expect(tester.widget<Switch>(buyNow).value, isTrue);
       const rule = 'Turn on Buy Now or allow offers so buyers can purchase';
@@ -253,6 +253,25 @@ void main() {
       await tester.tap(find.text('Yes'));
       await harness.settle();
       expect(find.text(rule), findsNothing);
+      await harness.dispose();
+    });
+
+    testWidgets('Allow Pay at Pickup is off by default and is sent when the seller turns it on',
+        (tester) async {
+      final harness = await open(tester);
+      await chooseCategory(tester, harness);
+
+      final payAtPickup = find.byType(Switch).last;
+      expect(find.text('ALLOW PAY AT PICKUP'), findsOneWidget);
+      expect(tester.widget<Switch>(payAtPickup).value, isFalse);
+
+      await tester.ensureVisible(payAtPickup);
+      await tester.pump();
+      await tester.tap(payAtPickup);
+      await harness.settle();
+
+      expect(tester.widget<Switch>(payAtPickup).value, isTrue);
+      expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
       await harness.dispose();
     });
 

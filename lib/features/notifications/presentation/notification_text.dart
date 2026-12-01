@@ -31,6 +31,8 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'PAYMENT_REFUNDED' => l10n.notifPaymentRefundedTitle,
     'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredTitle,
     'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedTitle,
+    'ORDER_LINE_DROPPED' => l10n.notifOrderDroppedTitle,
+    'ORDER_PICKUP_CANCELLED' => l10n.notifPickupCancelledTitle,
     'RECEIPT_PROOF_REQUESTED' => l10n.notifReceiptRequestedTitle,
     'ORDER_CONFIRMED' => l10n.notifOrderConfirmedTitle,
     'ORDER_AUTO_CONFIRMED' => l10n.notifOrderAutoConfirmedTitle,
@@ -102,9 +104,7 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'ORDER_STATUS_CHANGED' => _orderStatusBody(l10n, params),
     'SHIPMENT_DELAYED' => l10n.trackingExceptionBanner,
     'SHIPMENT_LOST' => l10n.trackingLostBanner,
-    'ORDER_PLACED' => _text(params['orderNumber']) == null
-        ? null
-        : l10n.notifOrderPlacedBody(_text(params['orderNumber'])!),
+    'ORDER_PLACED' => _orderPlacedBody(l10n, params),
     'NEW_ORDER' => _newOrderBody(l10n, params),
     'PAYMENT_FAILED' => _text(params['code']) == 'ERROR_INSUFFICIENT_BALANCE'
         ? l10n.notifPaymentFailedFundsBody
@@ -112,6 +112,12 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'PAYMENT_REFUNDED' => l10n.notifPaymentRefundedBody,
     'CHECKOUT_EXPIRED' => l10n.notifCheckoutExpiredBody,
     'ORDER_LINE_REFUNDED' => l10n.notifOrderRefundedBody,
+    'ORDER_LINE_DROPPED' => _text(params['itemTitle']) == null
+        ? null
+        : l10n.notifOrderDroppedBody(_text(params['itemTitle'])!),
+    'ORDER_PICKUP_CANCELLED' => _text(params['orderNumber']) == null
+        ? null
+        : l10n.notifPickupCancelledBody(_text(params['orderNumber'])!),
     'RECEIPT_PROOF_REQUESTED' => _receiptRequestedBody(l10n, params),
     'ORDER_CONFIRMED' => _orderConfirmedBody(l10n, params),
     'ORDER_AUTO_CONFIRMED' => l10n.notifOrderAutoConfirmedBody,
@@ -123,12 +129,26 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
 }
 
-/// "Ravi bought Hero phone" from the buyer's name and the item; null when one is missing, so the
-/// server's English text shows instead.
+/// "Ravi bought Hero phone", or for Pay at Pickup (US-022) "Ravi will collect Hero phone and pay you
+/// at pickup", from the buyer's name and the item; null when one is missing, so the server's English
+/// text shows instead.
 String? _newOrderBody(AppLocalizations l10n, Map<String, dynamic> params) {
   final buyer = _text(params['buyerName']);
   final item = _text(params['itemTitle']);
-  return buyer == null || item == null ? null : l10n.notifNewOrderBody(buyer, item);
+  if (buyer == null || item == null) return null;
+  return _text(params['paymentOption']) == 'PAY_AT_PICKUP'
+      ? l10n.notifNewOrderPickupBody(buyer, item)
+      : l10n.notifNewOrderBody(buyer, item);
+}
+
+/// "Your order VX-1 is confirmed", with the Pay at Pickup reminder when the buyer pays the seller
+/// directly; null without the order number, so the server's English text shows instead.
+String? _orderPlacedBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final number = _text(params['orderNumber']);
+  if (number == null) return null;
+  return _text(params['paymentOption']) == 'PAY_AT_PICKUP'
+      ? l10n.notifOrderPlacedPickupBody(number)
+      : l10n.notifOrderPlacedBody(number);
 }
 
 /// The pickup failed (US-028): rescheduled with its new date, escalated, or the item did not

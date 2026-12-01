@@ -3866,6 +3866,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'खरीदार ऑफ़र किए बिना आपकी माँगी गई कीमत पर यह वस्तु आरक्षित कर सकते हैं।';
 
   @override
+  String get itemPayAtPickupLabel => 'पिकअप पर भुगतान की अनुमति दें';
+
+  @override
+  String get itemPayAtPickupHelp =>
+      'आपसे यह वस्तु लेने वाले खरीदार पिकअप पर आपको सीधे भुगतान कर सकते हैं। यह एस्क्रो से सुरक्षित नहीं है।';
+
+  @override
   String get itemPurchaseOptionRequired =>
       'खरीदार खरीद सकें, इसके लिए अभी खरीदें चालू करें या ऑफ़र की अनुमति दें';
 
@@ -4209,6 +4216,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cartErrorNoPickup => 'इस वस्तु के लिए खुद लेने की सुविधा उपलब्ध नहीं है';
+
+  @override
+  String get cartErrorPayAtPickupDisabled => 'विक्रेता अग्रिम भुगतान चाहता है';
 
   @override
   String get cartErrorInvalidAddress => 'कृपया डिलीवरी का पूरा पता दर्ज करें';
@@ -5069,10 +5079,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get cartPickupNeedsPayNow =>
-      'चेकआउट के लिए \"अभी भुगतान करें\" चुनना होगा। इस वस्तु को शामिल करने के लिए \"अभी भुगतान करें\" चुनें';
-
-  @override
   String get checkoutTitle => 'चेकआउट';
 
   @override
@@ -5091,15 +5097,40 @@ class AppLocalizationsHi extends AppLocalizations {
   String get checkoutRowTotal => 'कुल';
 
   @override
+  String get checkoutRowPayNow => 'अभी भुगतान';
+
+  @override
+  String get checkoutRowPayAtPickup => 'पिकअप पर भुगतान';
+
+  @override
   String get checkoutTermsLabel =>
       'मैं इस खरीद की शर्तों से सहमत हूँ। वस्तु मिलने की मेरी पुष्टि तक मेरा भुगतान एस्क्रो में रखा जाएगा।';
+
+  @override
+  String get checkoutTermsLabelPickup =>
+      'मैं इस खरीद की शर्तों से सहमत हूँ। वस्तु लेते समय मैं विक्रेता को सीधे भुगतान करूँगा। यह एस्क्रो से सुरक्षित नहीं है।';
+
+  @override
+  String get checkoutTermsLabelMixed =>
+      'मैं इस खरीद की शर्तों से सहमत हूँ। अभी भुगतान की गई वस्तुओं की राशि वस्तु मिलने की मेरी पुष्टि तक एस्क्रो में रखी जाएगी। \"पिकअप पर भुगतान\" वाली वस्तुओं का भुगतान सीधे विक्रेता को होगा और वह एस्क्रो से सुरक्षित नहीं है।';
 
   @override
   String get checkoutContinue => 'भुगतान के लिए आगे बढ़ें';
 
   @override
+  String get checkoutContinueToConfirm => 'पुष्टि के लिए आगे बढ़ें';
+
+  @override
+  String get checkoutConfirmOrder => 'ऑर्डर की पुष्टि करें';
+
+  @override
   String checkoutPay(String amount) {
     return '$amount का भुगतान करें';
+  }
+
+  @override
+  String checkoutPayAtPickupLineNote(String amount) {
+    return 'पिकअप पर विक्रेता को $amount का भुगतान करें';
   }
 
   @override
@@ -5161,7 +5192,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get checkoutErrorNotFound => 'यह चेकआउट नहीं मिला';
 
   @override
-  String get checkoutErrorPickupPayment => 'आगे बढ़ने के लिए \"अभी भुगतान करें\" चुनें';
+  String get checkoutErrorNothingToPay =>
+      'ऑनलाइन भुगतान के लिए कुछ नहीं है। इसके बजाय अपने ऑर्डर की पुष्टि करें';
+
+  @override
+  String get checkoutErrorPaymentRequired => 'इस चेकआउट के लिए ऑनलाइन भुगतान ज़रूरी है';
 
   @override
   String get checkoutErrorDeliveryNotChosen => 'हर वस्तु के लिए चुनें कि आप उसे कैसे लेंगे';
@@ -5206,6 +5241,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String get checkoutPaidByEscrow => 'एस्क्रो से भुगतान किया गया';
 
   @override
+  String get checkoutPendingPickupPayment => 'पिकअप पर भुगतान लंबित';
+
+  @override
+  String get checkoutPayAtPickupConfirmedNote =>
+      'वस्तु लेते समय विक्रेता को भुगतान करें। यह एस्क्रो से सुरक्षित नहीं है।';
+
+  @override
+  String get checkoutDroppedHeading => 'ऑर्डर नहीं हुआ';
+
+  @override
+  String get checkoutDroppedNote =>
+      'हम यह ऑर्डर नहीं दे सके। कोई राशि नहीं ली गई और वस्तु अभी भी आपके कार्ट में है।';
+
+  @override
   String get checkoutTrackOrder => 'ऑर्डर ट्रैक करें';
 
   @override
@@ -5243,6 +5292,32 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String notifNewOrderBody(String buyer, String item) {
     return '$buyer ने $item खरीदा';
+  }
+
+  @override
+  String notifNewOrderPickupBody(String buyer, String item) {
+    return '$buyer $item लेने आएँगे और पिकअप पर आपको भुगतान करेंगे';
+  }
+
+  @override
+  String notifOrderPlacedPickupBody(String orderNumber) {
+    return 'आपके ऑर्डर $orderNumber की पुष्टि हो गई है। वस्तु लेते समय विक्रेता को भुगतान करें। पिकअप पर भुगतान एस्क्रो से सुरक्षित नहीं है';
+  }
+
+  @override
+  String get notifOrderDroppedTitle => 'ऑर्डर नहीं हुआ';
+
+  @override
+  String notifOrderDroppedBody(String item) {
+    return 'हम $item के लिए आपका ऑर्डर नहीं दे सके। वह अभी भी आपके कार्ट में है';
+  }
+
+  @override
+  String get notifPickupCancelledTitle => 'ऑर्डर रद्द हो गया';
+
+  @override
+  String notifPickupCancelledBody(String orderNumber) {
+    return 'वस्तु समय पर न लिए जाने के कारण ऑर्डर $orderNumber रद्द हो गया';
   }
 
   @override

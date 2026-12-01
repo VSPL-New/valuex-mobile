@@ -105,8 +105,57 @@ void main() {
       'PAYMENT_FAILED',
       'CHECKOUT_EXPIRED',
       'ORDER_LINE_REFUNDED',
+      'ORDER_LINE_DROPPED',
+      'ORDER_PICKUP_CANCELLED',
     ]) {
       expect(_n(type).category, NotificationCategory.orders, reason: type);
     }
+  });
+
+  group('Pay at Pickup (US-022)', () {
+    test('the buyer is told to pay the seller when collecting, not protected by escrow', () {
+      final placed =
+          _n('ORDER_PLACED', params: {'orderNumber': 'VX-200', 'paymentOption': 'PAY_AT_PICKUP'});
+
+      expect(notificationBody(_en, placed), contains('VX-200'));
+      expect(notificationBody(_en, placed), contains('Pay the seller when you collect it'));
+      expect(notificationBody(_en, placed), contains('not protected by escrow'));
+      expect(notificationBody(_hi, placed),
+          allOf(contains('VX-200'), isNot(notificationBody(_en, placed))));
+      expect(notificationTitle(_en, placed), 'Order placed');
+    });
+
+    test('the seller is told the buyer will collect and pay at pickup', () {
+      final order = _n('NEW_ORDER', params: {
+        'itemTitle': 'Hero phone',
+        'buyerName': 'Ravi',
+        'paymentOption': 'PAY_AT_PICKUP',
+      });
+
+      expect(notificationBody(_en, order), 'Ravi will collect Hero phone and pay you at pickup');
+      expect(notificationBody(_hi, order), allOf(contains('Ravi'), contains('Hero phone')));
+    });
+
+    test('an item that could not be ordered says it is still in the cart', () {
+      final dropped =
+          _n('ORDER_LINE_DROPPED', params: {'checkoutId': 'c1', 'itemTitle': 'Hero phone'});
+
+      expect(notificationTitle(_en, dropped), 'Order not placed');
+      expect(notificationBody(_en, dropped),
+          'We could not place your order for Hero phone. It is still in your cart');
+      expect(notificationTitle(_hi, dropped), isNot('Order not placed'));
+      expect(notificationBody(_hi, dropped), contains('Hero phone'));
+      expect(notificationBody(_en, _n('ORDER_LINE_DROPPED')), 'Server body');
+    });
+
+    test('an uncollected order that was cancelled says so for both people', () {
+      final cancelled = _n('ORDER_PICKUP_CANCELLED', params: {'orderNumber': 'VX-200'});
+
+      expect(notificationTitle(_en, cancelled), 'Order cancelled');
+      expect(notificationBody(_en, cancelled),
+          'Order VX-200 was cancelled because the item was not collected in time');
+      expect(notificationBody(_hi, cancelled), contains('VX-200'));
+      expect(notificationBody(_en, _n('ORDER_PICKUP_CANCELLED')), 'Server body');
+    });
   });
 }

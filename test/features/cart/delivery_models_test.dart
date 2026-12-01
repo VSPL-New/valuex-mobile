@@ -86,6 +86,21 @@ void main() {
       expect(options.selfPickup.available, isFalse);
       expect(options.selfPickup.reason, 'ERROR_NO_SELF_PICKUP');
       expect(options.selfPickup.place, isNull);
+      expect(options.selfPickup.payAtPickup.available, isFalse);
+    });
+
+    test('Pay at Pickup is offered with its warning only when the seller allows it (US-022)', () {
+      final allowed = DeliveryOptions.fromJson(optionsJson()).selfPickup.payAtPickup;
+      final refused =
+          DeliveryOptions.fromJson(optionsJson(payAtPickup: false)).selfPickup.payAtPickup;
+
+      expect(allowed.available, isTrue);
+      expect(allowed.warning, 'WARNING_NO_PLATFORM_PROTECTION');
+      expect(allowed.reason, isNull);
+      expect(refused.available, isFalse);
+      expect(refused.reason, 'ERROR_SELLER_DISABLED_PAY_AT_PICKUP');
+      expect(PayAtPickupOffer.fromJson(null).available, isFalse);
+      expect(PayAtPickupOffer.fromJson(const <String, dynamic>{}).available, isFalse);
     });
 
     test('the pickup place leaves out what is not known', () {

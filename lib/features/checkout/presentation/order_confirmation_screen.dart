@@ -145,6 +145,7 @@ class _Content extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final ordered = checkout.orderedLines;
     final refunded = checkout.refundedLines;
+    final dropped = checkout.droppedLines;
     final pending =
         checkout.summary.lines.where((line) => line.outcome == CheckoutLineOutcome.pending).length;
     return Column(
@@ -211,6 +212,29 @@ class _Content extends StatelessWidget {
                   const SizedBox(height: AppSpacing.sm),
                 ],
               ],
+              if (dropped.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Semantics(
+                  header: true,
+                  child: Text(l10n.checkoutDroppedHeading, style: AppTextStyles.sectionTitle),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                for (final line in dropped) ...[
+                  CheckoutLineTile(
+                    title: line.title,
+                    imageUrl: line.imageUrl,
+                    sellerName: line.sellerName,
+                    price: line.price,
+                    shippingCost: line.shippingCost,
+                    mode: line.deliveryMode,
+                    footer: Text(
+                      l10n.checkoutDroppedNote,
+                      style: AppTextStyles.caption.copyWith(color: AppColors.brandMutedText),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
+              ],
             ],
           ),
         ),
@@ -246,7 +270,7 @@ class _OrderCard extends StatelessWidget {
             label: [
               if (number != null) l10n.checkoutOrderNumber(number),
               l10n.checkoutLineLabel(line.title, amount, line.sellerName),
-              l10n.checkoutPaidByEscrow,
+              line.payNow ? l10n.checkoutPaidByEscrow : l10n.checkoutPendingPickupPayment,
             ].join('. '),
             excludeSemantics: true,
             child: Row(
@@ -282,13 +306,27 @@ class _OrderCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        l10n.checkoutPaidByEscrow,
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.brandSuccessText,
-                          fontWeight: FontWeight.w600,
+                      if (line.payNow)
+                        Text(
+                          l10n.checkoutPaidByEscrow,
+                          style: AppTextStyles.caption.copyWith(
+                            color: AppColors.brandSuccessText,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        )
+                      else ...[
+                        Text(
+                          l10n.checkoutPendingPickupPayment,
+                          style: AppTextStyles.caption.copyWith(
+                            color: AppColors.brandError,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
+                        Text(
+                          l10n.checkoutPayAtPickupConfirmedNote,
+                          style: AppTextStyles.caption.copyWith(color: AppColors.brandMutedText),
+                        ),
+                      ],
                     ],
                   ),
                 ),

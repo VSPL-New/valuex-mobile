@@ -124,7 +124,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       return CheckoutPayView(
         checkout: checkout,
         state: state,
-        onPay: () => unawaited(_notifier.pay(context)),
+        onPay: () =>
+            unawaited(checkout.isPickupOnly ? _notifier.confirm() : _notifier.pay(context)),
         onCheckAgain: () => unawaited(_notifier.load()),
         onCancel: () => unawaited(_notifier.cancel()),
         onDeadline: () => unawaited(_notifier.deadlineReached()),

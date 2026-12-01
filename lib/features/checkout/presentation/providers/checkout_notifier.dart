@@ -234,6 +234,25 @@ class CheckoutNotifier extends Notifier<CheckoutState> {
     }
   }
 
+  /// Confirms a checkout whose lines are all Pay at Pickup (US-022). Nothing is paid, so there is no
+  /// gateway: the server commits the checkout and makes the orders, and this follows it until they exist.
+  Future<void> confirm() async {
+    final checkout = state.checkout;
+    final canConfirm = checkout != null && checkout.status.isOpen && checkout.isPickupOnly;
+    if (state.isBusy || checkout == null || !canConfirm) return;
+    state = state.copyWith(busy: CheckoutBusy.confirming, clearError: true, confirming: false);
+    try {
+      final confirmed = await _repository.confirm(checkout.checkoutId);
+      if (!ref.mounted) return;
+      state = state.copyWith(checkout: confirmed);
+      await _finishPaid();
+    } on ApiError catch (error) {
+      await _refuse(error);
+    } finally {
+      _release();
+    }
+  }
+
   /// The countdown reached zero. The server has the last word, so read the checkout; one that is still
   /// open is shown as timed out because the server will not take a payment after the deadline.
   Future<void> deadlineReached() async {

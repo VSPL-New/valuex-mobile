@@ -51,13 +51,9 @@ class CartLine {
     this.delivery = CartDelivery.none,
   });
 
-  /// The line can go to checkout now: it can be bought, its delivery is chosen and, for self-pickup, it
-  /// is paid now (checkout takes only Pay Now lines until Pay at Pickup ships, US-022).
-  bool get readyForCheckout =>
-      status.payable && delivery.chosen && delivery.paymentOption != PaymentOption.payAtPickup;
-
-  /// A line that can be bought but is set to Pay at Pickup, which checkout cannot take yet.
-  bool get needsPayNow => status.payable && delivery.paymentOption == PaymentOption.payAtPickup;
+  /// The line can go to checkout now: it can be bought and its delivery is chosen. A Pay at Pickup line
+  /// goes too (US-022); the server checks that the seller still allows it.
+  bool get readyForCheckout => status.payable && delivery.chosen;
 
   factory CartLine.fromJson(Map<String, dynamic> json) => CartLine(
         itemId: json['itemId'] as String,

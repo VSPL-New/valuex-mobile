@@ -30,16 +30,19 @@ enum CheckoutStatus {
   bool get isPaid => this == paid || this == partiallyFulfilled;
 }
 
-/// What became of one line after payment.
+/// What became of one line after payment. [dropped] is a Pay at Pickup item that could not be ordered:
+/// nothing was paid and it is still in the cart.
 enum CheckoutLineOutcome {
   pending,
   ordered,
   refunded,
+  dropped,
   failed;
 
   static CheckoutLineOutcome fromApi(String? value) => switch (value) {
         'ORDERED' => ordered,
         'REFUNDED' => refunded,
+        'DROPPED' => dropped,
         'FAILED' => failed,
         _ => pending,
       };
@@ -169,6 +172,18 @@ class Checkout {
         for (final line in summary.lines)
           if (line.outcome == CheckoutLineOutcome.refunded) line,
       ];
+
+  /// Pay at Pickup items that could not be ordered; nothing was paid and they are still in the cart.
+  List<CheckoutLine> get droppedLines => [
+        for (final line in summary.lines)
+          if (line.outcome == CheckoutLineOutcome.dropped) line,
+      ];
+
+  /// Every line is Pay at Pickup: nothing is paid online, so the buyer confirms instead of paying.
+  bool get isPickupOnly => summary.lines.isNotEmpty && summary.lines.every((line) => !line.payNow);
+
+  /// At least one line is paid to the seller at pickup, not through escrow.
+  bool get hasPayAtPickup => summary.lines.any((line) => !line.payNow);
 
   /// Paid, but the server is still making the orders of some lines.
   bool get ordersPending =>

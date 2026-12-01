@@ -209,14 +209,43 @@ class PickupPlace {
       );
 }
 
-/// Collecting from the seller: the place and who the seller is.
+/// Whether the buyer may pay the seller directly when collecting (US-022): [available] only when the
+/// seller allows it; [reason] is the server's code when not; [warning] is `WARNING_NO_PLATFORM_PROTECTION`.
+class PayAtPickupOffer {
+  final bool available;
+  final String? reason;
+  final String? warning;
+
+  const PayAtPickupOffer({required this.available, this.reason, this.warning});
+
+  /// An offer that says nothing: Pay at Pickup is not offered.
+  static const PayAtPickupOffer none = PayAtPickupOffer(available: false);
+
+  factory PayAtPickupOffer.fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return none;
+    return PayAtPickupOffer(
+      available: json['available'] as bool? ?? false,
+      reason: json['reason'] as String?,
+      warning: json['warning'] as String?,
+    );
+  }
+}
+
+/// Collecting from the seller: the place and who the seller is, and whether Pay at Pickup is allowed.
 class SelfPickupOffer {
   final bool available;
   final String? reason;
   final PickupPlace? place;
   final String? sellerName;
+  final PayAtPickupOffer payAtPickup;
 
-  const SelfPickupOffer({required this.available, this.reason, this.place, this.sellerName});
+  const SelfPickupOffer({
+    required this.available,
+    this.reason,
+    this.place,
+    this.sellerName,
+    this.payAtPickup = PayAtPickupOffer.none,
+  });
 
   factory SelfPickupOffer.fromJson(Map<String, dynamic> json) {
     final place = json['pickupAddress'];
@@ -225,6 +254,7 @@ class SelfPickupOffer {
       reason: json['reason'] as String?,
       place: place is Map<String, dynamic> ? PickupPlace.fromJson(place) : null,
       sellerName: json['sellerDisplayName'] as String?,
+      payAtPickup: PayAtPickupOffer.fromJson(json['payAtPickup']),
     );
   }
 }

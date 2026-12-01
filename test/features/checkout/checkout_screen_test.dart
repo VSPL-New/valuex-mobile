@@ -81,7 +81,8 @@ void main() {
       expect(find.text('delivery screen i1'), findsOneWidget);
     });
 
-    testWidgets('a Pay at Pickup line needs Pay Now before checkout', (tester) async {
+    testWidgets('a Pay at Pickup line is reviewed with the warning and its amount paid at pickup',
+        (tester) async {
       h.cartHolds([
         groupJson('s1', 'Asha K', [
           lineJson(
@@ -93,9 +94,45 @@ void main() {
       ]);
       await h.open(tester);
 
-      expect(
-          find.text('Checkout needs Pay Now. Choose Pay Now to include this item'), findsOneWidget);
+      expect(find.text('Pay at Pickup is not protected by escrow'), findsOneWidget);
+      expect(find.text('Pay now'), findsOneWidget);
+      expect(find.text('Pay at pickup'), findsOneWidget);
+      expect(find.textContaining('I will pay the seller directly'), findsOneWidget);
+      expect(find.text('Continue to confirm'), findsOneWidget);
       expect(find.text('Change'), findsOneWidget);
+    });
+
+    testWidgets('an escrow line and a Pay at Pickup line together split the total', (tester) async {
+      h.cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson('i1', agreedPrice: 1000, delivery: deliveryJson(mode: 'DELIVERY', cost: 60)),
+          lineJson(
+            'i2',
+            title: 'Desk',
+            agreedPrice: 500,
+            delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_AT_PICKUP'),
+          ),
+        ]),
+      ]);
+      await h.open(tester, location: '/checkout/new');
+
+      expect(find.text('₹1,060'), findsWidgets);
+      expect(find.text('₹500'), findsWidgets);
+      expect(find.textContaining('Items marked Pay at Pickup'), findsOneWidget);
+      expect(find.text('Continue to payment'), findsOneWidget);
+    });
+
+    testWidgets('a line whose seller switched Pay at Pickup off says so and cannot go on',
+        (tester) async {
+      h.cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson('i1', agreedPrice: 1000, problem: 'ERROR_SELLER_DISABLED_PAY_AT_PICKUP'),
+        ]),
+      ]);
+      await h.open(tester);
+
+      expect(find.text('Seller requires advance payment'), findsOneWidget);
+      expect(find.text('Choose delivery'), findsOneWidget);
     });
 
     testWidgets('a line that can no longer be bought shows why', (tester) async {
@@ -247,7 +284,11 @@ void main() {
       ),
       ('ERROR_PRICE_CHANGED', 'Price has changed. Please review', <String, String>{}),
       ('ERROR_ITEM_UNAVAILABLE', 'This item is no longer available', <String, String>{}),
-      ('ERROR_CHECKOUT_PICKUP_PAYMENT', 'Choose Pay Now to continue', <String, String>{}),
+      (
+        'ERROR_SELLER_DISABLED_PAY_AT_PICKUP',
+        'Seller requires advance payment',
+        <String, String>{}
+      ),
       ('ERROR_DELIVERY_NOT_CHOSEN', 'Choose how to receive each item', <String, String>{}),
       ('ERROR_CHECKOUT_UNAVAILABLE', 'Checkout is coming soon', <String, String>{}),
     ]) {
@@ -262,6 +303,111 @@ void main() {
         verify(() => h.cart.get()).called(greaterThan(1));
       });
     }
+  });
+
+  group('Pay at Pickup (US-022)', () {
+    List<Map<String, dynamic>> pickupLines() => [
+          checkoutLineJson('i1', mode: 'SELF_PICKUP', shipping: 0, payNow: false),
+        ];
+
+    Future<void> pickupScreen(WidgetTester tester) async {
+      h.cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson(
+            'i1',
+            agreedPrice: 1000,
+            delivery: deliveryJson(mode: 'SELF_PICKUP', payment: 'PAY_AT_PICKUP'),
+          ),
+        ]),
+      ]);
+      h.whenStarted().thenAnswer((_) async => checkoutOf(lines: pickupLines()));
+      await h.open(tester);
+      await acceptAndContinue(tester, label: 'Continue to confirm');
+    }
+
+    testWidgets('a checkout of Pay at Pickup lines is confirmed, not paid', (tester) async {
+      await pickupScreen(tester);
+
+      expect(find.text('Confirm order'), findsOneWidget);
+      expect(find.text('Pay ₹1,000'), findsNothing);
+      expect(find.text('Pay at Pickup is not protected by escrow'), findsOneWidget);
+      expect(find.text('Pay ₹1,000 to the seller at pickup'), findsOneWidget);
+      expect(find.text('Pay at pickup'), findsOneWidget);
+      expect(find.byType(ReservationTimer), findsOneWidget);
+    });
+
+    testWidgets('Confirm order sends no payment and opens the confirmation with its status',
+        (tester) async {
+      await pickupScreen(tester);
+      final ordered = checkoutOf(status: 'PAID', lines: [
+        checkoutLineJson('i1',
+            mode: 'SELF_PICKUP',
+            shipping: 0,
+            payNow: false,
+            outcome: 'ORDERED',
+            orderId: 'o1',
+            orderNumber: 'VX-200'),
+      ]);
+      when(() => h.checkouts.confirm('c1')).thenAnswer((_) async => ordered);
+      h.serverHolds(ordered);
+
+      await tester.tap(find.text('Confirm order'));
+      await CheckoutHarness.settle(tester);
+
+      verify(() => h.checkouts.confirm('c1')).called(1);
+      verifyNever(() => h.checkouts.createPayment(any()));
+      expect(h.flow.started, 0);
+      expect(find.text('Order confirmed'), findsOneWidget);
+      expect(find.text('Order VX-200'), findsOneWidget);
+      expect(find.text('Pending Pickup Payment'), findsOneWidget);
+      expect(find.text('Paid by escrow'), findsNothing);
+    });
+
+    testWidgets('a refused confirmation says why and keeps the checkout', (tester) async {
+      await pickupScreen(tester);
+      when(() => h.checkouts.confirm('c1'))
+          .thenAnswer((_) async => throw checkoutRefusal('ERROR_CHECKOUT_PAYMENT_REQUIRED'));
+      h.serverHolds(checkoutOf(lines: pickupLines()));
+
+      await tester.tap(find.text('Confirm order'));
+      await CheckoutHarness.settle(tester);
+
+      expect(find.text('This checkout needs an online payment'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+    });
+
+    testWidgets('an item that could not be ordered is listed as not charged', (tester) async {
+      await pickupScreen(tester);
+      final partial = checkoutOf(status: 'PARTIALLY_FULFILLED', lines: [
+        checkoutLineJson('i1', mode: 'SELF_PICKUP', shipping: 0, payNow: false, outcome: 'DROPPED'),
+      ]);
+      when(() => h.checkouts.confirm('c1')).thenAnswer((_) async => partial);
+      h.serverHolds(partial);
+
+      await tester.tap(find.text('Confirm order'));
+      await CheckoutHarness.settle(tester);
+
+      expect(find.text('Not ordered'), findsOneWidget);
+      expect(find.textContaining('Nothing was charged'), findsOneWidget);
+    });
+
+    testWidgets('a mixed checkout is still paid online for the escrow part', (tester) async {
+      h.cartHoldsReadyLine();
+      h.whenStarted().thenAnswer((_) async => checkoutOf(lines: [
+            checkoutLineJson('i1'),
+            checkoutLineJson('i2',
+                title: 'Desk', mode: 'SELF_PICKUP', price: 500, shipping: 0, payNow: false),
+          ]));
+      await h.open(tester);
+
+      await acceptAndContinue(tester);
+
+      expect(find.text('Pay ₹1,060'), findsOneWidget);
+      expect(find.text('Confirm order'), findsNothing);
+      expect(find.text('Pay ₹500 to the seller at pickup'), findsOneWidget);
+      expect(find.text('Pay now'), findsOneWidget);
+      expect(find.text('Pay at pickup'), findsOneWidget);
+    });
   });
 
   group('step two: paying', () {

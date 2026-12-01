@@ -226,7 +226,7 @@ void main() {
       await tester.tap(find.text('Proceed to checkout'));
       await tester.pumpAndSettle();
 
-      expect(find.text('checkout screen i1,i3'), findsOneWidget);
+      expect(find.text('checkout screen i1,i3,i4'), findsOneWidget);
 
       await tester.tap(find.text('leave checkout'));
       await tester.pumpAndSettle();
@@ -234,7 +234,7 @@ void main() {
       verify(() => cart.get()).called(2);
     });
 
-    testWidgets('a Pay at Pickup line says checkout needs Pay Now and does not enable checkout',
+    testWidgets('a Pay at Pickup line is ready for checkout like any other chosen line',
         (tester) async {
       cartHolds([
         groupJson('s1', 'Asha K', [
@@ -246,8 +246,21 @@ void main() {
       ]);
       await open(tester);
 
-      expect(
-          find.text('Checkout needs Pay Now. Choose Pay Now to include this item'), findsOneWidget);
+      expect(find.textContaining('Checkout needs Pay Now'), findsNothing);
+      expect(_checkoutButtonEnabled(tester), isTrue);
+    });
+
+    testWidgets('a line whose seller switched Pay at Pickup off asks the buyer to choose again',
+        (tester) async {
+      cartHolds([
+        groupJson('s1', 'Asha K', [
+          lineJson('i1', problem: 'ERROR_SELLER_DISABLED_PAY_AT_PICKUP'),
+        ]),
+      ]);
+      await open(tester);
+
+      expect(find.text('Seller requires advance payment'), findsOneWidget);
+      expect(find.text('Choose delivery'), findsWidgets);
       expect(_checkoutButtonEnabled(tester), isFalse);
     });
 

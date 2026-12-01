@@ -86,8 +86,40 @@ void main() {
     test('maps every line outcome and defaults to pending', () {
       expect(CheckoutLineOutcome.fromApi('ORDERED'), CheckoutLineOutcome.ordered);
       expect(CheckoutLineOutcome.fromApi('REFUNDED'), CheckoutLineOutcome.refunded);
+      expect(CheckoutLineOutcome.fromApi('DROPPED'), CheckoutLineOutcome.dropped);
       expect(CheckoutLineOutcome.fromApi('FAILED'), CheckoutLineOutcome.failed);
       expect(CheckoutLineOutcome.fromApi(null), CheckoutLineOutcome.pending);
+    });
+
+    test('tells a checkout of Pay at Pickup lines only from a mixed one and an online one', () {
+      final pickupOnly = checkoutOf(lines: [
+        checkoutLineJson('i1', mode: 'SELF_PICKUP', shipping: 0, payNow: false),
+      ]);
+      final mixed = checkoutOf(lines: [
+        checkoutLineJson('i1'),
+        checkoutLineJson('i2', mode: 'SELF_PICKUP', shipping: 0, payNow: false),
+      ]);
+
+      expect(pickupOnly.isPickupOnly, isTrue);
+      expect(pickupOnly.hasPayAtPickup, isTrue);
+      expect(pickupOnly.summary.grandTotal, 0);
+      expect(pickupOnly.summary.payAtPickupTotal, 1000);
+      expect(mixed.isPickupOnly, isFalse);
+      expect(mixed.hasPayAtPickup, isTrue);
+      expect(mixed.summary.grandTotal, 1060);
+      expect(mixed.summary.payAtPickupTotal, 1000);
+      expect(checkoutOf().isPickupOnly, isFalse);
+      expect(checkoutOf().hasPayAtPickup, isFalse);
+    });
+
+    test('lists the Pay at Pickup items that could not be ordered', () {
+      final checkout = checkoutOf(status: 'PARTIALLY_FULFILLED', lines: [
+        checkoutLineJson('i1', mode: 'SELF_PICKUP', shipping: 0, payNow: false, outcome: 'DROPPED'),
+        checkoutLineJson('i2', outcome: 'ORDERED', orderId: 'o1', orderNumber: 'VX-100'),
+      ]);
+
+      expect(checkout.droppedLines.map((l) => l.itemId), ['i1']);
+      expect(checkout.ordersPending, isFalse);
     });
 
     test('splits ordered and refunded lines and knows when orders are still being made', () {
@@ -154,6 +186,17 @@ void main() {
       expect(adapter.requests.single.data, isNull);
       expect(request.paymentId, 'p1');
       expect(request.amount, 1060);
+    });
+
+    test('confirm posts to the checkout with no body and reads the checkout it answers', () async {
+      answer((options) => FakeHttpAdapter.ok(checkoutJson(status: 'PAID')));
+
+      final checkout = await repository.confirm('c1');
+
+      expect(adapter.requests.single.method, 'POST');
+      expect(adapter.requests.single.path, '/checkouts/c1/confirm');
+      expect(adapter.requests.single.data, isNull);
+      expect(checkout.status, CheckoutStatus.paid);
     });
 
     test('cancel answers with no body', () async {

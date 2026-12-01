@@ -26,6 +26,7 @@ String cartErrorMessage(AppLocalizations l10n, Object error) {
       'ERROR_SHIPPING_CHANGED' => _shippingChanged(l10n, error),
       'ERROR_ACCEPTANCE_EXPIRED' => l10n.cartProblemAcceptanceExpired,
       'ERROR_CART_EXPIRED' => l10n.cartProblemExpired,
+      'ERROR_SELLER_DISABLED_PAY_AT_PICKUP' => l10n.cartErrorPayAtPickupDisabled,
       _ => buyNowErrorMessage(l10n, error),
     };
   }
@@ -58,5 +59,6 @@ String? cartProblemText(AppLocalizations l10n, String? problem) => switch (probl
       'ERROR_PRICE_CHANGED' => l10n.cartProblemPriceChanged,
       'ERROR_CART_EXPIRED' => l10n.cartProblemExpired,
       'ERROR_ACCEPTANCE_EXPIRED' => l10n.cartProblemAcceptanceExpired,
+      'ERROR_SELLER_DISABLED_PAY_AT_PICKUP' => l10n.cartErrorPayAtPickupDisabled,
       _ => l10n.cartProblemUnavailable,
     };

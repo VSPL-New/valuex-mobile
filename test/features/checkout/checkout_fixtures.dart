@@ -60,6 +60,7 @@ Map<String, dynamic> checkoutLineJson(
   String outcome = 'PENDING',
   String? orderId,
   String? orderNumber,
+  bool payNow = true,
 }) =>
     {
       'itemId': itemId,
@@ -70,14 +71,15 @@ Map<String, dynamic> checkoutLineJson(
       'price': price,
       'shippingCost': shipping,
       'deliveryMode': mode,
-      'paymentOption': 'PAY_NOW',
-      'payNow': true,
+      'paymentOption': payNow ? 'PAY_NOW' : 'PAY_AT_PICKUP',
+      'payNow': payNow,
       'outcome': outcome,
       'orderId': orderId,
       'orderNumber': orderNumber,
     };
 
-/// A checkout as the server sends it; the totals follow from [lines] and [fee].
+/// A checkout as the server sends it; the totals follow from [lines] and [fee]. The Pay at Pickup
+/// lines are not part of what is paid online (`grandTotal`), only of `payAtPickupTotal`.
 Map<String, dynamic> checkoutJson({
   String id = 'c1',
   String status = 'CHECKOUT_STARTED',
@@ -92,6 +94,8 @@ Map<String, dynamic> checkoutJson({
   num sum(String key) => all.fold<num>(0, (total, line) => total + (line[key] as num));
   final items = sum('price');
   final shipping = sum('shippingCost');
+  final atPickup = all.where((line) => line['payNow'] == false).fold<num>(
+      0, (total, line) => total + (line['price'] as num) + (line['shippingCost'] as num));
   return {
     'checkoutId': id,
     'status': status,
@@ -105,9 +109,9 @@ Map<String, dynamic> checkoutJson({
       'itemsTotal': items,
       'shippingTotal': shipping,
       'buyerFee': fee,
-      'payNowTotal': items + shipping + fee,
-      'payAtPickupTotal': 0,
-      'grandTotal': items + shipping + fee,
+      'payNowTotal': items + shipping + fee - atPickup,
+      'payAtPickupTotal': atPickup,
+      'grandTotal': items + shipping + fee - atPickup,
     },
   };
 }
