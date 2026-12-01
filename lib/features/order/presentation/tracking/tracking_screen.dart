@@ -69,11 +69,11 @@ class TrackingScreen extends ConsumerWidget {
     final exception = exceptionText(l10n, tracking.exception);
     return [
       if (tracking.stale) ...[
-        _Banner(text: l10n.trackingStaleBanner, icon: Icons.schedule, error: false),
+        TrackingBanner(text: l10n.trackingStaleBanner, icon: Icons.schedule, error: false),
         const SizedBox(height: AppSpacing.sm),
       ],
       if (exception != null) ...[
-        _Banner(text: exception, icon: Icons.report_problem_outlined, error: true),
+        TrackingBanner(text: exception, icon: Icons.report_problem_outlined, error: true),
         const SizedBox(height: AppSpacing.sm),
       ],
       if (tracking.eta case final eta?) ...[
@@ -178,12 +178,13 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _Banner extends StatelessWidget {
+/// The stale (amber) or exception (red) notice above the tracking; the order details reuse it (US-023).
+class TrackingBanner extends StatelessWidget {
   final String text;
   final IconData icon;
   final bool error;
 
-  const _Banner({required this.text, required this.icon, required this.error});
+  const TrackingBanner({super.key, required this.text, required this.icon, required this.error});
 
   @override
   Widget build(BuildContext context) {

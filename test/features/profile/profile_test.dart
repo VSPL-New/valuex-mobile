@@ -31,6 +31,10 @@ import 'package:valuex_mobile/features/profile/data/profile_repository.dart';
 import 'package:valuex_mobile/features/profile/domain/profile_menu_badges.dart';
 import 'package:valuex_mobile/features/profile/domain/profile_summary.dart';
 import 'package:valuex_mobile/features/order/data/mock_seller_order_repository.dart';
+import 'package:valuex_mobile/features/order/domain/entities/order_detail.dart';
+import 'package:valuex_mobile/features/order/domain/repositories/order_detail_repository.dart';
+import 'package:valuex_mobile/features/order/presentation/my_orders/my_orders_screen.dart';
+import 'package:valuex_mobile/features/order/presentation/providers/order_detail_providers.dart';
 import 'package:valuex_mobile/features/order/presentation/providers/seller_order_providers.dart';
 import 'package:valuex_mobile/features/order/presentation/seller_incoming_orders_screen.dart';
 import 'package:valuex_mobile/features/profile/presentation/profile_details_screen.dart';
@@ -61,6 +65,8 @@ const _json = {
 };
 
 class _MockProfileRepository extends Mock implements ProfileRepository {}
+
+class _MockOrderDetailRepository extends Mock implements OrderDetailRepository {}
 
 void main() {
   setUpAll(() async {
@@ -270,6 +276,21 @@ void main() {
       await harness.dispose();
     });
 
+    testWidgets('the My Orders row opens My Orders (US-023)', (tester) async {
+      final orders = _MockOrderDetailRepository();
+      when(() => orders.orders(page: 0))
+          .thenAnswer((_) async => const OrderSummaryPage(orders: [], page: 0, hasMore: false));
+      await launch(tester, more: [orderDetailRepositoryProvider.overrideWithValue(orders)]);
+      await tester.tap(find.text('Profile'));
+      await harness.settle();
+
+      await tester.tap(find.text('My Orders'));
+      await harness.settle();
+
+      expect(find.byType(MyOrdersScreen), findsOneWidget);
+      await harness.dispose();
+    });
+
     testWidgets('the Offers row shows the offers waiting and opens the Offers screen',
         (tester) async {
       final offers = MockNegotiationRepository();
@@ -302,7 +323,7 @@ void main() {
       await tester.tap(find.text('Profile'));
       await harness.settle();
       expect(find.text('Abhay Kumar'), findsOneWidget);
-      await tester.tap(find.text('My Orders'));
+      await tester.tap(find.text('Payment History'));
       await harness.settle();
       expect(find.text('This is coming soon'), findsOneWidget);
       await harness.dispose();
@@ -342,7 +363,7 @@ void main() {
 
     testWidgets('menu rows that are not built answer with a message', (tester) async {
       await showProfile(tester);
-      await tester.tap(find.text('My Orders'));
+      await tester.tap(find.text('Payment History'));
       await harness.settle();
       expect(find.text('This is coming soon'), findsOneWidget);
       await harness.dispose();

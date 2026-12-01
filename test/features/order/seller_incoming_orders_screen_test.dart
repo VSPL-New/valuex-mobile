@@ -95,9 +95,9 @@ void main() {
           ),
         ),
         GoRoute(
-          path: RouteNames.orderTrackingPattern,
+          path: RouteNames.orderDetailsPattern,
           builder: (context, state) =>
-              Scaffold(body: Text('tracking ${state.pathParameters['orderId']}')),
+              Scaffold(body: Text('details ${state.pathParameters['orderId']}')),
         ),
         GoRoute(
           path: RouteNames.sellerOrderPickupPattern,
@@ -407,7 +407,7 @@ void main() {
     expect(find.text('pickup a'), findsOneWidget);
   });
 
-  testWidgets('Reject and order details still say coming soon', (tester) async {
+  testWidgets('Reject still says coming soon', (tester) async {
     serve([
       _order('a', actions: const [SellerOrderAction.startPacking, SellerOrderAction.reject]),
     ]);
@@ -416,22 +416,16 @@ void main() {
     await tester.tap(find.text('Reject'));
     await tester.pumpAndSettle();
     expect(find.text('This is coming soon'), findsOneWidget);
-
-    ScaffoldMessenger.of(tester.element(find.byType(ListView))).hideCurrentSnackBar();
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Order details'));
-    await tester.pumpAndSettle();
-    expect(find.text('This is coming soon'), findsOneWidget);
   });
 
-  testWidgets('order details of a shipped order open its tracking (US-029)', (tester) async {
-    serve([_order('s', bucket: FulfilmentBucket.shipped)]);
+  testWidgets('order details open the details of any order (US-023)', (tester) async {
+    serve([_order('n'), _order('s', bucket: FulfilmentBucket.shipped)]);
     await pump(tester);
 
-    await tester.tap(find.bySemanticsLabel('Order details'));
+    await tester.tap(find.bySemanticsLabel('Order details').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('tracking s'), findsOneWidget);
+    expect(find.text('details n'), findsOneWidget);
   });
 
   testWidgets('loads more as the seller scrolls, then shows the footer', (tester) async {

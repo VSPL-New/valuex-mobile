@@ -161,7 +161,7 @@ class ProfileScreen extends ConsumerWidget {
                         title: l10n.profileSectionBuying,
                         items: [
                           item(Icons.inventory_2_outlined, l10n.profileMyOrders,
-                              ProfileMenuKeys.myOrders),
+                              ProfileMenuKeys.myOrders, () => context.push(RouteNames.myOrders)),
                           item(
                               Icons.favorite_border,
                               l10n.profileSavedItems,

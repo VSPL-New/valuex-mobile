@@ -24,8 +24,8 @@ import 'widgets/checkout_review_view.dart';
 
 /// What the buyer sees after paying (US-021, Sprint 5 LLD E.7): one card for each item that became an
 /// order, with its order number, the seller, the amount and "Paid by escrow", and a button to its
-/// tracking. An item that could not be completed is listed as refunded. The orders are made a moment
-/// after the payment, so the screen asks the server until none is left to make.
+/// details (US-023). An item that could not be completed is listed as refunded. The orders are
+/// made a moment after the payment, so the screen asks the server until none is left to make.
 class OrderConfirmationScreen extends ConsumerStatefulWidget {
   final String checkoutId;
 
@@ -76,8 +76,7 @@ class _OrderConfirmationScreenState extends ConsumerState<OrderConfirmationScree
                 ? _Content(
                     checkout: checkout,
                     onCheckAgain: () => unawaited(_notifier.load()),
-                    onTrack: (orderId) =>
-                        unawaited(context.push(RouteNames.orderTracking(orderId))),
+                    onTrack: (orderId) => unawaited(context.push(RouteNames.orderDetails(orderId))),
                     onContinue: _home,
                   )
                 : state.error != null && !state.loading
@@ -343,8 +342,8 @@ class _OrderCard extends StatelessWidget {
                   textStyle: AppTextStyles.linkSmall,
                 ),
                 onPressed: () => onTrack(orderId),
-                icon: const Icon(Icons.local_shipping_outlined, size: 18),
-                label: Text(l10n.checkoutTrackOrder),
+                icon: const Icon(Icons.receipt_long_outlined, size: 18),
+                label: Text(l10n.orderViewOrder),
               ),
             ),
         ],

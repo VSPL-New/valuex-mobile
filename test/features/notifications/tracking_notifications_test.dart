@@ -40,6 +40,16 @@ void main() {
           'आपका सामान डिलीवरी के लिए निकल चुका है'
         ),
         'DELIVERED': ('Your item has been delivered', 'आपका सामान डिलीवर हो गया है'),
+        // US-023
+        'PICKUP_SCHEDULED': (
+          'Your order is awaiting pickup by the courier',
+          'आपका ऑर्डर कूरियर के पिकअप का इंतज़ार कर रहा है'
+        ),
+        'CANCELLED': ('Your order was cancelled', 'आपका ऑर्डर रद्द कर दिया गया'),
+        'RETURN_TO_SELLER': (
+          'Your item is being returned to the seller',
+          'आपका सामान विक्रेता को वापस भेजा जा रहा है'
+        ),
       };
       for (final MapEntry(key: status, value: (en, hi)) in steps.entries) {
         final message = _n('ORDER_STATUS_CHANGED', params: {'status': status});
@@ -78,7 +88,8 @@ void main() {
       expect(notificationIcon(_n('SHIPMENT_LOST')), Icons.report_problem_outlined);
       expect(notificationTargetFor('/orders/o1/tracking')?.route, RouteNames.orderTracking('o1'));
       expect(notificationTargetFor('/orders/o1/tracking/')?.route, RouteNames.orderTracking('o1'));
-      expect(notificationTargetFor('/orders/o1'), isNull);
+      expect(notificationTargetFor('/orders/o1')?.route, RouteNames.orderDetails('o1'));
+      expect(notificationTargetFor('/orders/o1/other'), isNull);
       expect(notificationTargetFor('/orders//tracking'), isNull);
     });
   });

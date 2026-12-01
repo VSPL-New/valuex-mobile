@@ -52,6 +52,15 @@ class RouteNames {
   /// Shipment tracking (US-029) for the buyer and the seller: opened from a tracking
   /// notification and from a shipped order's details button.
   static const String ordersBase = '/orders';
+
+  /// My Orders (US-023): the buyer's orders, opened from the Profile hub.
+  static const String myOrders = ordersBase;
+
+  /// The order details (US-023) for the buyer and the seller: opened from My Orders, the order
+  /// confirmation, Incoming Orders and the order notifications.
+  static String orderDetails(String orderId) => '$ordersBase/$orderId';
+  static const String orderDetailsPattern = '$ordersBase/:orderId';
+
   static String orderTracking(String orderId) => '$ordersBase/$orderId/tracking';
   static const String orderTrackingPattern = '$ordersBase/:orderId/tracking';
 

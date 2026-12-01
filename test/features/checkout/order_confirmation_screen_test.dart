@@ -33,7 +33,7 @@ void main() {
     expect(find.text('₹1,060'), findsOneWidget);
     expect(find.text('₹1,100'), findsOneWidget);
     expect(find.text('Paid by escrow'), findsNWidgets(2));
-    expect(find.text('Track order'), findsNWidgets(2));
+    expect(find.text('View order'), findsNWidgets(2));
     expect(find.text('Refunded'), findsNothing);
   });
 
@@ -44,14 +44,14 @@ void main() {
     expect(find.text('Your order is placed'), findsOneWidget);
   });
 
-  testWidgets('Track order opens the existing tracking screen of that order', (tester) async {
+  testWidgets('View order opens the order details (US-023)', (tester) async {
     h.serverHolds(checkoutOf(status: 'PAID', lines: orderedLines()));
     await h.open(tester, location: location);
 
-    await tester.tap(find.text('Track order').last);
+    await tester.tap(find.text('View order').last);
     await CheckoutHarness.settle(tester);
 
-    expect(find.text('tracking screen o2'), findsOneWidget);
+    expect(find.text('order details o2'), findsOneWidget);
   });
 
   testWidgets('Continue shopping goes Home', (tester) async {
@@ -76,7 +76,7 @@ void main() {
     expect(find.text('Old sofa'), findsOneWidget);
     expect(find.text('We could not complete this item. The money for it has been refunded.'),
         findsOneWidget);
-    expect(find.text('Track order'), findsOneWidget);
+    expect(find.text('View order'), findsOneWidget);
   });
 
   testWidgets('orders still being made are told, and Check again reads them', (tester) async {
