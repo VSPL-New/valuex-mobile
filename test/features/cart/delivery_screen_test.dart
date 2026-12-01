@@ -379,6 +379,53 @@ void main() {
           )).called(1);
     });
 
+    testWidgets('Pay at Pickup is not offered when the seller has not allowed it', (tester) async {
+      when(() => cart.deliveryOptions('i1')).thenAnswer((_) async => optionsOf(payAtPickup: false));
+      await open(tester);
+      await tester.tap(find.text('Self-pickup'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pay Now'), findsOneWidget);
+      expect(find.text('Pay at Pickup'), findsNothing);
+
+      await tickTerms(tester);
+      await save(tester);
+
+      verify(() => cart.chooseDelivery(
+            'i1',
+            mode: DeliveryMode.selfPickup,
+            addressId: null,
+            paymentOption: PaymentOption.payNow,
+            expectedShippingCost: null,
+            courierId: null,
+            termsAccepted: true,
+          )).called(1);
+    });
+
+    testWidgets('a refusal of Pay at Pickup falls back to Pay Now and shows the seller text',
+        (tester) async {
+      when(() => cart.chooseDelivery(
+            any(),
+            mode: any(named: 'mode'),
+            addressId: any(named: 'addressId'),
+            paymentOption: any(named: 'paymentOption'),
+            expectedShippingCost: any(named: 'expectedShippingCost'),
+            courierId: any(named: 'courierId'),
+            termsAccepted: any(named: 'termsAccepted'),
+          )).thenAnswer((_) async => throw _refusal('ERROR_SELLER_DISABLED_PAY_AT_PICKUP'));
+      await open(tester);
+      await tester.tap(find.text('Self-pickup'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pay at Pickup'));
+      await tester.pumpAndSettle();
+      await tickTerms(tester);
+
+      await save(tester);
+
+      expect(find.text('Seller requires advance payment'), findsWidgets);
+      expect(find.text('cart screen'), findsNothing);
+    });
+
     testWidgets('self-pickup that is not possible says why and delivery opens by itself',
         (tester) async {
       when(() => cart.deliveryOptions('i1')).thenAnswer((_) async => optionsOf(pickup: false));

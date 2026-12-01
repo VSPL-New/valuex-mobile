@@ -148,6 +148,7 @@ class ApiConstants {
   static String checkout(String checkoutId) => '/checkouts/$checkoutId';
   static String checkoutPayment(String checkoutId) => '/checkouts/$checkoutId/payment';
   static String checkoutCancel(String checkoutId) => '/checkouts/$checkoutId/cancel';
+  static String checkoutConfirm(String checkoutId) => '/checkouts/$checkoutId/confirm';
 
   // Seller offers (US-076)
   static const String negotiations = '/negotiations';

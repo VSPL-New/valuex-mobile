@@ -44,6 +44,13 @@ class CheckoutRepository {
   /// Gives the checkout up; the lines stay in the cart. Refused once it is paid.
   Future<void> cancel(String checkoutId) =>
       _client.post<void>(ApiConstants.checkoutCancel(checkoutId));
+
+  /// Confirms a checkout whose lines are all Pay at Pickup (US-022): nothing is paid online and the server
+  /// makes the orders. Calling it again gives the same answer.
+  Future<Checkout> confirm(String checkoutId) => _client.post<Checkout>(
+        ApiConstants.checkoutConfirm(checkoutId),
+        parse: (json) => Checkout.fromJson(json as Map<String, dynamic>),
+      );
 }
 
 final checkoutRepositoryProvider =

@@ -197,6 +197,10 @@ class ItemDetailsController extends Notifier<ItemDetailsState> {
   void setBuyNowEnabled(bool value) =>
       _edit(DetailsField.purchaseOption, (d) => d.copyWith(buyNowEnabled: value));
 
+  /// The seller lets buyers who collect the item pay at pickup (US-022); it has nothing to validate.
+  void setPayAtPickupEnabled(bool value) =>
+      _edit(DetailsField.purchaseOption, (d) => d.copyWith(payAtPickupEnabled: value));
+
   void setQuantity(String value) =>
       _edit(DetailsField.quantity, (d) => d.copyWith(quantity: value));
 

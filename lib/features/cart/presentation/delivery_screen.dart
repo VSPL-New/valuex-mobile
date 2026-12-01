@@ -63,6 +63,8 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
     final chosen = line.delivery;
     _mode = chosen.mode;
     _payment = chosen.paymentOption;
+    // Without the seller's permission the only way to pay for a collected item is Pay Now (US-022).
+    if (!options.selfPickup.payAtPickup.available) _payment = PaymentOption.payNow;
     _courierId = chosen.courierId;
     final defaults = addresses.where((address) => address.isDefault);
     _addressId = chosen.addressId ?? (defaults.isEmpty ? null : defaults.first.id);
@@ -114,11 +116,14 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
       if (!mounted) return;
       setState(() => _busy = false);
       if (error is ApiError &&
-          (error.code == 'ERROR_SHIPPING_CHANGED' || error.code == 'ERROR_COURIER_NOT_AVAILABLE')) {
+          (error.code == 'ERROR_SHIPPING_CHANGED' ||
+              error.code == 'ERROR_COURIER_NOT_AVAILABLE' ||
+              error.code == 'ERROR_SELLER_DISABLED_PAY_AT_PICKUP')) {
         ref.invalidate(deliveryOptionsProvider(query));
         setState(() {
           _terms = false;
           if (error.code == 'ERROR_COURIER_NOT_AVAILABLE') _courierId = null;
+          if (error.code == 'ERROR_SELLER_DISABLED_PAY_AT_PICKUP') _payment = PaymentOption.payNow;
         });
       }
       messenger
@@ -339,7 +344,11 @@ class _Content extends ConsumerWidget {
           enabled: options.selfPickup.available,
           unavailableText: options.selfPickup.available ? null : l10n.cartPickupUnavailableReason,
           onTap: () => onMode(DeliveryMode.selfPickup),
-          child: _PickupBody(offer: options.selfPickup, payment: payment, onPayment: onPayment),
+          child: _PickupBody(
+            offer: options.selfPickup,
+            payment: payment,
+            onPayment: onPayment,
+          ),
         ),
         if (termsText != null) ...[
           const SizedBox(height: AppSpacing.md),
@@ -866,14 +875,16 @@ class _PickupBody extends StatelessWidget {
           selected: payment == PaymentOption.payNow,
           onTap: () => onPayment(PaymentOption.payNow),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        _PayTile(
-          title: l10n.cartPayAtPickup,
-          hint: l10n.cartPayAtPickupHint,
-          selected: payment == PaymentOption.payAtPickup,
-          onTap: () => onPayment(PaymentOption.payAtPickup),
-        ),
-        if (payment == PaymentOption.payAtPickup)
+        if (offer.payAtPickup.available) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _PayTile(
+            title: l10n.cartPayAtPickup,
+            hint: l10n.cartPayAtPickupHint,
+            selected: payment == PaymentOption.payAtPickup,
+            onTap: () => onPayment(PaymentOption.payAtPickup),
+          ),
+        ],
+        if (payment == PaymentOption.payAtPickup && offer.payAtPickup.available)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: Semantics(

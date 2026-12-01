@@ -13,9 +13,10 @@ import 'checkout_totals.dart';
 /// A cart line chosen for checkout, with the seller's name for its tile.
 typedef ReviewLine = ({CartLine line, String seller});
 
-/// Step one of checkout: the chosen cart lines with what is still to do for each (choose delivery,
-/// switch from Pay at Pickup), the totals of the lines that are ready, the terms and the button that
-/// starts the checkout. Nothing is held or charged until the buyer taps Continue.
+/// Step one of checkout: the chosen cart lines with what is still to do for each (choose delivery),
+/// the totals of the lines that are ready, the terms and the button that starts the checkout. A line
+/// set to Pay at Pickup is listed with the "not protected by escrow" warning and its amount is shown as
+/// paid at pickup (US-022). Nothing is held or charged until the buyer taps Continue.
 class CheckoutReviewView extends StatelessWidget {
   final List<ReviewLine> lines;
   final bool termsAccepted;
@@ -36,6 +37,9 @@ class CheckoutReviewView extends StatelessWidget {
     this.notices = const [],
   });
 
+  static bool _paidAtPickup(CartLine line) =>
+      line.delivery.paymentOption == PaymentOption.payAtPickup;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -43,11 +47,19 @@ class CheckoutReviewView extends StatelessWidget {
       for (final entry in lines)
         if (entry.line.readyForCheckout) entry.line
     ];
+    final online = ready.where((line) => !_paidAtPickup(line)).toList();
+    final atPickup = ready.where(_paidAtPickup).toList();
     final shipping = [
       for (final line in ready)
         if (line.delivery.mode == DeliveryMode.delivery) line.delivery.shippingCost ?? 0,
     ].fold<num>(0, (sum, cost) => sum + cost);
     final items = ready.fold<num>(0, (sum, line) => sum + line.agreedPrice);
+    final payAtPickupTotal = atPickup.fold<num>(0, (sum, line) => sum + line.agreedPrice);
+    final termsLabel = atPickup.isEmpty
+        ? l10n.checkoutTermsLabel
+        : online.isEmpty
+            ? l10n.checkoutTermsLabelPickup
+            : l10n.checkoutTermsLabelMixed;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -72,15 +84,20 @@ class CheckoutReviewView extends StatelessWidget {
                 shippingTotal: shipping,
                 showShipping: ready.any((line) => line.delivery.mode == DeliveryMode.delivery),
                 buyerFee: 0,
-                grandTotal: items + shipping,
+                grandTotal: items + shipping - payAtPickupTotal,
+                payAtPickupTotal: payAtPickupTotal,
               ),
+              if (atPickup.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                CheckoutNotice(message: l10n.cartPayAtPickupBanner),
+              ],
               const SizedBox(height: AppSpacing.sm),
               CheckboxListTile(
                 value: termsAccepted,
                 onChanged: busy ? null : (value) => onTerms(value ?? false),
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: EdgeInsets.zero,
-                title: Text(l10n.checkoutTermsLabel, style: AppTextStyles.bodySecondary),
+                title: Text(termsLabel, style: AppTextStyles.bodySecondary),
               ),
               for (final notice in notices) ...[
                 const SizedBox(height: AppSpacing.sm),
@@ -92,7 +109,9 @@ class CheckoutReviewView extends StatelessWidget {
         CheckoutBottomBar(
           children: [
             BrandGradientButton(
-              label: l10n.checkoutContinue,
+              label: ready.isNotEmpty && online.isEmpty
+                  ? l10n.checkoutContinueToConfirm
+                  : l10n.checkoutContinue,
               isLoading: busy,
               onPressed: onContinue,
             ),
@@ -112,15 +131,10 @@ class _LineFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final problem = line.status.payable
-        ? null
-        : (cartProblemText(l10n, line.problem) ?? l10n.cartProblemUnavailable);
-    final note = problem ??
-        (line.needsPayNow
-            ? l10n.cartPickupNeedsPayNow
-            : line.delivery.chosen
-                ? null
-                : l10n.checkoutErrorDeliveryNotChosen);
+    final problem = !line.status.payable
+        ? (cartProblemText(l10n, line.problem) ?? l10n.cartProblemUnavailable)
+        : cartProblemText(l10n, line.problem);
+    final note = problem ?? (line.delivery.chosen ? null : l10n.checkoutErrorDeliveryNotChosen);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

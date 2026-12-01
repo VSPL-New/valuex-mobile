@@ -82,4 +82,53 @@ void main() {
       expect(unknown.draft.buyNowEnabled, isTrue);
     });
   });
+
+  group('Allow Pay at Pickup on the listing form (US-022)', () {
+    test('is off for a new listing', () {
+      expect(const ListingDetailsDraft().payAtPickupEnabled, isFalse);
+    });
+
+    test('is kept when another field is edited and changed on its own', () {
+      final on = complete.copyWith(payAtPickupEnabled: true);
+
+      expect(on.payAtPickupEnabled, isTrue);
+      expect(on.copyWith(title: 'New title').payAtPickupEnabled, isTrue);
+      expect(on.copyWith(payAtPickupEnabled: false).payAtPickupEnabled, isFalse);
+    });
+
+    test('is sent with the details where the form asks for negotiable, and not otherwise', () {
+      expect(complete.toJson(phoneSchema)['payAtPickupEnabled'], isFalse);
+      expect(complete.copyWith(payAtPickupEnabled: true).toJson(phoneSchema)['payAtPickupEnabled'],
+          isTrue);
+      final property = ListingSchema.fromJson(schemaJson(
+        group: 'REAL_ESTATE',
+        profile: 'PROP_HOME',
+        common: {
+          'conditionVisible': false,
+          'quantityVisible': false,
+          'negotiableVisible': false,
+          'priceDerived': true,
+        },
+        fields: [],
+      ));
+
+      expect(complete.toJson(property).containsKey('payAtPickupEnabled'), isFalse);
+    });
+
+    test('never makes the form invalid', () {
+      expect(complete.copyWith(payAtPickupEnabled: true).invalidFields(phoneSchema), isEmpty);
+    });
+
+    test('a saved listing is read with the switch, off when the server does not say', () {
+      final on = ExistingListing.fromJson({
+        'listingId': 'l1',
+        'status': 'PUBLISHED',
+        'payAtPickupEnabled': true,
+      });
+      final unknown = ExistingListing.fromJson({'listingId': 'l1', 'status': 'DRAFT'});
+
+      expect(on.draft.payAtPickupEnabled, isTrue);
+      expect(unknown.draft.payAtPickupEnabled, isFalse);
+    });
+  });
 }

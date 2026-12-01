@@ -6753,6 +6753,18 @@ abstract class AppLocalizations {
   /// **'Buyers can reserve this item at your asking price without making an offer.'**
   String get itemBuyNowHelp;
 
+  /// No description provided for @itemPayAtPickupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Pay at Pickup'**
+  String get itemPayAtPickupLabel;
+
+  /// No description provided for @itemPayAtPickupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers who collect this item from you can pay you directly at pickup. This is not protected by escrow.'**
+  String get itemPayAtPickupHelp;
+
   /// No description provided for @itemPurchaseOptionRequired.
   ///
   /// In en, this message translates to:
@@ -7334,6 +7346,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Self-pickup not available for this item'**
   String get cartErrorNoPickup;
+
+  /// No description provided for @cartErrorPayAtPickupDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller requires advance payment'**
+  String get cartErrorPayAtPickupDisabled;
 
   /// No description provided for @cartErrorInvalidAddress.
   ///
@@ -8835,12 +8853,6 @@ abstract class AppLocalizations {
   /// **'Picked up by {courier}. Order {orderNumber}, {time}'**
   String notifPickedUpNoAwbBody(String courier, String orderNumber, String time);
 
-  /// No description provided for @cartPickupNeedsPayNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkout needs Pay Now. Choose Pay Now to include this item'**
-  String get cartPickupNeedsPayNow;
-
   /// No description provided for @checkoutTitle.
   ///
   /// In en, this message translates to:
@@ -8877,11 +8889,35 @@ abstract class AppLocalizations {
   /// **'Total'**
   String get checkoutRowTotal;
 
+  /// No description provided for @checkoutRowPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get checkoutRowPayNow;
+
+  /// No description provided for @checkoutRowPayAtPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at pickup'**
+  String get checkoutRowPayAtPickup;
+
   /// No description provided for @checkoutTermsLabel.
   ///
   /// In en, this message translates to:
   /// **'I agree to the terms of this purchase. My payment is held in escrow until I confirm that I received the item.'**
   String get checkoutTermsLabel;
+
+  /// No description provided for @checkoutTermsLabelPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms of this purchase. I will pay the seller directly when I collect the item. This is not protected by escrow.'**
+  String get checkoutTermsLabelPickup;
+
+  /// No description provided for @checkoutTermsLabelMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms of this purchase. Items paid now are held in escrow until I confirm that I received them. Items marked Pay at Pickup are paid to the seller directly and are not protected by escrow.'**
+  String get checkoutTermsLabelMixed;
 
   /// No description provided for @checkoutContinue.
   ///
@@ -8889,11 +8925,29 @@ abstract class AppLocalizations {
   /// **'Continue to payment'**
   String get checkoutContinue;
 
+  /// No description provided for @checkoutContinueToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to confirm'**
+  String get checkoutContinueToConfirm;
+
+  /// No description provided for @checkoutConfirmOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm order'**
+  String get checkoutConfirmOrder;
+
   /// No description provided for @checkoutPay.
   ///
   /// In en, this message translates to:
   /// **'Pay {amount}'**
   String checkoutPay(String amount);
+
+  /// No description provided for @checkoutPayAtPickupLineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} to the seller at pickup'**
+  String checkoutPayAtPickupLineNote(String amount);
 
   /// No description provided for @checkoutTryAgain.
   ///
@@ -9003,11 +9057,17 @@ abstract class AppLocalizations {
   /// **'This checkout was not found'**
   String get checkoutErrorNotFound;
 
-  /// No description provided for @checkoutErrorPickupPayment.
+  /// No description provided for @checkoutErrorNothingToPay.
   ///
   /// In en, this message translates to:
-  /// **'Choose Pay Now to continue'**
-  String get checkoutErrorPickupPayment;
+  /// **'Nothing to pay online. Confirm your order instead'**
+  String get checkoutErrorNothingToPay;
+
+  /// No description provided for @checkoutErrorPaymentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This checkout needs an online payment'**
+  String get checkoutErrorPaymentRequired;
 
   /// No description provided for @checkoutErrorDeliveryNotChosen.
   ///
@@ -9069,6 +9129,30 @@ abstract class AppLocalizations {
   /// **'Paid by escrow'**
   String get checkoutPaidByEscrow;
 
+  /// No description provided for @checkoutPendingPickupPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Pickup Payment'**
+  String get checkoutPendingPickupPayment;
+
+  /// No description provided for @checkoutPayAtPickupConfirmedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the seller when you collect it. Not protected by escrow.'**
+  String get checkoutPayAtPickupConfirmedNote;
+
+  /// No description provided for @checkoutDroppedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ordered'**
+  String get checkoutDroppedHeading;
+
+  /// No description provided for @checkoutDroppedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not place this order. Nothing was charged and the item is still in your cart.'**
+  String get checkoutDroppedNote;
+
   /// No description provided for @checkoutTrackOrder.
   ///
   /// In en, this message translates to:
@@ -9122,6 +9206,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{buyer} bought {item}'**
   String notifNewOrderBody(String buyer, String item);
+
+  /// No description provided for @notifNewOrderPickupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{buyer} will collect {item} and pay you at pickup'**
+  String notifNewOrderPickupBody(String buyer, String item);
+
+  /// No description provided for @notifOrderPlacedPickupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order {orderNumber} is confirmed. Pay the seller when you collect it. Pay at Pickup is not protected by escrow'**
+  String notifOrderPlacedPickupBody(String orderNumber);
+
+  /// No description provided for @notifOrderDroppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not placed'**
+  String get notifOrderDroppedTitle;
+
+  /// No description provided for @notifOrderDroppedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not place your order for {item}. It is still in your cart'**
+  String notifOrderDroppedBody(String item);
+
+  /// No description provided for @notifPickupCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled'**
+  String get notifPickupCancelledTitle;
+
+  /// No description provided for @notifPickupCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {orderNumber} was cancelled because the item was not collected in time'**
+  String notifPickupCancelledBody(String orderNumber);
 
   /// No description provided for @notifPaymentFailedTitle.
   ///

@@ -24,7 +24,9 @@ void main() {
       'ERROR_GATEWAY_UNAVAILABLE': 'Payment service temporarily unavailable',
       'ERROR_INSUFFICIENT_BALANCE': 'Payment failed due to insufficient funds',
       'ERROR_CHECKOUT_NOT_FOUND': 'This checkout was not found',
-      'ERROR_CHECKOUT_PICKUP_PAYMENT': 'Choose Pay Now to continue',
+      'ERROR_CHECKOUT_NOTHING_TO_PAY': 'Nothing to pay online. Confirm your order instead',
+      'ERROR_CHECKOUT_PAYMENT_REQUIRED': 'This checkout needs an online payment',
+      'ERROR_SELLER_DISABLED_PAY_AT_PICKUP': 'Seller requires advance payment',
       'ERROR_DELIVERY_NOT_CHOSEN': 'Choose how to receive each item',
       'ERROR_CHECKOUT_UNAVAILABLE': 'Checkout is coming soon',
       'ERROR_CHECKOUT_ALREADY_PAID': 'This checkout is already paid',
@@ -99,7 +101,10 @@ void main() {
       expect(_hi.checkoutConfirmedSubtitle(3), contains('3'));
       expect(_hi.checkoutOrdersPending(2), contains('2'));
       expect(_hi.checkoutOrdersPending(1), contains('1'));
-      expect(_en.cartPickupNeedsPayNow, contains('Pay Now'));
+      expect(_en.checkoutPayAtPickupLineNote('₹1,000'), 'Pay ₹1,000 to the seller at pickup');
+      expect(_hi.checkoutPayAtPickupLineNote('₹1,000'), contains('₹1,000'));
+      expect(_en.checkoutConfirmOrder, 'Confirm order');
+      expect(_en.checkoutPendingPickupPayment, 'Pending Pickup Payment');
     });
   });
 

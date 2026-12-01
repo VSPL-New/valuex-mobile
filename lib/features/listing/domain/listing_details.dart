@@ -73,6 +73,10 @@ class ListingDetailsDraft {
   /// The seller lets buyers use Buy Now (US-068); on unless switched off, and goods only.
   final bool buyNowEnabled;
 
+  /// The seller lets a buyer who collects the item pay at pickup, not through escrow (US-022); off
+  /// unless switched on, and goods only.
+  final bool payAtPickupEnabled;
+
   /// As typed; goods only.
   final String quantity;
 
@@ -101,6 +105,7 @@ class ListingDetailsDraft {
     this.price = '',
     this.negotiable,
     this.buyNowEnabled = true,
+    this.payAtPickupEnabled = false,
     this.quantity = '1',
     this.packageWeightKg = '',
     this.packageLengthCm = '',
@@ -120,6 +125,7 @@ class ListingDetailsDraft {
     String? price,
     bool? negotiable,
     bool? buyNowEnabled,
+    bool? payAtPickupEnabled,
     String? quantity,
     String? packageWeightKg,
     String? packageLengthCm,
@@ -138,6 +144,7 @@ class ListingDetailsDraft {
       price: price ?? this.price,
       negotiable: negotiable ?? this.negotiable,
       buyNowEnabled: buyNowEnabled ?? this.buyNowEnabled,
+      payAtPickupEnabled: payAtPickupEnabled ?? this.payAtPickupEnabled,
       quantity: quantity ?? this.quantity,
       packageWeightKg: packageWeightKg ?? this.packageWeightKg,
       packageLengthCm: packageLengthCm ?? this.packageLengthCm,
@@ -264,6 +271,7 @@ class ListingDetailsDraft {
       if (!common.priceDerived) 'price': parsedPrice,
       if (common.negotiableVisible) 'negotiable': negotiable,
       if (common.negotiableVisible) 'buyNowEnabled': buyNowEnabled,
+      if (common.negotiableVisible) 'payAtPickupEnabled': payAtPickupEnabled,
       if (common.quantityVisible) 'quantity': parsedQuantity,
       if (schema.deliveryEligible) ...{
         'packageWeightKg': parsedPackageWeightKg,

@@ -153,6 +153,7 @@ Map<String, dynamic> optionsJson({
   String? warning,
   List<Map<String, dynamic>>? couriers,
   bool pickup = true,
+  bool payAtPickup = true,
   Map<String, dynamic>? place = const {
     'line1': '4 FC Road',
     'city': 'Pune',
@@ -176,6 +177,13 @@ Map<String, dynamic> optionsJson({
         'reason': pickup ? null : 'ERROR_NO_SELF_PICKUP',
         'pickupAddress': pickup ? place : null,
         'sellerDisplayName': pickup ? 'Asha K' : null,
+        'payAtPickup': pickup
+            ? {
+                'available': payAtPickup,
+                'reason': payAtPickup ? null : 'ERROR_SELLER_DISABLED_PAY_AT_PICKUP',
+                'warning': payAtPickup ? 'WARNING_NO_PLATFORM_PROTECTION' : null,
+              }
+            : null,
       },
     };
 
@@ -187,6 +195,7 @@ DeliveryOptions optionsOf({
   String? warning,
   List<Map<String, dynamic>>? couriers,
   bool pickup = true,
+  bool payAtPickup = true,
 }) =>
     DeliveryOptions.fromJson(
       optionsJson(
@@ -197,5 +206,6 @@ DeliveryOptions optionsOf({
         warning: warning,
         couriers: couriers,
         pickup: pickup,
+        payAtPickup: payAtPickup,
       ),
     );

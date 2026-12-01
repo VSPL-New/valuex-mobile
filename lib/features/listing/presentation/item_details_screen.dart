@@ -627,6 +627,23 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
               _Hint(
                   show: hints.contains(DetailsField.purchaseOption),
                   text: l10n.itemPurchaseOptionRequired),
+              const SizedBox(height: AppSpacing.md),
+              _Section(
+                label: l10n.itemPayAtPickupLabel,
+                icon: Icons.handshake_outlined,
+                isField: true,
+                child: MergeSemantics(
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(l10n.itemPayAtPickupHelp, style: AppTextStyles.hint)),
+                      Switch(
+                        value: draft.payAtPickupEnabled,
+                        onChanged: _controller.setPayAtPickupEnabled,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
             if (common.quantityVisible) ...[
               const SizedBox(height: AppSpacing.md),

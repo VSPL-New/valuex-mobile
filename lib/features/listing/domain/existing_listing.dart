@@ -64,6 +64,7 @@ class ExistingListing {
         price: _priceText(json['price']),
         negotiable: json['negotiable'] as bool?,
         buyNowEnabled: json['buyNowEnabled'] as bool? ?? true,
+        payAtPickupEnabled: json['payAtPickupEnabled'] as bool? ?? false,
         quantity: ((json['quantity'] as num?)?.toInt() ?? 1).toString(),
         packageWeightKg: _measureText(packed['weightKg']),
         packageLengthCm: _measureText(packed['lengthCm']),

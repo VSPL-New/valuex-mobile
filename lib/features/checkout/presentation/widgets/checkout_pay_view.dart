@@ -74,6 +74,12 @@ class CheckoutPayView extends StatelessWidget {
                   price: line.price,
                   shippingCost: line.shippingCost,
                   mode: line.deliveryMode,
+                  footer: line.payNow
+                      ? null
+                      : Text(
+                          l10n.checkoutPayAtPickupLineNote(Formatters.money(line.amount)),
+                          style: AppTextStyles.caption.copyWith(color: AppColors.brandMutedText),
+                        ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
               ],
@@ -84,7 +90,12 @@ class CheckoutPayView extends StatelessWidget {
                     summary.lines.any((line) => line.deliveryMode == DeliveryMode.delivery),
                 buyerFee: summary.buyerFee,
                 grandTotal: summary.grandTotal,
+                payAtPickupTotal: summary.payAtPickupTotal,
               ),
+              if (checkout.hasPayAtPickup) ...[
+                const SizedBox(height: AppSpacing.md),
+                CheckoutNotice(message: l10n.cartPayAtPickupBanner),
+              ],
               if (failed != null) ...[
                 const SizedBox(height: AppSpacing.md),
                 CheckoutNotice(message: paymentFailureMessage(l10n, failed)),
@@ -112,7 +123,9 @@ class CheckoutPayView extends StatelessWidget {
               BrandGradientButton(
                 label: failed != null || error != null
                     ? l10n.checkoutTryAgain
-                    : l10n.checkoutPay(Formatters.money(summary.grandTotal)),
+                    : checkout.isPickupOnly
+                        ? l10n.checkoutConfirmOrder
+                        : l10n.checkoutPay(Formatters.money(summary.grandTotal)),
                 isLoading: busy,
                 onPressed: busy ? null : onPay,
               ),
