@@ -5727,4 +5727,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderCourierLine(String courier, String awb) {
     return '$courier · AWB $awb';
   }
+
+  @override
+  String get trackingRescheduleDelivery => 'Reschedule delivery';
+  @override
+  String get rescheduleTitle => 'Reschedule delivery';
+  @override
+  String get rescheduleReasonUnavailable => 'The courier couldn\'t reach you';
+  @override
+  String get rescheduleReasonAddress => 'The courier couldn\'t find your address';
+  @override
+  String get rescheduleReasonRefused => 'The delivery was refused';
+  @override
+  String get rescheduleReasonOther => 'The delivery attempt failed';
+  @override
+  String get rescheduleFinalAttempt => 'This is your last delivery attempt';
+  @override
+  String rescheduleRespondBy(String time) {
+    return 'Choose a new date by $time, or the courier will try again the next working day';
+  }
+
+  @override
+  String get rescheduleSelectDate => 'Choose a date';
+  @override
+  String get rescheduleSelectSlot => 'Preferred time';
+  @override
+  String get rescheduleSlotHint => 'The courier will try to come at this time';
+  @override
+  String get rescheduleAddressTitle => 'Delivery address';
+  @override
+  String get rescheduleAddressLocked =>
+      'City and pincode can\'t be changed here. Contact support to deliver elsewhere';
+  @override
+  String get rescheduleLine2 => 'Flat, floor or building (optional)';
+  @override
+  String get rescheduleLandmark => 'Landmark (optional)';
+  @override
+  String get reschedulePhone => 'Phone for the courier (optional)';
+  @override
+  String get reschedulePhoneInvalid => 'Enter a 10-digit mobile number';
+  @override
+  String get rescheduleConfirm => 'Confirm new date';
+  @override
+  String get rescheduleDoneTitle => 'Delivery rescheduled';
+  @override
+  String rescheduleDoneEta(String date) {
+    return 'Expected on $date';
+  }
+
+  @override
+  String get rescheduleTrackOrder => 'Track order';
+  @override
+  String get rescheduleClosed =>
+      'The time to choose has passed. The courier will try again automatically';
+  @override
+  String get rescheduleMaxAttempts => 'Item returned to seller. Refund initiated';
+  @override
+  String get rescheduleNotFound => 'This order was not found';
+  @override
+  String get rescheduleLoadFailed => 'Couldn\'t load the delivery options. Try again';
+  @override
+  String get rescheduleErrorInvalidTime => 'Selected time unavailable';
+  @override
+  String get rescheduleErrorUnavailable => 'We couldn\'t reach the courier. Try again';
+  @override
+  String get notifDeliveryFailedTitle => 'Delivery attempt failed';
+  @override
+  String notifDeliveryFailedBody(String time) {
+    return 'Delivery attempt failed. Reschedule by $time';
+  }
+
+  @override
+  String get notifDeliveryReturningTitle => 'Item returned to seller';
+  @override
+  String get notifDeliveryReturningBody => 'Item returned to seller. Refund initiated';
+  @override
+  String get notifDeliveryReturningSellerTitle => 'Your item is coming back';
+  @override
+  String get notifDeliveryReturningSellerBody =>
+      'The courier could not deliver the item and is returning it to you';
+  @override
+  String get notifReturnDeliveredTitle => 'Your item is back with you';
+  @override
+  String get notifReturnDeliveredBody => 'The courier has returned your item';
+  @override
+  String get notifRefundInitiatedTitle => 'Refund initiated';
+  @override
+  String notifRefundInitiatedBody(String amount) {
+    return 'Refund of ₹$amount initiated. Expect it in 5 to 7 business days';
+  }
 }

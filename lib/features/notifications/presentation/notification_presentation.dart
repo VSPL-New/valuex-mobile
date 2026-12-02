@@ -40,6 +40,9 @@ IconData notificationIcon(AppNotification notification) {
     'SHIPMENT_DELAYED' =>
       Icons.local_shipping_outlined,
     'SHIPMENT_LOST' => Icons.report_problem_outlined,
+    'DELIVERY_FAILED' => Icons.event_repeat,
+    'DELIVERY_RETURNING' || 'RETURN_DELIVERED' => Icons.assignment_return_outlined,
+    'REFUND_INITIATED' => Icons.currency_rupee,
     _ => switch (notification.category) {
         NotificationCategory.account => Icons.person_outline,
         NotificationCategory.orders => Icons.inventory_2_outlined,

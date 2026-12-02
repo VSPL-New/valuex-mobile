@@ -37,6 +37,12 @@ String notificationTitle(AppLocalizations l10n, AppNotification notification) {
     'ORDER_CONFIRMED' => l10n.notifOrderConfirmedTitle,
     'ORDER_AUTO_CONFIRMED' => l10n.notifOrderAutoConfirmedTitle,
     'RECEIPT_CONFIRM_REMINDER' => l10n.notifReceiptReminderTitle,
+    'DELIVERY_FAILED' => l10n.notifDeliveryFailedTitle,
+    'DELIVERY_RETURNING' => notification.params['role'] == 'SELLER'
+        ? l10n.notifDeliveryReturningSellerTitle
+        : l10n.notifDeliveryReturningTitle,
+    'RETURN_DELIVERED' => l10n.notifReturnDeliveredTitle,
+    'REFUND_INITIATED' => l10n.notifRefundInitiatedTitle,
     _ => _offerTitle(l10n, notification) ?? notification.title,
   };
 }
@@ -124,6 +130,14 @@ String notificationBody(AppLocalizations l10n, AppNotification notification) {
     'RECEIPT_CONFIRM_REMINDER' => params['hours'] is num
         ? l10n.notifReceiptReminderBody((params['hours'] as num).toInt())
         : null,
+    'DELIVERY_FAILED' => _deliveryFailedBody(l10n, params),
+    'DELIVERY_RETURNING' => params['role'] == 'SELLER'
+        ? l10n.notifDeliveryReturningSellerBody
+        : l10n.notifDeliveryReturningBody,
+    'RETURN_DELIVERED' => l10n.notifReturnDeliveredBody,
+    'REFUND_INITIATED' => _text(params['amount']) == null
+        ? null
+        : l10n.notifRefundInitiatedBody(_text(params['amount'])!),
     _ => null,
   };
   return localized ?? _offerBody(l10n, notification) ?? notification.body;
@@ -204,6 +218,18 @@ String? _orderStatusBody(AppLocalizations l10n, Map<String, dynamic> params) {
 }
 
 String? _text(Object? value) => value is String && value.isNotEmpty ? value : null;
+
+/// "Delivery attempt failed. Reschedule by 2 Dec, 4:30 PM", with the last-attempt warning when the
+/// next attempt is the last (US-032); null without the deadline, so the server's English text shows
+/// instead.
+String? _deliveryFailedBody(AppLocalizations l10n, Map<String, dynamic> params) {
+  final respondBy = DateTime.tryParse(_text(params['respondBy']) ?? '')?.toLocal();
+  if (respondBy == null) return null;
+  return [
+    l10n.notifDeliveryFailedBody(DateFormat('d MMM, h:mm a', l10n.localeName).format(respondBy)),
+    if (params['finalAttempt'] == true) l10n.rescheduleFinalAttempt,
+  ].join('. ');
+}
 
 /// "Check it and confirm within 7 days" (US-030); null without the days, so the server's English
 /// text shows instead.
