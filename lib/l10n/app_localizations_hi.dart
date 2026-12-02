@@ -5705,7 +5705,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get myOrdersEmpty => 'आपने अभी तक कोई ऑर्डर नहीं किया है';
 
   @override
-  String get myOrdersLoadFailed => 'आपके ऑर्डर लोड नहीं हो सके';
+  String get myOrdersLoadFailed => 'ऑर्डर लोड नहीं हो सके। रीफ़्रेश करें';
 
   @override
   String myOrdersSoldBy(String name) {
@@ -5715,6 +5715,37 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String myOrdersOrderedOn(String date) {
     return '$date को ऑर्डर किया';
+  }
+
+  @override
+  String get myOrdersFilterAll => 'सभी';
+
+  @override
+  String get myOrdersFilterActive => 'चालू';
+
+  @override
+  String get myOrdersFilterCompleted => 'पूरे हुए';
+
+  @override
+  String get myOrdersFilterCancelled => 'रद्द';
+
+  @override
+  String get myOrdersFilterReturned => 'वापस किए गए';
+
+  @override
+  String myOrdersFilterEmpty(String filter) {
+    return 'कोई $filter ऑर्डर नहीं';
+  }
+
+  @override
+  String get soldOrdersTitle => 'बिके हुए ऑर्डर';
+
+  @override
+  String get soldOrdersEmpty => 'आपने अभी तक कुछ नहीं बेचा है';
+
+  @override
+  String soldOrdersBoughtBy(String name) {
+    return 'खरीदार: $name';
   }
 
   @override

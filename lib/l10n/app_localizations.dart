@@ -9942,7 +9942,7 @@ abstract class AppLocalizations {
   /// No description provided for @myOrdersLoadFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not load your orders'**
+  /// **'Unable to load orders. Refresh'**
   String get myOrdersLoadFailed;
 
   /// No description provided for @myOrdersSoldBy.
@@ -9956,6 +9956,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ordered {date}'**
   String myOrdersOrderedOn(String date);
+
+  /// No description provided for @myOrdersFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get myOrdersFilterAll;
+
+  /// No description provided for @myOrdersFilterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get myOrdersFilterActive;
+
+  /// No description provided for @myOrdersFilterCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get myOrdersFilterCompleted;
+
+  /// No description provided for @myOrdersFilterCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get myOrdersFilterCancelled;
+
+  /// No description provided for @myOrdersFilterReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get myOrdersFilterReturned;
+
+  /// No description provided for @myOrdersFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No {filter} orders'**
+  String myOrdersFilterEmpty(String filter);
+
+  /// No description provided for @soldOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Orders'**
+  String get soldOrdersTitle;
+
+  /// No description provided for @soldOrdersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t sold anything yet'**
+  String get soldOrdersEmpty;
+
+  /// No description provided for @soldOrdersBoughtBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought by {name}'**
+  String soldOrdersBoughtBy(String name);
 
   /// No description provided for @notifOrderAwaitingPickupBody.
   ///

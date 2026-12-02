@@ -188,6 +188,8 @@ class ProfileScreen extends ConsumerWidget {
                               l10n.profileIncomingOrders,
                               ProfileMenuKeys.incomingOrders,
                               () => _openIncomingOrders(context, ref)),
+                          item(Icons.receipt_long_outlined, l10n.soldOrdersTitle, null,
+                              () => context.push(RouteNames.soldOrders)),
                           item(
                               Icons.sell_outlined,
                               l10n.profileMyListings,

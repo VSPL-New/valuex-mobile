@@ -291,6 +291,23 @@ void main() {
       await harness.dispose();
     });
 
+    testWidgets('the Sold Orders row opens the seller order history (US-070)', (tester) async {
+      final orders = _MockOrderDetailRepository();
+      when(() => orders.orders(role: OrderListRole.seller, page: 0))
+          .thenAnswer((_) async => const OrderSummaryPage(orders: [], page: 0, hasMore: false));
+      await launch(tester, more: [orderDetailRepositoryProvider.overrideWithValue(orders)]);
+      await tester.tap(find.text('Profile'));
+      await harness.settle();
+
+      await tester.scrollUntilVisible(find.text('Sold Orders'), 200);
+      await tester.tap(find.text('Sold Orders'));
+      await harness.settle();
+
+      expect(find.byType(MyOrdersScreen), findsOneWidget);
+      expect(tester.widget<MyOrdersScreen>(find.byType(MyOrdersScreen)).role, OrderListRole.seller);
+      await harness.dispose();
+    });
+
     testWidgets('the Offers row shows the offers waiting and opens the Offers screen',
         (tester) async {
       final offers = MockNegotiationRepository();

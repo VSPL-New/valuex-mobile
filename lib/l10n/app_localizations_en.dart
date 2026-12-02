@@ -5702,7 +5702,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myOrdersEmpty => 'You haven\'t placed any orders yet';
 
   @override
-  String get myOrdersLoadFailed => 'Could not load your orders';
+  String get myOrdersLoadFailed => 'Unable to load orders. Refresh';
 
   @override
   String myOrdersSoldBy(String name) {
@@ -5712,6 +5712,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String myOrdersOrderedOn(String date) {
     return 'Ordered $date';
+  }
+
+  @override
+  String get myOrdersFilterAll => 'All';
+
+  @override
+  String get myOrdersFilterActive => 'Active';
+
+  @override
+  String get myOrdersFilterCompleted => 'Completed';
+
+  @override
+  String get myOrdersFilterCancelled => 'Cancelled';
+
+  @override
+  String get myOrdersFilterReturned => 'Returned';
+
+  @override
+  String myOrdersFilterEmpty(String filter) {
+    return 'No $filter orders';
+  }
+
+  @override
+  String get soldOrdersTitle => 'Sold Orders';
+
+  @override
+  String get soldOrdersEmpty => 'You haven\'t sold anything yet';
+
+  @override
+  String soldOrdersBoughtBy(String name) {
+    return 'Bought by $name';
   }
 
   @override

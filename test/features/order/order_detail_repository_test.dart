@@ -192,12 +192,12 @@ void main() {
   test('reads a page of My Orders', () async {
     final page = await OrderDetailRepositoryImpl(client).orders(page: 0);
 
-    expect(queries.single, {'page': 0, 'size': 20});
+    expect(queries.single, {'page': 0});
     expect(page.hasMore, isTrue);
     expect(page.page, 0);
     final first = page.orders.first;
     expect(first.title, 'iPhone 13');
-    expect(first.sellerName, 'Ravi');
+    expect(first.counterpartyName, 'Ravi');
     expect(first.buyerStatus, BuyerOrderStatus.delivered);
     expect(first.total, 1080);
     expect(first.createdAt, DateTime.utc(2026, 11, 28, 5));
@@ -210,19 +210,64 @@ void main() {
     expect(bare.actions, isEmpty);
   });
 
-  test('the sample orders are one on its way and one delivered', () async {
+  test('asks for a status and for the seller\'s orders only when they are chosen', () async {
+    final repository = OrderDetailRepositoryImpl(client);
+
+    await repository.orders(filter: OrderHistoryFilter.returned, page: 2);
+    await repository.orders(role: OrderListRole.seller, filter: OrderHistoryFilter.all);
+    await repository.orders(role: OrderListRole.seller, filter: OrderHistoryFilter.completed);
+
+    expect(queries, [
+      {'page': 2, 'filter': 'RETURNED'},
+      {'page': 0, 'role': 'SELLER'},
+      {'page': 0, 'filter': 'COMPLETED', 'role': 'SELLER'},
+    ]);
+  });
+
+  test('the chips send their API values, and All sends none', () {
+    expect(OrderHistoryFilter.values.map((filter) => filter.wire),
+        [null, 'ACTIVE', 'COMPLETED', 'CANCELLED', 'RETURNED']);
+  });
+
+  test('the sample orders are one on its way and one delivered, and more in every status',
+      () async {
     final repository = MockOrderDetailRepository(now: () => DateTime(2026, 11, 30, 12));
     final page = await repository.orders();
     final transit = await repository.detail(page.orders.first.orderId);
-    final delivered = await repository.detail(page.orders.last.orderId);
+    final delivered = await repository.detail(page.orders[1].orderId);
 
-    expect(page.orders, hasLength(2));
+    expect(page.orders, hasLength(5));
     expect(page.hasMore, isFalse);
     expect(transit.buyerStatus, BuyerOrderStatus.inTransit);
     expect(transit.canConfirmReceipt, isFalse);
     expect(delivered.buyerStatus, BuyerOrderStatus.delivered);
     expect(delivered.canConfirmReceipt, isTrue);
     expect(delivered.progress.last.state, OrderStepState.done);
+  });
+
+  test('the sample orders follow the status chips and have a sold list', () async {
+    final repository = MockOrderDetailRepository(now: () => DateTime(2026, 11, 30, 12));
+    Future<List<BuyerOrderStatus?>> statuses(OrderListRole role, OrderHistoryFilter filter) async =>
+        [
+          for (final order in (await repository.orders(role: role, filter: filter)).orders)
+            order.buyerStatus,
+        ];
+
+    expect(await statuses(OrderListRole.buyer, OrderHistoryFilter.active), [
+      BuyerOrderStatus.inTransit,
+      BuyerOrderStatus.delivered,
+    ]);
+    expect(await statuses(OrderListRole.buyer, OrderHistoryFilter.completed),
+        [BuyerOrderStatus.completed]);
+    expect(await statuses(OrderListRole.buyer, OrderHistoryFilter.cancelled),
+        [BuyerOrderStatus.cancelled]);
+    expect(await statuses(OrderListRole.buyer, OrderHistoryFilter.returned),
+        [BuyerOrderStatus.returned]);
+    expect(await statuses(OrderListRole.seller, OrderHistoryFilter.all), hasLength(3));
+    expect(await statuses(OrderListRole.seller, OrderHistoryFilter.returned), isEmpty);
+    final sold = (await repository.orders(role: OrderListRole.seller)).orders.first;
+    expect(sold.counterpartyName, 'Asha Patil');
+    expect(sold.actions, isEmpty);
   });
 
   test('the app uses the sample orders only when seller orders are mocked', () {

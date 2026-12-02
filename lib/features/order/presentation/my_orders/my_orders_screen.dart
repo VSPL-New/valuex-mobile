@@ -20,11 +20,13 @@ import '../details/order_details_text.dart';
 import '../providers/order_detail_providers.dart';
 import '../tracking/tracking_text.dart';
 
-/// The buyer's orders, newest first, following the Make "My Orders" (US-023 plan G1): each card
-/// opens the order details and offers Track Order, Confirm Delivery or Rate Seller. The filter chips
-/// and the history rules are US-070.
+/// The buyer's orders (My Orders) or the orders on the seller's items (Sold Orders), newest first,
+/// narrowed by the status chips (US-023 plan G1, US-070): each card opens the order details; the
+/// buyer's cards offer Track Order, Confirm Delivery or Rate Seller.
 class MyOrdersScreen extends ConsumerStatefulWidget {
-  const MyOrdersScreen({super.key});
+  final OrderListRole role;
+
+  const MyOrdersScreen({super.key, this.role = OrderListRole.buyer});
 
   @override
   ConsumerState<MyOrdersScreen> createState() => _MyOrdersScreenState();
@@ -33,7 +35,9 @@ class MyOrdersScreen extends ConsumerStatefulWidget {
 class _MyOrdersScreenState extends ConsumerState<MyOrdersScreen> {
   final _scroll = ScrollController();
 
-  MyOrdersController get _controller => ref.read(myOrdersProvider.notifier);
+  bool get _sold => widget.role == OrderListRole.seller;
+
+  MyOrdersController get _controller => ref.read(myOrdersProvider(widget.role).notifier);
 
   @override
   void initState() {
@@ -60,7 +64,7 @@ class _MyOrdersScreenState extends ConsumerState<MyOrdersScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final state = ref.watch(myOrdersProvider);
+    final state = ref.watch(myOrdersProvider(widget.role));
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,13 +87,18 @@ class _MyOrdersScreenState extends ConsumerState<MyOrdersScreen> {
                     Expanded(
                       child: Semantics(
                         header: true,
-                        child: Text(l10n.myOrdersTitle, style: AppTextStyles.heading2),
+                        child: Text(_sold ? l10n.soldOrdersTitle : l10n.myOrdersTitle,
+                            style: AppTextStyles.heading2),
                       ),
                     ),
                   ],
                 ),
               ),
             ),
+          ),
+          _FilterChips(
+            selected: state.filter,
+            onSelected: (filter) => unawaited(_controller.setFilter(filter)),
           ),
           Expanded(child: _body(l10n, state)),
         ],
@@ -115,12 +124,13 @@ class _MyOrdersScreenState extends ConsumerState<MyOrdersScreen> {
           if (state.orders.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
-              child:
-                  Text(l10n.myOrdersEmpty, style: AppTextStyles.hint, textAlign: TextAlign.center),
+              child: Text(_emptyText(l10n, state.filter),
+                  style: AppTextStyles.hint, textAlign: TextAlign.center),
             ),
           for (final order in state.orders) ...[
             _OrderCard(
               order: order,
+              sold: _sold,
               onOpen: () => unawaited(_open(RouteNames.orderDetails(order.orderId))),
               onTrack: () => unawaited(_open(RouteNames.orderTracking(order.orderId))),
               onConfirm: () => unawaited(_open(RouteNames.orderReceipt(order.orderId))),
@@ -133,10 +143,57 @@ class _MyOrdersScreenState extends ConsumerState<MyOrdersScreen> {
       ),
     );
   }
+
+  /// The story's text when there is no filter, and which chip is empty when there is one (G4).
+  String _emptyText(AppLocalizations l10n, OrderHistoryFilter filter) {
+    if (filter == OrderHistoryFilter.all) {
+      return _sold ? l10n.soldOrdersEmpty : l10n.myOrdersEmpty;
+    }
+    return l10n.myOrdersFilterEmpty(_filterLabel(l10n, filter).toLowerCase());
+  }
+}
+
+String _filterLabel(AppLocalizations l10n, OrderHistoryFilter filter) => switch (filter) {
+      OrderHistoryFilter.all => l10n.myOrdersFilterAll,
+      OrderHistoryFilter.active => l10n.myOrdersFilterActive,
+      OrderHistoryFilter.completed => l10n.myOrdersFilterCompleted,
+      OrderHistoryFilter.cancelled => l10n.myOrdersFilterCancelled,
+      OrderHistoryFilter.returned => l10n.myOrdersFilterReturned,
+    };
+
+/// The status chips under the title; they scroll sideways when large text does not fit.
+class _FilterChips extends StatelessWidget {
+  final OrderHistoryFilter selected;
+  final ValueChanged<OrderHistoryFilter> onSelected;
+
+  const _FilterChips({required this.selected, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      child: Row(
+        children: [
+          for (final filter in OrderHistoryFilter.values) ...[
+            ChoiceChip(
+              key: ValueKey('orders-filter-${filter.name}'),
+              label: Text(_filterLabel(l10n, filter)),
+              selected: filter == selected,
+              onSelected: (_) => onSelected(filter),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 class _OrderCard extends StatelessWidget {
   final OrderSummary order;
+  final bool sold;
   final VoidCallback onOpen;
   final VoidCallback onTrack;
   final VoidCallback onConfirm;
@@ -144,6 +201,7 @@ class _OrderCard extends StatelessWidget {
 
   const _OrderCard({
     required this.order,
+    required this.sold,
     required this.onOpen,
     required this.onTrack,
     required this.onConfirm,
@@ -175,13 +233,15 @@ class _OrderCard extends StatelessWidget {
                         style: AppTextStyles.hint),
                   ),
                   if (status != null)
-                    DecoratedBox(
-                      decoration: const ShapeDecoration(
-                          color: AppColors.brandSurfaceTint, shape: StadiumBorder()),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        child: Text(buyerStatusLabel(l10n, status),
-                            style: AppTextStyles.label.copyWith(fontWeight: FontWeight.w600)),
+                    Flexible(
+                      child: DecoratedBox(
+                        decoration: const ShapeDecoration(
+                            color: AppColors.brandSurfaceTint, shape: StadiumBorder()),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          child: Text(buyerStatusLabel(l10n, status),
+                              style: AppTextStyles.label.copyWith(fontWeight: FontWeight.w600)),
+                        ),
                       ),
                     ),
                 ],
@@ -211,8 +271,9 @@ class _OrderCard extends StatelessWidget {
                         if (order.title case final title?)
                           Text(title, style: AppTextStyles.cardTitle),
                         Text(Formatters.money(order.total), style: AppTextStyles.cardPrice),
-                        if (order.sellerName case final seller?)
-                          Text(l10n.myOrdersSoldBy(seller), style: AppTextStyles.hint),
+                        if (order.counterpartyName case final name?)
+                          Text(sold ? l10n.soldOrdersBoughtBy(name) : l10n.myOrdersSoldBy(name),
+                              style: AppTextStyles.hint),
                         if (createdAt != null)
                           Text(l10n.myOrdersOrderedOn(orderDate(locale, createdAt)),
                               style: AppTextStyles.hint),

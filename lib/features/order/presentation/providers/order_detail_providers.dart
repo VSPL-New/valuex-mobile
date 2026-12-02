@@ -33,6 +33,9 @@ final orderDetailProvider = FutureProvider.autoDispose.family<OrderDetail, Strin
 class MyOrdersState {
   final List<OrderSummary> orders;
 
+  /// The status chip that is selected; [OrderHistoryFilter.all] shows every order.
+  final OrderHistoryFilter filter;
+
   /// The first page is loading (also during a refresh).
   final bool isLoading;
   final bool isLoadingMore;
@@ -44,6 +47,7 @@ class MyOrdersState {
 
   const MyOrdersState({
     this.orders = const [],
+    this.filter = OrderHistoryFilter.all,
     this.isLoading = true,
     this.isLoadingMore = false,
     this.hasMore = false,
@@ -53,6 +57,7 @@ class MyOrdersState {
 
   MyOrdersState copyWith({
     List<OrderSummary>? orders,
+    OrderHistoryFilter? filter,
     bool? isLoading,
     bool? isLoadingMore,
     bool? hasMore,
@@ -62,6 +67,7 @@ class MyOrdersState {
   }) {
     return MyOrdersState(
       orders: orders ?? this.orders,
+      filter: filter ?? this.filter,
       isLoading: isLoading ?? this.isLoading,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       hasMore: hasMore ?? this.hasMore,
@@ -71,21 +77,33 @@ class MyOrdersState {
   }
 }
 
-/// The buyer's My Orders, newest first, a page at a time (US-023 plan G1).
+/// The buyer's My Orders or the seller's Sold Orders, newest first, a page at a time, narrowed by
+/// the selected status chip (US-023 plan G1, US-070).
 class MyOrdersController extends Notifier<MyOrdersState> {
+  final OrderListRole role;
   int _request = 0;
+
+  MyOrdersController(this.role);
 
   OrderDetailRepository get _repository => ref.read(orderDetailRepositoryProvider);
 
   @override
   MyOrdersState build() => const MyOrdersState();
 
+  /// Shows the orders of another status chip, from the first page; the old list goes at once so
+  /// orders of the previous chip are never shown under the new one.
+  Future<void> setFilter(OrderHistoryFilter filter) async {
+    if (filter == state.filter) return;
+    state = state.copyWith(filter: filter, orders: const [], hasMore: false, nextPage: 0);
+    await load();
+  }
+
   /// Loads the first page; a failed refresh keeps the last loaded list with the error.
   Future<void> load() async {
     final request = ++_request;
     state = state.copyWith(isLoading: true, isLoadingMore: false, clearError: true);
     try {
-      final page = await _repository.orders();
+      final page = await _repository.orders(role: role, filter: state.filter);
       if (!ref.mounted || request != _request) return;
       state = state.copyWith(
         orders: page.orders,
@@ -105,7 +123,7 @@ class MyOrdersController extends Notifier<MyOrdersState> {
     final request = _request;
     state = state.copyWith(isLoadingMore: true);
     try {
-      final page = await _repository.orders(page: state.nextPage);
+      final page = await _repository.orders(role: role, filter: state.filter, page: state.nextPage);
       if (!ref.mounted || request != _request) return;
       state = state.copyWith(
         orders: [...state.orders, ...page.orders],
@@ -119,5 +137,5 @@ class MyOrdersController extends Notifier<MyOrdersState> {
   }
 }
 
-final myOrdersProvider =
-    NotifierProvider.autoDispose<MyOrdersController, MyOrdersState>(MyOrdersController.new);
+final myOrdersProvider = NotifierProvider.autoDispose
+    .family<MyOrdersController, MyOrdersState, OrderListRole>(MyOrdersController.new);

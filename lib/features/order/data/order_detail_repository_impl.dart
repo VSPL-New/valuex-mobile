@@ -4,7 +4,7 @@ import '../domain/entities/order_detail.dart';
 import '../domain/entities/tracking.dart';
 import '../domain/repositories/order_detail_repository.dart';
 
-/// Calls `GET /orders` and `GET /orders/{orderId}` (US-023, Sprint 5 LLD H.1, I.1).
+/// Calls `GET /orders` and `GET /orders/{orderId}` (US-023, US-070, Sprint 5 LLD H.1, I.1).
 class OrderDetailRepositoryImpl implements OrderDetailRepository {
   final ApiClient _client;
 
@@ -17,10 +17,18 @@ class OrderDetailRepositoryImpl implements OrderDetailRepository {
       );
 
   @override
-  Future<OrderSummaryPage> orders({int page = 0, int size = OrderDetailRepository.pageSize}) async {
+  Future<OrderSummaryPage> orders({
+    OrderListRole role = OrderListRole.buyer,
+    OrderHistoryFilter filter = OrderHistoryFilter.all,
+    int page = 0,
+  }) async {
     final result = await _client.getPage(
       ApiConstants.orders,
-      queryParameters: {'page': page, 'size': size},
+      queryParameters: {
+        'page': page,
+        if (filter.wire case final wire?) 'filter': wire,
+        if (role == OrderListRole.seller) 'role': 'SELLER',
+      },
       parseItem: parseOrderSummary,
     );
     return OrderSummaryPage(orders: result.items, page: result.page, hasMore: result.hasMore);
@@ -65,7 +73,7 @@ OrderSummary parseOrderSummary(Map<String, dynamic> json) => OrderSummary(
       createdAt: _date(json['createdAt']),
       imageUrl: json['imageUrl'] as String?,
       title: json['title'] as String?,
-      sellerName: json['counterpartyName'] as String?,
+      counterpartyName: json['counterpartyName'] as String?,
       buyerStatus: BuyerOrderStatus.fromWire(json['buyerStatus']),
       total: _amount(json['totalAmount']),
       actions: _strings(json['actions']),

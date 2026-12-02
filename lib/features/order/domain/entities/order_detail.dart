@@ -175,14 +175,30 @@ class OrderDetail {
   bool get canContactSupport => actions.contains(TrackingCodes.contactSupport);
 }
 
-/// One card of My Orders (US-023 plan G1).
+/// Whose orders a list shows: the buyer's purchases or the orders on the seller's items (US-070).
+enum OrderListRole { buyer, seller }
+
+/// The status chips of the order history (US-070); [all] sends no filter.
+enum OrderHistoryFilter {
+  all,
+  active,
+  completed,
+  cancelled,
+  returned;
+
+  /// The API's `filter` value, or null for every order.
+  String? get wire => this == all ? null : name.toUpperCase();
+}
+
+/// One card of My Orders (US-023 plan G1). [counterpartyName] is the seller for the buyer's list and
+/// the buyer for the seller's (US-070).
 class OrderSummary {
   final String orderId;
   final String orderNumber;
   final DateTime? createdAt;
   final String? imageUrl;
   final String? title;
-  final String? sellerName;
+  final String? counterpartyName;
   final BuyerOrderStatus? buyerStatus;
   final double total;
   final List<String> actions;
@@ -193,7 +209,7 @@ class OrderSummary {
     this.createdAt,
     this.imageUrl,
     this.title,
-    this.sellerName,
+    this.counterpartyName,
     this.buyerStatus,
     this.total = 0,
     this.actions = const [],
