@@ -41,6 +41,9 @@ class RouteNames {
   /// The seller's Incoming Orders (US-112): opened from Profile and from a new-order push.
   static const String sellerOrders = '/seller/orders';
 
+  /// Sold Orders (US-070): the seller's order history, opened from Profile > Selling.
+  static const String soldOrders = '$sellerOrders/history';
+
   /// Pack & Upload Proof for one order (US-026), opened from Incoming Orders.
   static String sellerOrderPacking(String orderId) => '$sellerOrders/$orderId/packing';
   static const String sellerOrderPackingPattern = '$sellerOrders/:orderId/packing';

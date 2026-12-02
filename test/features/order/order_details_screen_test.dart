@@ -39,7 +39,11 @@ class _FakeRepository implements OrderDetailRepository {
   }
 
   @override
-  Future<OrderSummaryPage> orders({int page = 0, int size = OrderDetailRepository.pageSize}) =>
+  Future<OrderSummaryPage> orders({
+    OrderListRole role = OrderListRole.buyer,
+    OrderHistoryFilter filter = OrderHistoryFilter.all,
+    int page = 0,
+  }) =>
       throw UnimplementedError();
 }
 

@@ -23,7 +23,7 @@ OrderSummary _summary(String id,
       orderNumber: 'VX-$id',
       createdAt: DateTime(2026, 11, 28),
       title: 'Item $id',
-      sellerName: 'Ravi',
+      counterpartyName: 'Ravi',
       buyerStatus: status,
       total: 1080,
       actions: actions,
@@ -34,8 +34,9 @@ void main() {
 
   setUp(() => repository = _MockRepository());
 
-  Future<void> pump(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
+  Future<void> pump(WidgetTester tester,
+      {OrderListRole role = OrderListRole.buyer, Locale? locale, Size? size}) async {
+    tester.view.physicalSize = size ?? const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final router = GoRouter(
@@ -52,7 +53,7 @@ void main() {
             ),
           ),
         ),
-        GoRoute(path: RouteNames.myOrders, builder: (context, state) => const MyOrdersScreen()),
+        GoRoute(path: RouteNames.myOrders, builder: (context, state) => MyOrdersScreen(role: role)),
         GoRoute(
           path: RouteNames.orderDetailsPattern,
           builder: (context, state) => Text('details ${state.pathParameters['orderId']}'),
@@ -71,6 +72,7 @@ void main() {
       overrides: [orderDetailRepositoryProvider.overrideWithValue(repository)],
       child: MaterialApp.router(
         theme: AppTheme.lightTheme,
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
@@ -84,6 +86,14 @@ void main() {
   void serve(List<OrderSummary> orders, {bool hasMore = false}) {
     when(() => repository.orders(page: 0))
         .thenAnswer((_) async => OrderSummaryPage(orders: orders, page: 0, hasMore: hasMore));
+  }
+
+  /// The chips scroll sideways on a narrow phone, so the one wanted may need to be brought in.
+  Future<void> choose(WidgetTester tester, String label) async {
+    final chip = find.widgetWithText(ChoiceChip, label);
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
   }
 
   testWidgets('lists the orders with their status, seller, date and buttons', (tester) async {
@@ -141,6 +151,119 @@ void main() {
     verify(() => repository.orders(page: 0)).called(4);
   });
 
+  testWidgets('shows the five status chips with All selected', (tester) async {
+    serve([_summary('a')]);
+    await pump(tester);
+
+    for (final label in ['All', 'Active', 'Completed', 'Cancelled', 'Returned']) {
+      expect(find.widgetWithText(ChoiceChip, label), findsOneWidget);
+    }
+    expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'All')).selected, isTrue);
+    expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Active')).selected, isFalse);
+  });
+
+  testWidgets('a chip shows only the orders of that status, and says when there are none',
+      (tester) async {
+    serve([_summary('a'), _summary('c', status: BuyerOrderStatus.completed)]);
+    when(() => repository.orders(filter: OrderHistoryFilter.completed, page: 0)).thenAnswer(
+        (_) async => OrderSummaryPage(
+            orders: [_summary('c', status: BuyerOrderStatus.completed)], page: 0, hasMore: false));
+    when(() => repository.orders(filter: OrderHistoryFilter.returned, page: 0))
+        .thenAnswer((_) async => const OrderSummaryPage(orders: [], page: 0, hasMore: false));
+    await pump(tester);
+
+    await choose(tester, 'Completed');
+    await tester.pumpAndSettle();
+    expect(find.text('Item c'), findsOneWidget);
+    expect(find.text('Item a'), findsNothing);
+    expect(
+        tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Completed')).selected, isTrue);
+
+    await choose(tester, 'Returned');
+    await tester.pumpAndSettle();
+    expect(find.text('No returned orders'), findsOneWidget);
+    expect(find.text("You haven't placed any orders yet"), findsNothing);
+
+    await choose(tester, 'All');
+    await tester.pumpAndSettle();
+    expect(find.text('Item a'), findsOneWidget);
+  });
+
+  testWidgets('choosing the chip that is already selected reads nothing again', (tester) async {
+    serve([_summary('a')]);
+    await pump(tester);
+
+    await choose(tester, 'All');
+    await tester.pumpAndSettle();
+
+    verify(() => repository.orders(page: 0)).called(1);
+  });
+
+  testWidgets('a failed chip shows the error with retry for that chip', (tester) async {
+    serve([_summary('a')]);
+    var calls = 0;
+    when(() => repository.orders(filter: OrderHistoryFilter.cancelled, page: 0))
+        .thenAnswer((_) async {
+      if (calls++ == 0) throw const ApiError(type: ApiErrorType.network, message: 'offline');
+      return OrderSummaryPage(
+          orders: [_summary('x', status: BuyerOrderStatus.cancelled)], page: 0, hasMore: false);
+    });
+    await pump(tester);
+
+    await choose(tester, 'Cancelled');
+    await tester.pumpAndSettle();
+    expect(find.text('Unable to load orders. Refresh'), findsOneWidget);
+    expect(find.text('Item a'), findsNothing);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Item x'), findsOneWidget);
+  });
+
+  testWidgets('Sold Orders shows the buyer, no card buttons and its own empty text',
+      (tester) async {
+    when(() => repository.orders(role: OrderListRole.seller, page: 0)).thenAnswer((_) async =>
+        OrderSummaryPage(orders: [_summary('s1', actions: const [])], page: 0, hasMore: false));
+    when(() => repository.orders(
+            role: OrderListRole.seller, filter: OrderHistoryFilter.returned, page: 0))
+        .thenAnswer((_) async => const OrderSummaryPage(orders: [], page: 0, hasMore: false));
+    await pump(tester, role: OrderListRole.seller);
+
+    expect(find.text('Sold Orders'), findsOneWidget);
+    expect(find.text('Bought by Ravi'), findsOneWidget);
+    expect(find.text('Sold by Ravi'), findsNothing);
+    expect(find.text('Track order'), findsNothing);
+    expect(find.text('My Orders'), findsNothing);
+
+    await choose(tester, 'Returned');
+    await tester.pumpAndSettle();
+    expect(find.text('No returned orders'), findsOneWidget);
+  });
+
+  testWidgets('Sold Orders says when nothing was sold yet', (tester) async {
+    when(() => repository.orders(role: OrderListRole.seller, page: 0))
+        .thenAnswer((_) async => const OrderSummaryPage(orders: [], page: 0, hasMore: false));
+    await pump(tester, role: OrderListRole.seller);
+
+    expect(find.text("You haven't sold anything yet"), findsOneWidget);
+  });
+
+  testWidgets('in Hindi at 200% text on a 320 px phone the chips and cards do not overflow',
+      (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    serve([_summary('a'), _summary('b', status: BuyerOrderStatus.delivered)]);
+    when(() => repository.orders(filter: OrderHistoryFilter.returned, page: 0))
+        .thenAnswer((_) async => const OrderSummaryPage(orders: [], page: 0, hasMore: false));
+    await pump(tester, locale: const Locale('hi'), size: const Size(960, 1920));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('सभी'), findsOneWidget);
+    await choose(tester, 'वापस किए गए');
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('says when there are no orders yet', (tester) async {
     serve(const []);
     await pump(tester);
@@ -156,7 +279,7 @@ void main() {
     });
     await pump(tester);
 
-    expect(find.text('Could not load your orders'), findsOneWidget);
+    expect(find.text('Unable to load orders. Refresh'), findsOneWidget);
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
 
@@ -170,7 +293,8 @@ void main() {
         (_) async => OrderSummaryPage(orders: [_summary('last')], page: 1, hasMore: false));
     await pump(tester);
 
-    await tester.scrollUntilVisible(find.text('Item last'), 400);
+    await tester.scrollUntilVisible(find.text('Item last'), 400,
+        scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)));
 
     verify(() => repository.orders(page: 1)).called(1);
   });

@@ -1,10 +1,13 @@
 import '../entities/order_detail.dart';
 
-/// The buyer's My Orders and the order details for its buyer or seller (US-023).
+/// The order history lists and the order details for its buyer or seller (US-023, US-070).
 abstract class OrderDetailRepository {
-  static const int pageSize = 20;
-
   Future<OrderDetail> detail(String orderId);
 
-  Future<OrderSummaryPage> orders({int page = 0, int size = pageSize});
+  /// One page of the caller's [role] orders; the page size is the server's setting.
+  Future<OrderSummaryPage> orders({
+    OrderListRole role = OrderListRole.buyer,
+    OrderHistoryFilter filter = OrderHistoryFilter.all,
+    int page = 0,
+  });
 }
