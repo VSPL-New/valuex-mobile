@@ -5733,18 +5733,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trackingRescheduleDelivery => 'डिलीवरी का समय बदलें';
+
   @override
   String get rescheduleTitle => 'डिलीवरी का समय बदलें';
+
   @override
   String get rescheduleReasonUnavailable => 'कूरियर आपसे संपर्क नहीं कर सका';
+
   @override
   String get rescheduleReasonAddress => 'कूरियर को आपका पता नहीं मिला';
+
   @override
   String get rescheduleReasonRefused => 'डिलीवरी लेने से मना किया गया';
+
   @override
   String get rescheduleReasonOther => 'डिलीवरी का प्रयास विफल रहा';
+
   @override
   String get rescheduleFinalAttempt => 'यह डिलीवरी का आपका आखिरी प्रयास है';
+
   @override
   String rescheduleRespondBy(String time) {
     return '$time तक नई तारीख चुनें, नहीं तो कूरियर अगले कार्य-दिवस फिर कोशिश करेगा';
@@ -5752,27 +5759,38 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rescheduleSelectDate => 'तारीख चुनें';
+
   @override
   String get rescheduleSelectSlot => 'पसंदीदा समय';
+
   @override
   String get rescheduleSlotHint => 'कूरियर इसी समय आने की कोशिश करेगा';
+
   @override
   String get rescheduleAddressTitle => 'डिलीवरी का पता';
+
   @override
   String get rescheduleAddressLocked =>
       'शहर और पिनकोड यहाँ नहीं बदले जा सकते। कहीं और डिलीवरी के लिए सहायता से संपर्क करें';
+
   @override
   String get rescheduleLine2 => 'फ़्लैट, मंज़िल या इमारत (वैकल्पिक)';
+
   @override
   String get rescheduleLandmark => 'लैंडमार्क (वैकल्पिक)';
+
   @override
   String get reschedulePhone => 'कूरियर के लिए फ़ोन (वैकल्पिक)';
+
   @override
   String get reschedulePhoneInvalid => '10 अंकों का मोबाइल नंबर डालें';
+
   @override
   String get rescheduleConfirm => 'नई तारीख की पुष्टि करें';
+
   @override
   String get rescheduleDoneTitle => 'डिलीवरी का समय बदल गया';
+
   @override
   String rescheduleDoneEta(String date) {
     return '$date को पहुँचने की उम्मीद';
@@ -5780,20 +5798,28 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rescheduleTrackOrder => 'ऑर्डर ट्रैक करें';
+
   @override
   String get rescheduleClosed => 'चुनने का समय निकल गया। कूरियर अपने आप फिर कोशिश करेगा';
+
   @override
   String get rescheduleMaxAttempts => 'सामान विक्रेता को लौटा दिया गया। रिफंड शुरू हो गया है';
+
   @override
   String get rescheduleNotFound => 'यह ऑर्डर नहीं मिला';
+
   @override
   String get rescheduleLoadFailed => 'डिलीवरी के विकल्प लोड नहीं हो सके। फिर से कोशिश करें';
+
   @override
   String get rescheduleErrorInvalidTime => 'चुना गया समय उपलब्ध नहीं है';
+
   @override
   String get rescheduleErrorUnavailable => 'कूरियर से संपर्क नहीं हो सका। फिर से कोशिश करें';
+
   @override
   String get notifDeliveryFailedTitle => 'डिलीवरी का प्रयास विफल रहा';
+
   @override
   String notifDeliveryFailedBody(String time) {
     return 'डिलीवरी का प्रयास विफल रहा। $time तक नया समय चुनें';
@@ -5801,19 +5827,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifDeliveryReturningTitle => 'सामान विक्रेता को लौटा दिया गया';
+
   @override
   String get notifDeliveryReturningBody => 'सामान विक्रेता को लौटा दिया गया। रिफंड शुरू हो गया है';
+
   @override
   String get notifDeliveryReturningSellerTitle => 'आपका सामान वापस आ रहा है';
+
   @override
   String get notifDeliveryReturningSellerBody =>
       'कूरियर सामान डिलीवर नहीं कर सका और उसे आपको लौटा रहा है';
+
   @override
   String get notifReturnDeliveredTitle => 'आपका सामान आपके पास वापस आ गया है';
+
   @override
   String get notifReturnDeliveredBody => 'कूरियर ने आपका सामान लौटा दिया है';
+
   @override
   String get notifRefundInitiatedTitle => 'रिफंड शुरू हो गया';
+
   @override
   String notifRefundInitiatedBody(String amount) {
     return '₹$amount का रिफंड शुरू हो गया है। 5 से 7 कार्य-दिवसों में मिलने की उम्मीद करें';
