@@ -143,7 +143,7 @@ void main() {
     final progress = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
     expect(progress.value, closeTo(1 / 3, 0.001));
     expect(tester.getSemantics(find.byType(LinearProgressIndicator)),
-        containsSemantics(label: 'Attempt 1 of 3'));
+        isSemantics(label: 'Attempt 1 of 3'));
     semantics.dispose();
     expect(find.textContaining('Choose a new date by 2 Dec, 4:30 PM'), findsOneWidget);
     expect(find.text('This is your last delivery attempt'), findsNothing);
