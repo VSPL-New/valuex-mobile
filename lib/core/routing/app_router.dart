@@ -53,6 +53,7 @@ import '../../features/order/presentation/pickup/schedule_pickup_screen.dart';
 import '../../features/order/presentation/details/order_details_screen.dart';
 import '../../features/order/presentation/my_orders/my_orders_screen.dart';
 import '../../features/order/presentation/receipt/receipt_screen.dart';
+import '../../features/order/presentation/reschedule/reschedule_delivery_screen.dart';
 import '../../features/order/presentation/tracking/tracking_screen.dart';
 import '../../features/order/presentation/seller_incoming_orders_screen.dart';
 import '../../features/saved_listings/presentation/saved_items_screen.dart';
@@ -199,6 +200,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.orderReceiptPattern,
         name: 'orderReceipt',
         builder: (context, state) => ReceiptScreen(orderId: state.pathParameters['orderId']!),
+      ),
+      GoRoute(
+        path: RouteNames.orderRescheduleDeliveryPattern,
+        name: 'orderRescheduleDelivery',
+        builder: (context, state) =>
+            RescheduleDeliveryScreen(orderId: state.pathParameters['orderId']!),
       ),
       GoRoute(
         path: RouteNames.sellerOrderPackingPattern,

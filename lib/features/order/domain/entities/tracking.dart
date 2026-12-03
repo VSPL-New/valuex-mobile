@@ -52,6 +52,9 @@ abstract final class TrackingCodes {
 
   /// The buyer may check and confirm the delivered item (US-030).
   static const String confirmReceipt = 'CONFIRM_RECEIPT';
+
+  /// The buyer may choose a new date for the failed delivery (US-032).
+  static const String rescheduleDelivery = 'RESCHEDULE_DELIVERY';
 }
 
 class TrackingCheckpoint {
@@ -110,6 +113,9 @@ class OrderTracking {
 
   /// Only the buyer, after delivery and before confirmation, gets Confirm Delivery (US-030).
   bool get canConfirmReceipt => actions.contains(TrackingCodes.confirmReceipt);
+
+  /// Only the buyer, while a failed delivery can still be rescheduled, gets Reschedule (US-032).
+  bool get canRescheduleDelivery => actions.contains(TrackingCodes.rescheduleDelivery);
 
   /// A delivery attempt failed, so the attempt count is shown.
   bool get showAttempts => attempts > 0;

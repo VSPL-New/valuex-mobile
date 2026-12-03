@@ -10034,6 +10034,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{courier} · AWB {awb}'**
   String orderCourierLine(String courier, String awb);
+
+  /// No description provided for @trackingRescheduleDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule delivery'**
+  String get trackingRescheduleDelivery;
+
+  /// No description provided for @rescheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule delivery'**
+  String get rescheduleTitle;
+
+  /// No description provided for @rescheduleReasonUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier couldn\'t reach you'**
+  String get rescheduleReasonUnavailable;
+
+  /// No description provided for @rescheduleReasonAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier couldn\'t find your address'**
+  String get rescheduleReasonAddress;
+
+  /// No description provided for @rescheduleReasonRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery was refused'**
+  String get rescheduleReasonRefused;
+
+  /// No description provided for @rescheduleReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery attempt failed'**
+  String get rescheduleReasonOther;
+
+  /// No description provided for @rescheduleFinalAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your last delivery attempt'**
+  String get rescheduleFinalAttempt;
+
+  /// No description provided for @rescheduleRespondBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new date by {time}, or the courier will try again the next working day'**
+  String rescheduleRespondBy(String time);
+
+  /// No description provided for @rescheduleSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get rescheduleSelectDate;
+
+  /// No description provided for @rescheduleSelectSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred time'**
+  String get rescheduleSelectSlot;
+
+  /// No description provided for @rescheduleSlotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier will try to come at this time'**
+  String get rescheduleSlotHint;
+
+  /// No description provided for @rescheduleAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get rescheduleAddressTitle;
+
+  /// No description provided for @rescheduleAddressLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'City and pincode can\'t be changed here. Contact support to deliver elsewhere'**
+  String get rescheduleAddressLocked;
+
+  /// No description provided for @rescheduleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat, floor or building (optional)'**
+  String get rescheduleLine2;
+
+  /// No description provided for @rescheduleLandmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark (optional)'**
+  String get rescheduleLandmark;
+
+  /// No description provided for @reschedulePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone for the courier (optional)'**
+  String get reschedulePhone;
+
+  /// No description provided for @reschedulePhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number'**
+  String get reschedulePhoneInvalid;
+
+  /// No description provided for @rescheduleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new date'**
+  String get rescheduleConfirm;
+
+  /// No description provided for @rescheduleDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery rescheduled'**
+  String get rescheduleDoneTitle;
+
+  /// No description provided for @rescheduleDoneEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected on {date}'**
+  String rescheduleDoneEta(String date);
+
+  /// No description provided for @rescheduleTrackOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get rescheduleTrackOrder;
+
+  /// No description provided for @rescheduleClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The time to choose has passed. The courier will try again automatically'**
+  String get rescheduleClosed;
+
+  /// No description provided for @rescheduleMaxAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Item returned to seller. Refund initiated'**
+  String get rescheduleMaxAttempts;
+
+  /// No description provided for @rescheduleNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found'**
+  String get rescheduleNotFound;
+
+  /// No description provided for @rescheduleLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the delivery options. Try again'**
+  String get rescheduleLoadFailed;
+
+  /// No description provided for @rescheduleErrorInvalidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected time unavailable'**
+  String get rescheduleErrorInvalidTime;
+
+  /// No description provided for @rescheduleErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the courier. Try again'**
+  String get rescheduleErrorUnavailable;
+
+  /// No description provided for @notifDeliveryFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery attempt failed'**
+  String get notifDeliveryFailedTitle;
+
+  /// No description provided for @notifDeliveryFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery attempt failed. Reschedule by {time}'**
+  String notifDeliveryFailedBody(String time);
+
+  /// No description provided for @notifDeliveryReturningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item returned to seller'**
+  String get notifDeliveryReturningTitle;
+
+  /// No description provided for @notifDeliveryReturningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Item returned to seller. Refund initiated'**
+  String get notifDeliveryReturningBody;
+
+  /// No description provided for @notifDeliveryReturningSellerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is coming back'**
+  String get notifDeliveryReturningSellerTitle;
+
+  /// No description provided for @notifDeliveryReturningSellerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier could not deliver the item and is returning it to you'**
+  String get notifDeliveryReturningSellerBody;
+
+  /// No description provided for @notifReturnDeliveredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is back with you'**
+  String get notifReturnDeliveredTitle;
+
+  /// No description provided for @notifReturnDeliveredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The courier has returned your item'**
+  String get notifReturnDeliveredBody;
+
+  /// No description provided for @notifRefundInitiatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund initiated'**
+  String get notifRefundInitiatedTitle;
+
+  /// No description provided for @notifRefundInitiatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund of ₹{amount} initiated. Expect it in 5 to 7 business days'**
+  String notifRefundInitiatedBody(String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

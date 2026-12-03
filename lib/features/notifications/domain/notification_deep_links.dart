@@ -63,6 +63,15 @@ NotificationTarget? notificationTargetFor(String? deepLink) {
     // The item was delivered (US-030): opens Confirm Delivery for that order.
     return NotificationTarget(RouteNames.orderReceipt(receipt.group(1)!));
   }
+  final reschedule = RegExp(
+    '^${RouteNames.ordersBase}/([^/]+)/reschedule-delivery\$',
+  ).firstMatch(path);
+  if (reschedule != null) {
+    // A delivery attempt failed (US-032): opens Reschedule Delivery for that order.
+    return NotificationTarget(
+      RouteNames.orderRescheduleDelivery(reschedule.group(1)!),
+    );
+  }
   final order = RegExp('^${RouteNames.ordersBase}/([^/]+)\$').firstMatch(path);
   if (order != null) {
     // The order was placed, awaits pickup, was cancelled or returned (US-023): its details.

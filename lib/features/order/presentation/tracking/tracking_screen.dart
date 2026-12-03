@@ -102,6 +102,19 @@ class TrackingScreen extends ConsumerWidget {
         Text(l10n.trackingEmpty, style: AppTextStyles.hint)
       else
         TrackingTimeline(checkpoints: tracking.checkpoints),
+      if (tracking.canRescheduleDelivery) ...[
+        const SizedBox(height: AppSpacing.md),
+        FilledButton.icon(
+          key: const ValueKey('tracking-reschedule-delivery'),
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.brandPrimary,
+            minimumSize: const Size.fromHeight(48),
+          ),
+          icon: const Icon(Icons.event_repeat),
+          label: Text(l10n.trackingRescheduleDelivery),
+          onPressed: () => context.push(RouteNames.orderRescheduleDelivery(tracking.orderId)),
+        ),
+      ],
       if (tracking.canConfirmReceipt) ...[
         const SizedBox(height: AppSpacing.md),
         FilledButton.icon(

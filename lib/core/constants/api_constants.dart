@@ -65,6 +65,9 @@ class ApiConstants {
   // Shipment tracking for the buyer and the seller (US-029)
   static String orderTracking(String orderId) => '/orders/$orderId/tracking';
 
+  // The buyer's new date after a failed delivery attempt (US-032)
+  static String orderDeliveryReschedule(String orderId) => '/orders/$orderId/delivery-reschedule';
+
   // The buyer's receipt photos after delivery (US-030)
   static String orderReceipt(String orderId) => '/orders/$orderId/receipt';
   static String orderReceiptProofs(String orderId) => '/orders/$orderId/receipt/proofs';

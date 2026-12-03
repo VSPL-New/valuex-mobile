@@ -103,6 +103,10 @@ void main() {
           builder: (context, state) => Text('receipt ${state.pathParameters['orderId']}'),
         ),
         GoRoute(
+          path: RouteNames.orderRescheduleDeliveryPattern,
+          builder: (context, state) => Text('reschedule ${state.pathParameters['orderId']}'),
+        ),
+        GoRoute(
           path: RouteNames.orderTrackingPattern,
           builder: (context, state) => TrackingScreen(orderId: state.pathParameters['orderId']!),
         ),
@@ -305,6 +309,28 @@ void main() {
     await pump(tester, [_tracking()]);
 
     expect(find.byKey(const ValueKey('tracking-confirm-delivery')), findsNothing);
+  });
+
+  testWidgets('offers Reschedule after a failed delivery and opens Reschedule Delivery',
+      (tester) async {
+    await pump(tester, [
+      _tracking(attempts: 1, actions: const [TrackingCodes.rescheduleDelivery]),
+    ]);
+    final button = find.byKey(const ValueKey('tracking-reschedule-delivery'));
+    await tester.scrollUntilVisible(button, 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Reschedule delivery'), findsOneWidget);
+
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.text('reschedule o1'), findsOneWidget);
+  });
+
+  testWidgets('shows no Reschedule without the action (the seller, or the window has closed)',
+      (tester) async {
+    await pump(tester, [_tracking(attempts: 1)]);
+
+    expect(find.byKey(const ValueKey('tracking-reschedule-delivery')), findsNothing);
   });
 
   testWidgets('back returns to where the screen was opened from', (tester) async {

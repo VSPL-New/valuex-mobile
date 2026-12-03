@@ -72,6 +72,12 @@ class RouteNames {
   static String orderReceipt(String orderId) => '$ordersBase/$orderId/receipt';
   static const String orderReceiptPattern = '$ordersBase/:orderId/receipt';
 
+  /// Reschedule Delivery (US-032): a new date after a failed delivery attempt, opened from the
+  /// failed-delivery notification and from tracking.
+  static String orderRescheduleDelivery(String orderId) =>
+      '$ordersBase/$orderId/reschedule-delivery';
+  static const String orderRescheduleDeliveryPattern = '$ordersBase/:orderId/reschedule-delivery';
+
   /// The buyer's cart (US-019).
   static const String cart = '/cart';
 
