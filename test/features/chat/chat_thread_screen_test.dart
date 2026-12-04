@@ -21,6 +21,9 @@ import 'package:valuex_mobile/features/communication_safety/data/communication_s
 import 'package:valuex_mobile/features/communication_safety/domain/communication_safety.dart';
 import 'package:valuex_mobile/features/listing/data/photo_source.dart';
 import 'package:valuex_mobile/features/listing/domain/listing_photo.dart';
+import 'package:valuex_mobile/features/listing_view/data/listing_view_repository.dart';
+import 'package:valuex_mobile/features/listing_view/domain/public_listing.dart';
+import 'package:valuex_mobile/features/negotiation/data/negotiation_repository.dart';
 
 import '../../helpers/accessibility.dart';
 import '../../helpers/fonts.dart';
@@ -28,6 +31,7 @@ import '../../core/realtime/realtime_fakes.dart';
 import '../calls/call_fixtures.dart';
 import '../cart/cart_fixtures.dart';
 import '../communication_safety/communication_safety_fixtures.dart';
+import '../negotiation/negotiation_fixtures.dart';
 import 'chat_fixtures.dart';
 import 'chat_test_app.dart';
 
@@ -95,6 +99,7 @@ void main() {
     Map<String, Object> prefs = const {'chat_safety_banner_dismissed': true},
     Locale locale = const Locale('en'),
     FakeRealtimeClient? realtime,
+    ListingViewRepository? listings,
   }) =>
       pumpChatApp(
         tester,
@@ -106,6 +111,7 @@ void main() {
         preferences: prefs,
         locale: locale,
         realtime: realtime,
+        listings: listings,
       );
 
   testWidgets('shows the header, the listing card and the messages with times and status',
@@ -238,6 +244,133 @@ void main() {
       await pump(tester);
 
       expect(find.text('Add to cart'), findsNothing);
+    });
+  });
+
+  group('Make an offer in the conversation (US-017)', () {
+    late MockListingViewRepository listings;
+    late MockNegotiationRepository negotiations;
+
+    PublicListing listing({bool offer = true, String? negotiationId, num? price = 52000}) =>
+        PublicListing.fromJson({
+          'listingId': 'l1',
+          'title': 'iPhone 15 Pro Max',
+          'price': price,
+          'seller': {'sellerId': 's1', 'displayName': 'Rajesh Kumar'},
+          'capabilities': {
+            'chat': {'available': true},
+            'offer': {'available': offer, 'reason': offer ? null : 'NOT_NEGOTIABLE'},
+          },
+          'contact': {'negotiationId': negotiationId},
+        });
+
+    setUp(() {
+      listings = MockListingViewRepository();
+      negotiations = MockNegotiationRepository();
+    });
+
+    List<Override> overrides() => [negotiationRepositoryProvider.overrideWithValue(negotiations)];
+
+    testWidgets(
+        'the buyer makes an offer from the chat, the thread is read again and View offer replaces the button',
+        (tester) async {
+      var reads = 0;
+      when(() => listings.view('l1'))
+          .thenAnswer((_) async => listing(negotiationId: reads++ == 0 ? null : 'n9'));
+      when(() => negotiations.makeOffer('l1',
+              amount: any(named: 'amount'),
+              clientRequestId: any(named: 'clientRequestId'),
+              confirmLowOffer: any(named: 'confirmLowOffer')))
+          .thenAnswer((_) async => MadeOffer(negotiation: negotiation(id: 'n9'), created: true));
+      when(() => repo.messages('t1', afterSeq: 4)).thenAnswer((_) async => page(const []));
+      await pump(tester, extra: overrides(), listings: listings);
+
+      expect(find.text('Make an Offer'), findsOneWidget);
+      await tester.tap(find.text('Make an Offer'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '48000');
+      await tester.tap(find.text('Send offer'));
+      await tester.pumpAndSettle();
+
+      verify(() => negotiations.makeOffer('l1',
+          amount: '48000',
+          clientRequestId: any(named: 'clientRequestId'),
+          confirmLowOffer: false)).called(1);
+      verify(() => repo.messages('t1', afterSeq: 4)).called(1);
+      expect(find.text('View offer'), findsOneWidget);
+      expect(find.text('Make an Offer'), findsNothing);
+    });
+
+    testWidgets('closing the sheet without an offer changes nothing', (tester) async {
+      when(() => listings.view('l1')).thenAnswer((_) async => listing());
+      await pump(tester, extra: overrides(), listings: listings);
+
+      await tester.tap(find.text('Make an Offer'));
+      await tester.pumpAndSettle();
+      await tester.tapAt(const Offset(20, 20));
+      await tester.pumpAndSettle();
+
+      verifyNever(() => negotiations.makeOffer(any(),
+          amount: any(named: 'amount'),
+          clientRequestId: any(named: 'clientRequestId'),
+          confirmLowOffer: any(named: 'confirmLowOffer')));
+      expect(find.text('Make an Offer'), findsOneWidget);
+    });
+
+    testWidgets('a buyer with an open negotiation sees View offer and goes to it', (tester) async {
+      when(() => listings.view('l1')).thenAnswer((_) async => listing(negotiationId: 'n1'));
+      await pump(tester, extra: overrides(), listings: listings);
+
+      expect(find.text('Make an Offer'), findsNothing);
+      await tester.tap(find.text('View offer'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('negotiation n1'), findsOneWidget);
+    });
+
+    testWidgets('the button is read again when the negotiation on the listing changes',
+        (tester) async {
+      final realtime = FakeRealtimeClient();
+      var reads = 0;
+      when(() => listings.view('l1'))
+          .thenAnswer((_) async => listing(negotiationId: reads++ == 0 ? null : 'n1'));
+      await pump(tester, extra: overrides(), listings: listings, realtime: realtime);
+      expect(find.text('Make an Offer'), findsOneWidget);
+
+      realtime.emit('negotiation.updated', {'negotiationId': 'n1', 'listingId': 'l1'});
+      await tester.pumpAndSettle();
+
+      expect(find.text('View offer'), findsOneWidget);
+    });
+
+    testWidgets(
+        'nothing is offered when offers are not possible, the price is unknown, or the viewer is the seller',
+        (tester) async {
+      when(() => listings.view('l1')).thenAnswer((_) async => listing(offer: false));
+      await pump(tester, extra: overrides(), listings: listings);
+      expect(find.text('Make an Offer'), findsNothing);
+      expect(find.text('View offer'), findsNothing);
+
+      when(() => listings.view('l1')).thenAnswer((_) async => listing(price: null));
+      await pump(tester, extra: overrides(), listings: listings);
+      expect(find.text('Make an Offer'), findsNothing);
+
+      when(() => listings.view('l1')).thenAnswer((_) async => listing());
+      stub(thread0: thread(role: 'SELLER', lastSeq: 4, myReadSeq: 4));
+      await pump(tester, extra: overrides(), listings: listings);
+      expect(find.text('Make an Offer'), findsNothing);
+      verifyNever(() => negotiations.makeOffer(any(),
+          amount: any(named: 'amount'),
+          clientRequestId: any(named: 'clientRequestId'),
+          confirmLowOffer: any(named: 'confirmLowOffer')));
+    });
+
+    testWidgets('a read-only thread has no offer button', (tester) async {
+      when(() => listings.view('l1')).thenAnswer((_) async => listing());
+      stub(thread0: thread(canSend: false, readOnlyReason: 'BLOCKED', lastSeq: 4, myReadSeq: 4));
+      await pump(tester, extra: overrides(), listings: listings);
+
+      expect(find.text('Make an Offer'), findsNothing);
     });
   });
   testWidgets('the safety banner shows once and stays dismissed', (tester) async {
@@ -664,6 +797,33 @@ void main() {
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     await expectLater(tester, meetsGuideline(textContrast));
+    handle.dispose();
+  });
+
+  testWidgets('the offer button fits 320 px at 200 percent text in English and Hindi',
+      (tester) async {
+    final handle = tester.ensureSemantics();
+    final listings = MockListingViewRepository();
+    final listing = PublicListing.fromJson({
+      'listingId': 'l1',
+      'title': 'iPhone 15 Pro Max',
+      'price': 52000,
+      'seller': {'sellerId': 's1', 'displayName': 'Rajesh Kumar'},
+      'capabilities': {
+        'chat': {'available': true},
+        'offer': {'available': true},
+      },
+    });
+    when(() => listings.view('l1')).thenAnswer((_) async => listing);
+    for (final locale in const [Locale('en'), Locale('hi')]) {
+      await pump(tester,
+          textScale: 2, size: const Size(320, 640), locale: locale, listings: listings);
+
+      expect(find.byIcon(Icons.local_offer_outlined), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    }
     handle.dispose();
   });
 

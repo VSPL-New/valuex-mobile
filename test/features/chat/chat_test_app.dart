@@ -8,6 +8,7 @@ import 'package:valuex_mobile/core/realtime/realtime_providers.dart';
 import 'package:valuex_mobile/core/theme/app_theme.dart';
 import 'package:valuex_mobile/features/chat/data/chat_repository.dart';
 import 'package:valuex_mobile/features/chat/presentation/providers/chat_polling.dart';
+import 'package:valuex_mobile/features/listing_view/data/listing_view_repository.dart';
 import 'package:valuex_mobile/l10n/app_localizations.dart';
 
 import '../../core/realtime/realtime_fakes.dart';
@@ -25,6 +26,7 @@ Future<void> pumpChatApp(
   Size size = const Size(390, 844),
   Map<String, Object> preferences = const {},
   FakeRealtimeClient? realtime,
+  ListingViewRepository? listings,
 }) async {
   SharedPreferences.setMockInitialValues(preferences);
   tester.view.physicalSize = size * 2;
@@ -49,6 +51,11 @@ Future<void> pumpChatApp(
         path: '/call/:callId',
         builder: (context, state) => Scaffold(body: Text('call ${state.pathParameters['callId']}')),
       ),
+      GoRoute(
+        path: '/negotiations/:negotiationId',
+        builder: (context, state) =>
+            Scaffold(body: Text('negotiation ${state.pathParameters['negotiationId']}')),
+      ),
       GoRoute(path: '/chats', builder: (context, state) => const Scaffold(body: Text('chats tab'))),
       GoRoute(path: '/home', builder: (context, state) => const Scaffold(body: Text('home tab'))),
     ],
@@ -59,6 +66,8 @@ Future<void> pumpChatApp(
         chatRepositoryProvider.overrideWithValue(repo),
         chatPollIntervalProvider.overrideWithValue(null),
         realtimeClientProvider.overrideWithValue(realtime ?? FakeRealtimeClient()),
+        // A listing nobody stubbed cannot be read, so the offer bar stays out of the way.
+        listingViewRepositoryProvider.overrideWithValue(listings ?? MockListingViewRepository()),
         ...overrides,
       ],
       child: MaterialApp.router(

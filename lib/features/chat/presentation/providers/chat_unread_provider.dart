@@ -26,9 +26,12 @@ final chatUnreadCountProvider = FutureProvider.autoDispose<int>(
     final events = ref.watch(chatEventsProvider).listen((event) {
       if (changes.contains(event.type)) refreshSoon();
     });
+    // An offer card counts as an unread item of its thread.
+    final negotiations = ref.watch(negotiationEventsProvider).listen((_) => refreshSoon());
     ref.listen<int>(realtimeResyncProvider, (previous, next) => refreshSoon());
     ref.onDispose(() {
       events.cancel();
+      negotiations.cancel();
       debounce?.cancel();
     });
     return ref.watch(chatRepositoryProvider).unreadCount();
