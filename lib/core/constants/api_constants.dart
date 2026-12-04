@@ -162,6 +162,12 @@ class ApiConstants {
   static const String offersReceived = '/offers/received';
   static const String offersReceivedSummary = '/offers/received/summary';
 
+  // Photo search (US-039 to US-041)
+  static const String photoSearch = '/search/photo';
+  static const String photoSearchQuota = '/search/photo/quota';
+  static String photoSearchResults(String searchId) => '/search/photo/$searchId';
+  static String photoSearchChips(String searchId) => '/search/photo/$searchId/chips';
+
   // Realtime (US-130)
   static const String realtimeTickets = '/realtime/tickets';
   static const String devicePushToken = '/devices/push-token';
@@ -178,6 +184,9 @@ class ApiConstants {
 
   static const Duration connectTimeout = Duration(seconds: 30);
   static const Duration receiveTimeout = Duration(seconds: 30);
+
+  /// The server allows about 10 seconds for reading a search photo, plus the upload (US-039).
+  static const Duration photoSearchTimeout = Duration(seconds: 45);
 
   /// Allow the server's 45-second AI gateway limit plus transport overhead.
   static const Duration aiSuggestionTimeout = Duration(seconds: 50);

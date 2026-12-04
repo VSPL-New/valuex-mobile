@@ -27,6 +27,8 @@ void main() {
     RouteNames.categories: AccountStatus.active,
     RouteNames.search: AccountStatus.active,
     RouteNames.searchCategories: AccountStatus.active,
+    RouteNames.photoSearch: AccountStatus.active,
+    RouteNames.premiumPlans: AccountStatus.active,
     RouteNames.language: AccountStatus.active,
     RouteNames.sellerOrders: AccountStatus.active,
     RouteNames.sellerOrderPacking('mock-1000'): AccountStatus.active,

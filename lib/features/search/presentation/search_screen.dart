@@ -35,8 +35,12 @@ class SearchScreen extends ConsumerStatefulWidget {
   final CategoryNode? browseParent;
   final bool browseRealEstate;
 
+  /// Puts the cursor in the search field as the screen opens ("Search with words").
+  final bool autofocus;
+
   const SearchScreen({
     super.key,
+    this.autofocus = false,
     this.initial = const SearchCriteria(),
     this.browseParent,
     this.browseRealEstate = false,
@@ -287,6 +291,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       child: TextField(
         controller: _text,
         focusNode: _focus,
+        autofocus: widget.autofocus && signedIn,
         maxLength: SearchCriteria.maxQueryLength,
         textInputAction: TextInputAction.search,
         style: AppTextStyles.input,
@@ -317,6 +322,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     },
                     icon: const Icon(Icons.close_rounded),
                   ),
+                IconButton(
+                  tooltip: l10n.homePhotoSearchLabel,
+                  constraints: const BoxConstraints(
+                    minWidth: AppSizes.minTouchTarget,
+                    minHeight: AppSizes.minTouchTarget,
+                  ),
+                  onPressed: () => context.push(RouteNames.photoSearch),
+                  icon: const Icon(Icons.photo_camera_outlined),
+                ),
                 VoiceSearchButton(onPressed: _startVoiceSearch),
               ],
             ),

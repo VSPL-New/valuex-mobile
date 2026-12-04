@@ -20,6 +20,7 @@ extension SearchListingCard on SearchListing {
         startingFrom: startingFrom,
         image: cardUrl ?? thumbnailUrl ?? '',
         saved: saved,
+        match: match,
       );
 }
 

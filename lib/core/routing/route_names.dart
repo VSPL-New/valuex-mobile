@@ -30,6 +30,12 @@ class RouteNames {
   static const String searchCategories = '/search/categories';
   static const String savedSearches = '/search/saved';
 
+  /// Search with a photo (US-039), from the camera on Home and Search.
+  static const String photoSearch = '/photo-search';
+
+  /// Where the photo search paywall leads until the plans screen is built (US-038).
+  static const String premiumPlans = '/premium-plans';
+
   /// One saved search's results: what the daily alert and a tap on a saved search open.
   static String savedSearch(String id) =>
       Uri(path: savedSearches, queryParameters: {'id': id}).toString();

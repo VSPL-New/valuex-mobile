@@ -23,6 +23,7 @@ class _FakeApi extends Fake implements ApiClient {
   Future<T> put<T>(
     String path, {
     Object? data,
+    Map<String, dynamic>? queryParameters,
     bool authenticated = true,
     T Function(Object? data)? parse,
   }) async {

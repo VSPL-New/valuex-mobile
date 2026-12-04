@@ -18,6 +18,8 @@ void main() {
     RouteNames.categories: ('All categories', AccountStatus.active),
     RouteNames.search: ('Search items', AccountStatus.active),
     RouteNames.searchCategories: ('Browse categories', AccountStatus.active),
+    RouteNames.photoSearch: ('AI Photo Search', AccountStatus.active),
+    RouteNames.premiumPlans: ('Premium plans', AccountStatus.active),
     RouteNames.language: ('Language', AccountStatus.active),
     RouteNames.signupProfile: ('Create your profile', AccountStatus.signupPending),
     RouteNames.signupAadhaar: ('Verify Aadhaar', AccountStatus.identityVerificationPending),

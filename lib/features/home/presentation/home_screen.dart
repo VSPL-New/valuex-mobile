@@ -91,7 +91,7 @@ class HomeScreen extends ConsumerWidget {
                 onCart: () => context.push(RouteNames.cart),
                 onNotifications: () => context.push(RouteNames.notifications),
                 onSearch: () => context.push(RouteNames.search),
-                onPhotoSearch: () => showComingSoon(context),
+                onPhotoSearch: () => context.push(RouteNames.photoSearch),
               ),
             ),
             SliverPadding(

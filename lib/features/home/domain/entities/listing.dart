@@ -1,4 +1,5 @@
 import '../../../../core/utils/formatters.dart';
+import '../../../search/domain/listing_match.dart';
 
 enum ListingCondition { newItem, likeNew, excellent, good, fair, poor }
 
@@ -43,6 +44,9 @@ class Listing {
   /// The buyer has saved this listing (US-073); the heart starts from it.
   final bool saved;
 
+  /// How well the listing fits a photo; only on photo search results (US-040).
+  final ListingMatch? match;
+
   const Listing({
     required this.id,
     required this.title,
@@ -56,6 +60,7 @@ class Listing {
     this.isFeatured = false,
     this.startingFrom = false,
     this.saved = false,
+    this.match,
   });
 
   String get locationLabel => Formatters.location(city: city, area: area);

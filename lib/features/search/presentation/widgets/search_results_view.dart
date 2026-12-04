@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../core/network/api_error_messages.dart';
-import '../../../../core/routing/route_names.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/spacing.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../home/presentation/widgets/listing_card.dart';
 import '../../domain/search_criteria.dart';
 import '../providers/search_results_controller.dart';
-import '../search_labels.dart';
+import 'listing_grid_sliver.dart';
 import 'search_skeleton.dart';
 
 /// The results of one search: skeletons while loading, cards two to a row with more pages on
@@ -99,43 +96,7 @@ class _SearchResultsViewState extends ConsumerState<SearchResultsView> {
             ),
           ),
         ),
-        SliverPadding(
-          padding: sidePadding,
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate(
-              childCount: (items.length + 1) ~/ 2,
-              (context, row) {
-                final first = items[row * 2];
-                final second = row * 2 + 1 < items.length ? items[row * 2 + 1] : null;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.md - 4),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: ListingCard(
-                            listing: first.toCardListing(),
-                            onTap: () => context.push(RouteNames.listingView(first.id)),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md - 4),
-                        Expanded(
-                          child: second == null
-                              ? const SizedBox.shrink()
-                              : ListingCard(
-                                  listing: second.toCardListing(),
-                                  onTap: () => context.push(RouteNames.listingView(second.id)),
-                                ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
+        ListingGridSliver(items: items),
         if (state.isLoadingMore)
           const SliverToBoxAdapter(
             child: Padding(

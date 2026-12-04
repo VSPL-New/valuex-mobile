@@ -10256,6 +10256,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refund of ₹{amount} initiated. Expect it in 5 to 7 business days'**
   String notifRefundInitiatedBody(String amount);
+
+  /// No description provided for @photoSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Photo Search'**
+  String get photoSearchTitle;
+
+  /// No description provided for @photoSearchPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get photoSearchPremium;
+
+  /// No description provided for @photoSearchFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Similar Items'**
+  String get photoSearchFindTitle;
+
+  /// No description provided for @photoSearchFindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take or choose a photo of an item and we will look for listings like it.'**
+  String get photoSearchFindBody;
+
+  /// No description provided for @photoSearchUseCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Camera'**
+  String get photoSearchUseCamera;
+
+  /// No description provided for @photoSearchChooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get photoSearchChooseGallery;
+
+  /// No description provided for @photoSearchBenefitRead.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads the item in your photo'**
+  String get photoSearchBenefitRead;
+
+  /// No description provided for @photoSearchBenefitRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by match score'**
+  String get photoSearchBenefitRank;
+
+  /// No description provided for @photoSearchBenefitPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo is not kept'**
+  String get photoSearchBenefitPrivate;
+
+  /// No description provided for @photoSearchRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No photo searches left today} =1{1 photo search left today} other{{count} photo searches left today}}'**
+  String photoSearchRemaining(int count);
+
+  /// No description provided for @photoSearchPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get photoSearchPreviewTitle;
+
+  /// No description provided for @photoSearchPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get photoSearchPreviewLabel;
+
+  /// No description provided for @photoSearchPreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the item is clear, well lit and fills the frame.'**
+  String get photoSearchPreviewHint;
+
+  /// No description provided for @photoSearchRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get photoSearchRetake;
+
+  /// No description provided for @photoSearchUsePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get photoSearchUsePhoto;
+
+  /// No description provided for @photoSearchUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo…'**
+  String get photoSearchUploading;
+
+  /// No description provided for @photoSearchAnalysing.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your photo…'**
+  String get photoSearchAnalysing;
+
+  /// No description provided for @photoSearchAnalysingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the item and matching it with listings. This usually takes a few seconds.'**
+  String get photoSearchAnalysingBody;
+
+  /// No description provided for @photoSearchCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get photoSearchCancel;
+
+  /// No description provided for @photoSearchResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Results'**
+  String get photoSearchResultsTitle;
+
+  /// No description provided for @photoSearchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Found 1 similar item} other{Found {count} similar items}}'**
+  String photoSearchFound(int count);
+
+  /// No description provided for @photoSearchChipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What we saw — tap to edit'**
+  String get photoSearchChipsTitle;
+
+  /// No description provided for @photoSearchChipUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ?'**
+  String photoSearchChipUnsure(String value);
+
+  /// No description provided for @photoSearchChipEditUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {value}, not sure. Edit'**
+  String photoSearchChipEditUnsure(String label, String value);
+
+  /// No description provided for @photoSearchChipEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {value}. Edit'**
+  String photoSearchChipEdit(String label, String value);
+
+  /// No description provided for @photoSearchChipRemoveNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {label} {value}'**
+  String photoSearchChipRemoveNamed(String label, String value);
+
+  /// No description provided for @photoSearchNewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'New photo search'**
+  String get photoSearchNewPhoto;
+
+  /// No description provided for @photoSearchUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating results'**
+  String get photoSearchUpdating;
+
+  /// No description provided for @photoSearchMultipleItems.
+  ///
+  /// In en, this message translates to:
+  /// **'We searched for the main item. Edit the chips to change it.'**
+  String get photoSearchMultipleItems;
+
+  /// No description provided for @photoSearchScreenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like a screenshot. A photo of the item may match better.'**
+  String get photoSearchScreenshot;
+
+  /// No description provided for @photoSearchChipsDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details did not fit the new category and were removed.'**
+  String get photoSearchChipsDropped;
+
+  /// No description provided for @photoSearchSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing similar items'**
+  String get photoSearchSimilar;
+
+  /// No description provided for @photoSearchLowConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Results have a low match. Refine your search'**
+  String get photoSearchLowConfidence;
+
+  /// No description provided for @photoSearchNoHighMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No close matches found. Showing similar categories'**
+  String get photoSearchNoHighMatches;
+
+  /// No description provided for @photoSearchMatchPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% match'**
+  String photoSearchMatchPercent(int percent);
+
+  /// No description provided for @photoSearchMatchSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} percent match'**
+  String photoSearchMatchSpoken(int percent);
+
+  /// No description provided for @photoSearchBestMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Best match'**
+  String get photoSearchBestMatch;
+
+  /// No description provided for @photoSearchPartialMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial match'**
+  String get photoSearchPartialMatch;
+
+  /// No description provided for @photoSearchCategorySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get photoSearchCategorySheetTitle;
+
+  /// No description provided for @photoSearchCategorySheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the right category and we\'ll search again. This does not use another photo search.'**
+  String get photoSearchCategorySheetBody;
+
+  /// No description provided for @photoSearchSure.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% sure'**
+  String photoSearchSure(int percent);
+
+  /// No description provided for @photoSearchOtherCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another category…'**
+  String get photoSearchOtherCategory;
+
+  /// No description provided for @photoSearchSearchAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get photoSearchSearchAgain;
+
+  /// No description provided for @photoSearchRemoveChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this chip'**
+  String get photoSearchRemoveChip;
+
+  /// No description provided for @photoSearchAttributeSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We read this as {value}. Pick another value if that looks wrong.'**
+  String photoSearchAttributeSheetBody(String value);
+
+  /// No description provided for @photoSearchNoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no other values to pick. You can remove this chip.'**
+  String get photoSearchNoOptions;
+
+  /// No description provided for @photoSearchOptionsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The values could not be loaded. Try again'**
+  String get photoSearchOptionsFailed;
+
+  /// No description provided for @photoSearchApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get photoSearchApply;
+
+  /// No description provided for @photoSearchEditRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'This change cannot be searched. Try another value'**
+  String get photoSearchEditRefused;
+
+  /// No description provided for @photoSearchNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No similar items found'**
+  String get photoSearchNoResultsTitle;
+
+  /// No description provided for @photoSearchNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No similar items found. Try different photo or browse manually'**
+  String get photoSearchNoResultsBody;
+
+  /// No description provided for @photoSearchPropertyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Property search is by text'**
+  String get photoSearchPropertyBody;
+
+  /// No description provided for @photoSearchTakeAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Take another photo'**
+  String get photoSearchTakeAnother;
+
+  /// No description provided for @photoSearchBrowseCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse categories'**
+  String get photoSearchBrowseCategories;
+
+  /// No description provided for @photoSearchWithWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Search with words'**
+  String get photoSearchWithWords;
+
+  /// No description provided for @photoSearchUnclearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image quality too low. Try a clearer photo'**
+  String get photoSearchUnclearTitle;
+
+  /// No description provided for @photoSearchTipLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Use good lighting'**
+  String get photoSearchTipLight;
+
+  /// No description provided for @photoSearchTipFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the whole item in the frame'**
+  String get photoSearchTipFrame;
+
+  /// No description provided for @photoSearchTipSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold steady and avoid blur'**
+  String get photoSearchTipSteady;
+
+  /// No description provided for @photoSearchNotCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not use a photo search'**
+  String get photoSearchNotCharged;
+
+  /// No description provided for @photoSearchRetakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake photo'**
+  String get photoSearchRetakePhoto;
+
+  /// No description provided for @photoSearchTooLargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image size must be under 10MB'**
+  String get photoSearchTooLargeTitle;
+
+  /// No description provided for @photoSearchTooLargeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a smaller photo, or take a new one with the camera.'**
+  String get photoSearchTooLargeBody;
+
+  /// No description provided for @photoSearchInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid photo'**
+  String get photoSearchInvalidTitle;
+
+  /// No description provided for @photoSearchChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get photoSearchChooseAnother;
+
+  /// No description provided for @photoSearchTakeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a new photo'**
+  String get photoSearchTakeNew;
+
+  /// No description provided for @photoSearchUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo search is temporarily unavailable. Try keyword search.'**
+  String get photoSearchUnavailableTitle;
+
+  /// No description provided for @photoSearchTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get photoSearchTryAgain;
+
+  /// No description provided for @photoSearchInappropriateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image violates content policy'**
+  String get photoSearchInappropriateTitle;
+
+  /// No description provided for @photoSearchInappropriateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please use a photo of the item you want to find.'**
+  String get photoSearchInappropriateBody;
+
+  /// No description provided for @photoSearchCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'This search counted toward today’s limit'**
+  String get photoSearchCharged;
+
+  /// No description provided for @photoSearchExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This search has expired. Take the photo again.'**
+  String get photoSearchExpiredTitle;
+
+  /// No description provided for @photoSearchInactiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot use photo search right now'**
+  String get photoSearchInactiveTitle;
+
+  /// No description provided for @photoSearchGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get photoSearchGoHome;
+
+  /// No description provided for @photoSearchCameraDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access'**
+  String get photoSearchCameraDeniedTitle;
+
+  /// No description provided for @photoSearchCameraDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'JustQlic needs your camera to take a photo of the item you want to find. You can also pick a photo from your gallery.'**
+  String get photoSearchCameraDeniedBody;
+
+  /// No description provided for @photoSearchGalleryDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo access'**
+  String get photoSearchGalleryDeniedTitle;
+
+  /// No description provided for @photoSearchGalleryDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'JustQlic needs access to your photos to search with one. You can also take a photo with the camera.'**
+  String get photoSearchGalleryDeniedBody;
+
+  /// No description provided for @photoSearchOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get photoSearchOpenSettings;
+
+  /// No description provided for @photoSearchPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo search is a premium feature'**
+  String get photoSearchPremiumTitle;
+
+  /// No description provided for @photoSearchPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium to use photo search'**
+  String get photoSearchPremiumBody;
+
+  /// No description provided for @photoSearchLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s photo searches'**
+  String get photoSearchLimitTitle;
+
+  /// No description provided for @photoSearchLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily photo search limit reached. Upgrade for more'**
+  String get photoSearchLimitBody;
+
+  /// No description provided for @photoSearchLimitReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Your searches reset at midnight IST'**
+  String get photoSearchLimitReset;
+
+  /// No description provided for @photoSearchSubscriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription has expired'**
+  String get photoSearchSubscriptionTitle;
+
+  /// No description provided for @photoSearchSubscriptionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription has expired. Renew to continue'**
+  String get photoSearchSubscriptionBody;
+
+  /// No description provided for @photoSearchUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium'**
+  String get photoSearchUpgrade;
+
+  /// No description provided for @photoSearchRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew plan'**
+  String get photoSearchRenew;
+
+  /// No description provided for @photoSearchMaybeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get photoSearchMaybeLater;
+
+  /// No description provided for @premiumPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium plans'**
+  String get premiumPlansTitle;
+
+  /// No description provided for @premiumPlansBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium plans are coming soon.'**
+  String get premiumPlansBody;
+
+  /// No description provided for @photoSearchCategoryField.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get photoSearchCategoryField;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

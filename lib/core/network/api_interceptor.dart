@@ -55,6 +55,9 @@ class ApiInterceptor extends Interceptor {
 
     options.headers['Authorization'] = 'Bearer $accessToken';
     options.extra[ApiRequestFlags.retried] = true;
+    // A multipart body can be sent only once, so the retry gets a copy.
+    final body = options.data;
+    if (body is FormData) options.data = body.clone();
     try {
       handler.resolve(await _dio.fetch<dynamic>(options));
     } on DioException catch (retryError) {

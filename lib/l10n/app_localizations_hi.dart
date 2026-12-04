@@ -5882,4 +5882,324 @@ class AppLocalizationsHi extends AppLocalizations {
   String notifRefundInitiatedBody(String amount) {
     return '₹$amount का रिफंड शुरू हो गया है। 5 से 7 कार्य-दिवसों में मिलने की उम्मीद करें';
   }
+
+  @override
+  String get photoSearchTitle => 'AI फ़ोटो खोज';
+
+  @override
+  String get photoSearchPremium => 'प्रीमियम';
+
+  @override
+  String get photoSearchFindTitle => 'मिलती-जुलती चीज़ें खोजें';
+
+  @override
+  String get photoSearchFindBody =>
+      'किसी चीज़ की फ़ोटो लें या चुनें, हम उससे मिलती लिस्टिंग खोजेंगे।';
+
+  @override
+  String get photoSearchUseCamera => 'कैमरा इस्तेमाल करें';
+
+  @override
+  String get photoSearchChooseGallery => 'गैलरी से चुनें';
+
+  @override
+  String get photoSearchBenefitRead => 'AI आपकी फ़ोटो में दिख रही चीज़ पहचानता है';
+
+  @override
+  String get photoSearchBenefitRank => 'मिलान स्कोर के अनुसार क्रम';
+
+  @override
+  String get photoSearchBenefitPrivate => 'आपकी फ़ोटो रखी नहीं जाती';
+
+  @override
+  String photoSearchRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आज $count फ़ोटो खोज बाकी',
+      one: 'आज 1 फ़ोटो खोज बाकी',
+      zero: 'आज कोई फ़ोटो खोज बाकी नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoSearchPreviewTitle => 'पूर्वावलोकन';
+
+  @override
+  String get photoSearchPreviewLabel => 'आपकी फ़ोटो';
+
+  @override
+  String get photoSearchPreviewHint =>
+      'देख लें कि चीज़ साफ़ हो, अच्छी रोशनी में हो और फ़्रेम में पूरी भरी हो।';
+
+  @override
+  String get photoSearchRetake => 'दोबारा लें';
+
+  @override
+  String get photoSearchUsePhoto => 'यह फ़ोटो लें';
+
+  @override
+  String get photoSearchUploading => 'फ़ोटो अपलोड हो रही है…';
+
+  @override
+  String get photoSearchAnalysing => 'आपकी फ़ोटो देखी जा रही है…';
+
+  @override
+  String get photoSearchAnalysingBody =>
+      'चीज़ पहचानकर लिस्टिंग से मिलाई जा रही है। इसमें आम तौर पर कुछ सेकंड लगते हैं।';
+
+  @override
+  String get photoSearchCancel => 'रद्द करें';
+
+  @override
+  String get photoSearchResultsTitle => 'खोज के नतीजे';
+
+  @override
+  String photoSearchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मिलती-जुलती चीज़ें मिलीं',
+      one: '1 मिलती-जुलती चीज़ मिली',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoSearchChipsTitle => 'हमने क्या देखा — बदलने के लिए टैप करें';
+
+  @override
+  String photoSearchChipUnsure(String value) {
+    return '$value ?';
+  }
+
+  @override
+  String photoSearchChipEditUnsure(String label, String value) {
+    return '$label $value, पक्का नहीं। बदलें';
+  }
+
+  @override
+  String photoSearchChipEdit(String label, String value) {
+    return '$label $value। बदलें';
+  }
+
+  @override
+  String photoSearchChipRemoveNamed(String label, String value) {
+    return '$label $value हटाएँ';
+  }
+
+  @override
+  String get photoSearchNewPhoto => 'नई फ़ोटो खोज';
+
+  @override
+  String get photoSearchUpdating => 'नतीजे बदले जा रहे हैं';
+
+  @override
+  String get photoSearchMultipleItems => 'हमने मुख्य चीज़ खोजी है। बदलने के लिए चिप बदलें।';
+
+  @override
+  String get photoSearchScreenshot =>
+      'यह स्क्रीनशॉट लगता है। चीज़ की फ़ोटो से बेहतर मिलान हो सकता है।';
+
+  @override
+  String get photoSearchChipsDropped =>
+      'कुछ जानकारी नई श्रेणी से मेल नहीं खाती थी, इसलिए हटा दी गई।';
+
+  @override
+  String get photoSearchSimilar => 'मिलती-जुलती चीज़ें दिखाई जा रही हैं';
+
+  @override
+  String get photoSearchLowConfidence => 'नतीजों का मिलान कम है। अपनी खोज सुधारें';
+
+  @override
+  String get photoSearchNoHighMatches =>
+      'कोई करीबी मिलान नहीं मिला। मिलती-जुलती श्रेणियाँ दिखाई जा रही हैं';
+
+  @override
+  String photoSearchMatchPercent(int percent) {
+    return '$percent% मिलान';
+  }
+
+  @override
+  String photoSearchMatchSpoken(int percent) {
+    return '$percent प्रतिशत मिलान';
+  }
+
+  @override
+  String get photoSearchBestMatch => 'सबसे अच्छा मिलान';
+
+  @override
+  String get photoSearchPartialMatch => 'आंशिक मिलान';
+
+  @override
+  String get photoSearchCategorySheetTitle => 'आप क्या ढूँढ रहे हैं?';
+
+  @override
+  String get photoSearchCategorySheetBody =>
+      'सही श्रेणी चुनें, हम फिर से खोजेंगे। इससे कोई और फ़ोटो खोज खर्च नहीं होती।';
+
+  @override
+  String photoSearchSure(int percent) {
+    return '$percent% पक्का';
+  }
+
+  @override
+  String get photoSearchOtherCategory => 'दूसरी श्रेणी चुनें…';
+
+  @override
+  String get photoSearchSearchAgain => 'फिर से खोजें';
+
+  @override
+  String get photoSearchRemoveChip => 'यह चिप हटाएँ';
+
+  @override
+  String photoSearchAttributeSheetBody(String value) {
+    return 'हमने इसे $value पढ़ा। गलत लगे तो दूसरा मान चुनें।';
+  }
+
+  @override
+  String get photoSearchNoOptions => 'चुनने के लिए और मान नहीं हैं। आप यह चिप हटा सकते हैं।';
+
+  @override
+  String get photoSearchOptionsFailed => 'मान लोड नहीं हो सके। फिर कोशिश करें';
+
+  @override
+  String get photoSearchApply => 'लागू करें';
+
+  @override
+  String get photoSearchEditRefused => 'इस बदलाव से खोज नहीं हो सकती। दूसरा मान आज़माएँ';
+
+  @override
+  String get photoSearchNoResultsTitle => 'कोई मिलती-जुलती चीज़ नहीं मिली';
+
+  @override
+  String get photoSearchNoResultsBody =>
+      'कोई मिलती-जुलती चीज़ नहीं मिली। दूसरी फ़ोटो आज़माएँ या खुद ब्राउज़ करें';
+
+  @override
+  String get photoSearchPropertyBody => 'प्रॉपर्टी की खोज शब्दों से होती है';
+
+  @override
+  String get photoSearchTakeAnother => 'दूसरी फ़ोटो लें';
+
+  @override
+  String get photoSearchBrowseCategories => 'श्रेणियाँ देखें';
+
+  @override
+  String get photoSearchWithWords => 'शब्दों से खोजें';
+
+  @override
+  String get photoSearchUnclearTitle => 'फ़ोटो की गुणवत्ता बहुत कम है। साफ़ फ़ोटो आज़माएँ';
+
+  @override
+  String get photoSearchTipLight => 'अच्छी रोशनी रखें';
+
+  @override
+  String get photoSearchTipFrame => 'पूरी चीज़ फ़्रेम में रखें';
+
+  @override
+  String get photoSearchTipSteady => 'हाथ स्थिर रखें, धुंधलापन न आने दें';
+
+  @override
+  String get photoSearchNotCharged => 'इसमें कोई फ़ोटो खोज खर्च नहीं हुई';
+
+  @override
+  String get photoSearchRetakePhoto => 'फ़ोटो दोबारा लें';
+
+  @override
+  String get photoSearchTooLargeTitle => 'फ़ोटो का आकार 10MB से कम होना चाहिए';
+
+  @override
+  String get photoSearchTooLargeBody => 'छोटी फ़ोटो चुनें, या कैमरे से नई लें।';
+
+  @override
+  String get photoSearchInvalidTitle => 'यह फ़ाइल सही फ़ोटो नहीं है';
+
+  @override
+  String get photoSearchChooseAnother => 'दूसरी फ़ोटो चुनें';
+
+  @override
+  String get photoSearchTakeNew => 'नई फ़ोटो लें';
+
+  @override
+  String get photoSearchUnavailableTitle => 'फ़ोटो खोज अभी उपलब्ध नहीं है। शब्दों से खोजें।';
+
+  @override
+  String get photoSearchTryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get photoSearchInappropriateTitle => 'फ़ोटो सामग्री नीति के खिलाफ़ है';
+
+  @override
+  String get photoSearchInappropriateBody => 'कृपया उस चीज़ की फ़ोटो लें जिसे आप ढूँढना चाहते हैं।';
+
+  @override
+  String get photoSearchCharged => 'यह खोज आज की सीमा में गिनी गई';
+
+  @override
+  String get photoSearchExpiredTitle => 'यह खोज समाप्त हो गई है। फ़ोटो दोबारा लें।';
+
+  @override
+  String get photoSearchInactiveTitle => 'आपका खाता अभी फ़ोटो खोज इस्तेमाल नहीं कर सकता';
+
+  @override
+  String get photoSearchGoHome => 'होम पर जाएँ';
+
+  @override
+  String get photoSearchCameraDeniedTitle => 'कैमरे की अनुमति दें';
+
+  @override
+  String get photoSearchCameraDeniedBody =>
+      'आप जो चीज़ ढूँढना चाहते हैं उसकी फ़ोटो लेने के लिए JustQlic को कैमरा चाहिए। आप गैलरी से भी फ़ोटो चुन सकते हैं।';
+
+  @override
+  String get photoSearchGalleryDeniedTitle => 'फ़ोटो की अनुमति दें';
+
+  @override
+  String get photoSearchGalleryDeniedBody =>
+      'फ़ोटो से खोजने के लिए JustQlic को आपकी फ़ोटो चाहिए। आप कैमरे से भी फ़ोटो ले सकते हैं।';
+
+  @override
+  String get photoSearchOpenSettings => 'सेटिंग खोलें';
+
+  @override
+  String get photoSearchPremiumTitle => 'फ़ोटो खोज एक प्रीमियम सुविधा है';
+
+  @override
+  String get photoSearchPremiumBody => 'फ़ोटो खोज के लिए प्रीमियम लें';
+
+  @override
+  String get photoSearchLimitTitle => 'आज की फ़ोटो खोज पूरी हो गई';
+
+  @override
+  String get photoSearchLimitBody => 'रोज़ की फ़ोटो खोज सीमा पूरी हुई। ज़्यादा के लिए अपग्रेड करें';
+
+  @override
+  String get photoSearchLimitReset => 'आपकी खोजें आधी रात (IST) को फिर मिलेंगी';
+
+  @override
+  String get photoSearchSubscriptionTitle => 'आपकी सदस्यता समाप्त हो गई है';
+
+  @override
+  String get photoSearchSubscriptionBody =>
+      'आपकी सदस्यता समाप्त हो गई है। जारी रखने के लिए नवीनीकरण करें';
+
+  @override
+  String get photoSearchUpgrade => 'प्रीमियम लें';
+
+  @override
+  String get photoSearchRenew => 'प्लान नवीनीकरण करें';
+
+  @override
+  String get photoSearchMaybeLater => 'बाद में';
+
+  @override
+  String get premiumPlansTitle => 'प्रीमियम प्लान';
+
+  @override
+  String get premiumPlansBody => 'प्रीमियम प्लान जल्द आ रहे हैं।';
+
+  @override
+  String get photoSearchCategoryField => 'श्रेणी';
 }

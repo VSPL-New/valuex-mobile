@@ -1,0 +1,33 @@
+{
+  "searchId": "7d1f4a52-0c1e-4a7b-9a53-1b2f3c4d5e6f",
+  "interpretedAs": {
+    "category": {"code": "CAT-0001", "name": "Smartphones", "confidence": 0.93, "alternatives": [
+      {"code": "CAT-0002", "name": "Feature Phones", "confidence": 0.41}
+    ]},
+    "chips": [
+      {"id": "c1", "kind": "CATEGORY", "key": "category", "label": "Smartphones", "value": "Smartphones",
+        "valueCode": "CAT-0001", "confidence": 0.93, "source": "AI", "weak": false},
+      {"id": "c2", "kind": "ATTRIBUTE", "key": "brand", "label": "Brand", "value": "Apple", "valueCode": "apple",
+        "confidence": 0.96, "source": "AI", "weak": false}
+    ]
+  },
+  "items": [
+    {"listingId": "2b7c9d10-5e6f-4a8b-9c0d-1e2f3a4b5c6d", "title": "iPhone 14 128 GB", "price": 38999,
+      "priceQualifier": null, "transactionIntent": null, "city": "Pune", "area": null, "condition": "GOOD",
+      "sellerRating": 4.5, "badge": null, "photo": null, "publishedAt": "2026-12-01T10:00:00Z",
+      "category": {"l3Code": "CAT-0001", "l3Name": "Smartphones"}, "saved": false,
+      "match": {"percent": 91, "label": "BEST_MATCH"}}
+  ],
+  "page": 0,
+  "size": 20,
+  "totalItems": 1,
+  "hasNext": false,
+  "relaxation": {"level": 0, "message": null},
+  "warnings": [],
+  "advisory": null,
+  "quota": null,
+  "facets": [
+    {"key": "brand", "label": "Brand", "type": "OPTION", "unit": null,
+      "buckets": [{"code": "apple", "label": "Apple", "count": 4}], "min": null, "max": null}
+  ]
+}

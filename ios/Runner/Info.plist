@@ -42,9 +42,9 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>JustQlic connects to your Mac's local development services when testing on this network.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>JustQlic uses the camera to take photos of items you sell and for video calls with sellers.</string>
+	<string>JustQlic uses the camera to take photos of items you sell, to search for items by photo and for video calls with sellers.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>JustQlic lets you choose photos of items you sell from your library.</string>
+	<string>JustQlic lets you choose photos of items you sell, or of items you want to search for, from your library.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>JustQlic uses the microphone when you search by voice and during calls with sellers. Calls are not recorded.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
