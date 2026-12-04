@@ -56,6 +56,8 @@ import '../../features/order/presentation/receipt/receipt_screen.dart';
 import '../../features/order/presentation/reschedule/reschedule_delivery_screen.dart';
 import '../../features/order/presentation/tracking/tracking_screen.dart';
 import '../../features/order/presentation/seller_incoming_orders_screen.dart';
+import '../../features/photo_search/presentation/photo_search_screen.dart';
+import '../../features/photo_search/presentation/premium_plans_screen.dart';
 import '../../features/saved_listings/presentation/saved_items_screen.dart';
 import '../../features/saved_searches/presentation/saved_search_results_screen.dart';
 import '../../features/saved_searches/presentation/saved_searches_screen.dart';
@@ -327,8 +329,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.search,
         name: 'search',
         // The text or category to open with is in the query string (see `searchLocation`).
-        builder: (context, state) =>
-            SearchScreen(initial: searchCriteriaFromParams(state.uri.queryParameters)),
+        builder: (context, state) => SearchScreen(
+          initial: searchCriteriaFromParams(state.uri.queryParameters),
+          autofocus: state.uri.queryParameters['focus'] == 'true',
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.photoSearch,
+        name: 'photoSearch',
+        builder: (context, state) => const PhotoSearchScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.premiumPlans,
+        name: 'premiumPlans',
+        builder: (context, state) => const PremiumPlansScreen(),
       ),
       GoRoute(
         path: RouteNames.searchCategories,

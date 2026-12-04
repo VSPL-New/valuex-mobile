@@ -10,15 +10,18 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_indicator.dart';
 import '../../../core/widgets/square_back_button.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../search/presentation/search_routes.dart' show isRealEstateRoot;
 import '../domain/category.dart';
 import 'listing_error_messages.dart';
 import 'providers/category_providers.dart';
 
 /// Opens the category picker and returns the code of the chosen leaf (L3) category, or null when
 /// the seller goes back without choosing.
-Future<String?> pickCategory(BuildContext context, {String? selectedCode}) {
+Future<String?> pickCategory(BuildContext context, {String? selectedCode, bool goodsOnly = false}) {
   return Navigator.of(context).push<String>(
-    MaterialPageRoute(builder: (_) => CategoryPickerScreen(selectedCode: selectedCode)),
+    MaterialPageRoute(
+      builder: (_) => CategoryPickerScreen(selectedCode: selectedCode, goodsOnly: goodsOnly),
+    ),
   );
 }
 
@@ -31,7 +34,10 @@ class CategoryPickerScreen extends ConsumerStatefulWidget {
 
   final String? selectedCode;
 
-  const CategoryPickerScreen({super.key, this.selectedCode});
+  /// Leaves Real Estate out of the browse list, for flows that cover goods only.
+  final bool goodsOnly;
+
+  const CategoryPickerScreen({super.key, this.selectedCode, this.goodsOnly = false});
 
   @override
   ConsumerState<CategoryPickerScreen> createState() => _CategoryPickerScreenState();
@@ -129,6 +135,7 @@ class _CategoryPickerScreenState extends ConsumerState<CategoryPickerScreen> {
                         parent: _trail.isEmpty ? null : _trail.last,
                         selectedCode: widget.selectedCode,
                         showOthers: _showOthers,
+                        goodsOnly: widget.goodsOnly,
                         onShowOthers: () => setState(() => _showOthers = true),
                         onOpen: _open,
                       ),
@@ -185,6 +192,7 @@ class _Browse extends ConsumerWidget {
   final CategoryNode? parent;
   final String? selectedCode;
   final bool showOthers;
+  final bool goodsOnly;
   final VoidCallback onShowOthers;
   final ValueChanged<CategoryNode> onOpen;
 
@@ -192,6 +200,7 @@ class _Browse extends ConsumerWidget {
     required this.parent,
     required this.selectedCode,
     required this.showOthers,
+    required this.goodsOnly,
     required this.onShowOthers,
     required this.onOpen,
   });
@@ -213,7 +222,7 @@ class _Browse extends ConsumerWidget {
           data: (nodes) => ListView(
             children: [
               if (!leaves && nodes.isNotEmpty) _Heading(text: l10n.itemCategoryPopular),
-              for (final node in nodes)
+              for (final node in nodes.where(_listed))
                 _NodeTile(node: node, selectedCode: selectedCode, onOpen: onOpen),
               if (!leaves && !showOthers)
                 TextButton(onPressed: onShowOthers, child: Text(l10n.itemCategoryMore)),
@@ -226,7 +235,7 @@ class _Browse extends ConsumerWidget {
                         onRetry: () => ref.invalidate(categoryChildrenProvider(others)),
                       ),
                       data: (rest) => Column(children: [
-                        for (final node in rest)
+                        for (final node in rest.where(_listed))
                           _NodeTile(node: node, selectedCode: selectedCode, onOpen: onOpen),
                       ]),
                     ),
@@ -235,6 +244,8 @@ class _Browse extends ConsumerWidget {
           ),
         );
   }
+
+  bool _listed(CategoryNode node) => !goodsOnly || !isRealEstateRoot(node);
 }
 
 class _NodeTile extends StatelessWidget {

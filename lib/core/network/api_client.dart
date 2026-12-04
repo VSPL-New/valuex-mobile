@@ -124,7 +124,8 @@ class ApiClient {
 
   /// [bearerToken] sends that token instead of the stored one, without a refresh on 401.
   /// [receiveTimeout] waits longer than the default for this one request. [headers] are added to
-  /// this request only (for example an `Idempotency-Key`).
+  /// this request only (for example an `Idempotency-Key`). [onSendProgress] reports an upload and
+  /// [cancelToken] abandons the request.
   Future<T> post<T>(
     String path, {
     Object? data,
@@ -132,12 +133,18 @@ class ApiClient {
     String? bearerToken,
     Duration? receiveTimeout,
     Map<String, String>? headers,
+    Map<String, dynamic>? queryParameters,
+    ProgressCallback? onSendProgress,
+    CancelToken? cancelToken,
     T Function(Object? data)? parse,
   }) {
     return _send(
       () => dio.post<dynamic>(
         path,
         data: data,
+        queryParameters: queryParameters,
+        onSendProgress: onSendProgress,
+        cancelToken: cancelToken,
         options: _options(
           authenticated && bearerToken == null,
           bearerToken: bearerToken,
@@ -166,11 +173,17 @@ class ApiClient {
   Future<T> put<T>(
     String path, {
     Object? data,
+    Map<String, dynamic>? queryParameters,
     bool authenticated = true,
     T Function(Object? data)? parse,
   }) {
     return _send(
-      () => dio.put<dynamic>(path, data: data, options: _options(authenticated)),
+      () => dio.put<dynamic>(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+        options: _options(authenticated),
+      ),
       parse,
     );
   }

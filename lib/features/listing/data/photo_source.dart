@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import '../domain/listing_photo.dart';
+import 'temporary_file.dart';
 
 enum PhotoSourceKind { camera, gallery }
 
@@ -37,9 +38,17 @@ class DevicePhotoSource implements PhotoSource {
 
   final ImagePicker _picker;
   final double maxSide;
+  final int quality;
 
-  DevicePhotoSource([ImagePicker? picker, this.maxSide = _maxSide])
-      : _picker = picker ?? ImagePicker();
+  /// Deletes the picker's temporary copy once its bytes are read, so nothing stays on the phone.
+  final bool discardFiles;
+
+  DevicePhotoSource([
+    ImagePicker? picker,
+    this.maxSide = _maxSide,
+    this.quality = _quality,
+    this.discardFiles = false,
+  ]) : _picker = picker ?? ImagePicker();
 
   @override
   Future<List<PickedPhoto>> pick(PhotoSourceKind kind, {required int limit}) async {
@@ -50,7 +59,7 @@ class DevicePhotoSource implements PhotoSource {
           source: ImageSource.camera,
           maxWidth: maxSide,
           maxHeight: maxSide,
-          imageQuality: _quality,
+          imageQuality: quality,
         );
         files = [if (file != null) file];
       } else if (limit == 1) {
@@ -58,25 +67,31 @@ class DevicePhotoSource implements PhotoSource {
           source: ImageSource.gallery,
           maxWidth: maxSide,
           maxHeight: maxSide,
-          imageQuality: _quality,
+          imageQuality: quality,
         );
         files = [if (file != null) file];
       } else {
         files = await _picker.pickMultiImage(
           maxWidth: maxSide,
           maxHeight: maxSide,
-          imageQuality: _quality,
+          imageQuality: quality,
           limit: limit,
         );
       }
-      return [
-        for (final file in files) PickedPhoto(name: file.name, bytes: await file.readAsBytes())
-      ];
+      return [for (final file in files) await _read(file)];
     } on PlatformException catch (e) {
       if (e.code.contains('access_denied') || e.code.contains('permission')) {
         throw PhotoAccessDeniedException(kind);
       }
       rethrow;
+    }
+  }
+
+  Future<PickedPhoto> _read(XFile file) async {
+    try {
+      return PickedPhoto(name: file.name, bytes: await file.readAsBytes());
+    } finally {
+      if (discardFiles) await deleteTemporaryFile(file.path);
     }
   }
 

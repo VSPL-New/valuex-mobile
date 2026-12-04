@@ -14,6 +14,7 @@ String searchLocation({
   bool realEstate = false,
   bool browseAll = false,
   TransactionIntent? intent,
+  bool focus = false,
 }) {
   final params = <String, String>{
     if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
@@ -23,6 +24,7 @@ String searchLocation({
     if (realEstate) 'realEstate': 'true',
     if (browseAll) 'all': 'true',
     if (intent != null) 'intent': intent.apiValue,
+    if (focus) 'focus': 'true',
   };
   return Uri(path: RouteNames.search, queryParameters: params.isEmpty ? null : params).toString();
 }

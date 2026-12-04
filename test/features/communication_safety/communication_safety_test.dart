@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart' show CancelToken, ProgressCallback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:valuex_mobile/core/constants/api_constants.dart';
@@ -21,6 +22,7 @@ class _FakeApi extends Fake implements ApiClient {
   Future<T> put<T>(
     String path, {
     Object? data,
+    Map<String, dynamic>? queryParameters,
     bool authenticated = true,
     T Function(Object? data)? parse,
   }) async {
@@ -49,6 +51,9 @@ class _FakeApi extends Fake implements ApiClient {
     String? bearerToken,
     Duration? receiveTimeout,
     Map<String, String>? headers,
+    Map<String, dynamic>? queryParameters,
+    ProgressCallback? onSendProgress,
+    CancelToken? cancelToken,
     T Function(Object? data)? parse,
   }) async {
     method = 'POST';

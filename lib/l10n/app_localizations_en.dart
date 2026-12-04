@@ -5880,4 +5880,324 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifRefundInitiatedBody(String amount) {
     return 'Refund of ₹$amount initiated. Expect it in 5 to 7 business days';
   }
+
+  @override
+  String get photoSearchTitle => 'AI Photo Search';
+
+  @override
+  String get photoSearchPremium => 'Premium';
+
+  @override
+  String get photoSearchFindTitle => 'Find Similar Items';
+
+  @override
+  String get photoSearchFindBody =>
+      'Take or choose a photo of an item and we will look for listings like it.';
+
+  @override
+  String get photoSearchUseCamera => 'Use Camera';
+
+  @override
+  String get photoSearchChooseGallery => 'Choose from Gallery';
+
+  @override
+  String get photoSearchBenefitRead => 'AI reads the item in your photo';
+
+  @override
+  String get photoSearchBenefitRank => 'Ranked by match score';
+
+  @override
+  String get photoSearchBenefitPrivate => 'Your photo is not kept';
+
+  @override
+  String photoSearchRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photo searches left today',
+      one: '1 photo search left today',
+      zero: 'No photo searches left today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoSearchPreviewTitle => 'Preview';
+
+  @override
+  String get photoSearchPreviewLabel => 'Your photo';
+
+  @override
+  String get photoSearchPreviewHint => 'Make sure the item is clear, well lit and fills the frame.';
+
+  @override
+  String get photoSearchRetake => 'Retake';
+
+  @override
+  String get photoSearchUsePhoto => 'Use photo';
+
+  @override
+  String get photoSearchUploading => 'Uploading photo…';
+
+  @override
+  String get photoSearchAnalysing => 'Looking at your photo…';
+
+  @override
+  String get photoSearchAnalysingBody =>
+      'Finding the item and matching it with listings. This usually takes a few seconds.';
+
+  @override
+  String get photoSearchCancel => 'Cancel';
+
+  @override
+  String get photoSearchResultsTitle => 'Search Results';
+
+  @override
+  String photoSearchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Found $count similar items',
+      one: 'Found 1 similar item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoSearchChipsTitle => 'What we saw — tap to edit';
+
+  @override
+  String photoSearchChipUnsure(String value) {
+    return '$value ?';
+  }
+
+  @override
+  String photoSearchChipEditUnsure(String label, String value) {
+    return '$label $value, not sure. Edit';
+  }
+
+  @override
+  String photoSearchChipEdit(String label, String value) {
+    return '$label $value. Edit';
+  }
+
+  @override
+  String photoSearchChipRemoveNamed(String label, String value) {
+    return 'Remove $label $value';
+  }
+
+  @override
+  String get photoSearchNewPhoto => 'New photo search';
+
+  @override
+  String get photoSearchUpdating => 'Updating results';
+
+  @override
+  String get photoSearchMultipleItems =>
+      'We searched for the main item. Edit the chips to change it.';
+
+  @override
+  String get photoSearchScreenshot =>
+      'This looks like a screenshot. A photo of the item may match better.';
+
+  @override
+  String get photoSearchChipsDropped =>
+      'Some details did not fit the new category and were removed.';
+
+  @override
+  String get photoSearchSimilar => 'Showing similar items';
+
+  @override
+  String get photoSearchLowConfidence => 'Results have a low match. Refine your search';
+
+  @override
+  String get photoSearchNoHighMatches => 'No close matches found. Showing similar categories';
+
+  @override
+  String photoSearchMatchPercent(int percent) {
+    return '$percent% match';
+  }
+
+  @override
+  String photoSearchMatchSpoken(int percent) {
+    return '$percent percent match';
+  }
+
+  @override
+  String get photoSearchBestMatch => 'Best match';
+
+  @override
+  String get photoSearchPartialMatch => 'Partial match';
+
+  @override
+  String get photoSearchCategorySheetTitle => 'What are you looking for?';
+
+  @override
+  String get photoSearchCategorySheetBody =>
+      'Pick the right category and we\'ll search again. This does not use another photo search.';
+
+  @override
+  String photoSearchSure(int percent) {
+    return '$percent% sure';
+  }
+
+  @override
+  String get photoSearchOtherCategory => 'Choose another category…';
+
+  @override
+  String get photoSearchSearchAgain => 'Search again';
+
+  @override
+  String get photoSearchRemoveChip => 'Remove this chip';
+
+  @override
+  String photoSearchAttributeSheetBody(String value) {
+    return 'We read this as $value. Pick another value if that looks wrong.';
+  }
+
+  @override
+  String get photoSearchNoOptions => 'There are no other values to pick. You can remove this chip.';
+
+  @override
+  String get photoSearchOptionsFailed => 'The values could not be loaded. Try again';
+
+  @override
+  String get photoSearchApply => 'Apply';
+
+  @override
+  String get photoSearchEditRefused => 'This change cannot be searched. Try another value';
+
+  @override
+  String get photoSearchNoResultsTitle => 'No similar items found';
+
+  @override
+  String get photoSearchNoResultsBody =>
+      'No similar items found. Try different photo or browse manually';
+
+  @override
+  String get photoSearchPropertyBody => 'Property search is by text';
+
+  @override
+  String get photoSearchTakeAnother => 'Take another photo';
+
+  @override
+  String get photoSearchBrowseCategories => 'Browse categories';
+
+  @override
+  String get photoSearchWithWords => 'Search with words';
+
+  @override
+  String get photoSearchUnclearTitle => 'Image quality too low. Try a clearer photo';
+
+  @override
+  String get photoSearchTipLight => 'Use good lighting';
+
+  @override
+  String get photoSearchTipFrame => 'Keep the whole item in the frame';
+
+  @override
+  String get photoSearchTipSteady => 'Hold steady and avoid blur';
+
+  @override
+  String get photoSearchNotCharged => 'This did not use a photo search';
+
+  @override
+  String get photoSearchRetakePhoto => 'Retake photo';
+
+  @override
+  String get photoSearchTooLargeTitle => 'Image size must be under 10MB';
+
+  @override
+  String get photoSearchTooLargeBody =>
+      'Choose a smaller photo, or take a new one with the camera.';
+
+  @override
+  String get photoSearchInvalidTitle => 'This file is not a valid photo';
+
+  @override
+  String get photoSearchChooseAnother => 'Choose another photo';
+
+  @override
+  String get photoSearchTakeNew => 'Take a new photo';
+
+  @override
+  String get photoSearchUnavailableTitle =>
+      'Photo search is temporarily unavailable. Try keyword search.';
+
+  @override
+  String get photoSearchTryAgain => 'Try again';
+
+  @override
+  String get photoSearchInappropriateTitle => 'Image violates content policy';
+
+  @override
+  String get photoSearchInappropriateBody => 'Please use a photo of the item you want to find.';
+
+  @override
+  String get photoSearchCharged => 'This search counted toward today’s limit';
+
+  @override
+  String get photoSearchExpiredTitle => 'This search has expired. Take the photo again.';
+
+  @override
+  String get photoSearchInactiveTitle => 'Your account cannot use photo search right now';
+
+  @override
+  String get photoSearchGoHome => 'Go to Home';
+
+  @override
+  String get photoSearchCameraDeniedTitle => 'Allow camera access';
+
+  @override
+  String get photoSearchCameraDeniedBody =>
+      'JustQlic needs your camera to take a photo of the item you want to find. You can also pick a photo from your gallery.';
+
+  @override
+  String get photoSearchGalleryDeniedTitle => 'Allow photo access';
+
+  @override
+  String get photoSearchGalleryDeniedBody =>
+      'JustQlic needs access to your photos to search with one. You can also take a photo with the camera.';
+
+  @override
+  String get photoSearchOpenSettings => 'Open settings';
+
+  @override
+  String get photoSearchPremiumTitle => 'Photo search is a premium feature';
+
+  @override
+  String get photoSearchPremiumBody => 'Upgrade to Premium to use photo search';
+
+  @override
+  String get photoSearchLimitTitle => 'You\'ve used today\'s photo searches';
+
+  @override
+  String get photoSearchLimitBody => 'Daily photo search limit reached. Upgrade for more';
+
+  @override
+  String get photoSearchLimitReset => 'Your searches reset at midnight IST';
+
+  @override
+  String get photoSearchSubscriptionTitle => 'Your subscription has expired';
+
+  @override
+  String get photoSearchSubscriptionBody => 'Your subscription has expired. Renew to continue';
+
+  @override
+  String get photoSearchUpgrade => 'Upgrade to Premium';
+
+  @override
+  String get photoSearchRenew => 'Renew plan';
+
+  @override
+  String get photoSearchMaybeLater => 'Maybe later';
+
+  @override
+  String get premiumPlansTitle => 'Premium plans';
+
+  @override
+  String get premiumPlansBody => 'Premium plans are coming soon.';
+
+  @override
+  String get photoSearchCategoryField => 'Category';
 }

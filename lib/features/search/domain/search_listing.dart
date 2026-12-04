@@ -1,3 +1,4 @@
+import 'listing_match.dart';
 import 'transaction_intent.dart';
 
 /// Marks a paid-plan listing.
@@ -34,6 +35,9 @@ class SearchListing {
   final String? categoryName;
   final bool saved;
 
+  /// How well the listing fits a photo; null outside photo search (US-040).
+  final ListingMatch? match;
+
   const SearchListing({
     required this.id,
     required this.title,
@@ -50,6 +54,7 @@ class SearchListing {
     this.publishedAt,
     this.categoryName,
     this.saved = false,
+    this.match,
   });
 
   bool get startingFrom => priceQualifier == 'STARTING_FROM';
@@ -73,6 +78,7 @@ class SearchListing {
       publishedAt: DateTime.tryParse(json['publishedAt'] as String? ?? ''),
       categoryName: category is Map<String, dynamic> ? category['l3Name'] as String? : null,
       saved: json['saved'] as bool? ?? false,
+      match: ListingMatch.tryParse(json['match']),
     );
   }
 }

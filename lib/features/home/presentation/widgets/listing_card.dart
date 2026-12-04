@@ -10,6 +10,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../saved_listings/presentation/widgets/save_heart.dart';
 import '../../domain/entities/listing.dart';
 import '../home_labels.dart';
+import 'match_badge.dart';
 
 /// A listing in the Featured Deals grid. Announced as one button with its key facts.
 class ListingCard extends StatelessWidget {
@@ -32,9 +33,11 @@ class ListingCard extends StatelessWidget {
             ? l10n.homeBoosted
             : null;
     final radius = BorderRadius.circular(AppRadius.xl);
+    final match = listing.match;
 
     final spoken = [
       listing.title,
+      if (match != null) matchSpoken(l10n, match),
       if (price != null) '${listing.startingFrom ? '${l10n.searchStartingFrom} ' : ''}$price',
       listing.locationLabel,
       if (rating != null) l10n.homeRatingLabel(rating.toStringAsFixed(1)),
@@ -75,6 +78,12 @@ class ListingCard extends StatelessWidget {
                             listing.isFeatured ? AppColors.brandPrimary : AppColors.brandAccent,
                         textColor: AppColors.brandOnPrimary,
                       ),
+                    ),
+                  if (match != null)
+                    Positioned(
+                      left: AppSpacing.sm,
+                      bottom: AppSpacing.sm,
+                      child: MatchBadge(match: match),
                     ),
                 ],
               ),
