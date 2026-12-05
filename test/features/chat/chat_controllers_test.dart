@@ -453,6 +453,44 @@ void main() {
         expect(current(c).messages.map((m) => m.seq), [1, 2]);
       });
 
+      ChatMessage offerCard(int seq) => ChatMessage.fromJson(messageJson(
+            seq: seq,
+            type: 'OFFER_EVENT',
+            payload: {'negotiationId': 'n1', 'kind': 'OFFER_RECEIVED'},
+          ));
+
+      test('reads the thread again when an offer or an agreement on its listing changes', () async {
+        stubThread(thread: _thread(lastSeq: 2, myReadSeq: 2));
+        when(() => repo.messages('t1', afterSeq: 2)).thenAnswer((_) async => page([offerCard(3)]));
+        final c = container();
+        await open(c);
+
+        realtime.emit('negotiation.updated', {'negotiationId': 'n1', 'listingId': 'l1'});
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+
+        expect(current(c).messages.map((m) => m.seq), [1, 2, 3]);
+        expect(current(c).messages.last.type, ChatMessageType.offerEvent);
+
+        when(() => repo.messages('t1', afterSeq: 3)).thenAnswer((_) async => page(const []));
+        realtime.emit('agreement.updated', {'listingId': 'l1', 'kind': 'CREATED'});
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+
+        verify(() => repo.messages('t1', afterSeq: 3)).called(1);
+      });
+
+      test('an offer event of another listing leaves the thread alone', () async {
+        stubThread();
+        final c = container();
+        await open(c);
+
+        realtime.emit('negotiation.updated', {'negotiationId': 'n2', 'listingId': 'l2'});
+        realtime.emit('negotiation.updated', {'negotiationId': 'n3'});
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+
+        verifyNever(() => repo.messages('t1', afterSeq: 2));
+        expect(current(c).messages.map((m) => m.seq), [1, 2]);
+      });
+
       test('adds a message the user sent from another device, without marking it seen', () async {
         stubThread(thread: _thread(lastSeq: 2, myReadSeq: 2));
         connectedSocket();
@@ -780,6 +818,36 @@ void main() {
       c.read(realtimeResyncProvider.notifier).bump();
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(reads, 4);
+    });
+
+    test('refreshes quietly when an offer step is written into a conversation', () async {
+      var reads = 0;
+      when(() => repo.threads(role: ChatRole.all, page: any(named: 'page'))).thenAnswer((_) async {
+        reads++;
+        return threadPage([_thread(id: 'a', unread: reads)]);
+      });
+      final c = container();
+      await load(c);
+      expect(reads, 1);
+
+      realtime.emit('negotiation.updated', {'negotiationId': 'n1', 'listingId': 'l1'});
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(reads, 2);
+      expect(state(c).threads.single.unreadCount, 2);
+    });
+
+    test('the unread count is read again when an offer card is written', () async {
+      var reads = 0;
+      when(() => repo.unreadCount()).thenAnswer((_) async => ++reads);
+      final c = container();
+      c.listen(chatsHasUnreadProvider, (_, __) {});
+      expect(await c.read(chatUnreadCountProvider.future), 1);
+
+      realtime.emit('negotiation.updated', {'negotiationId': 'n1', 'listingId': 'l1'});
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+
+      expect(await c.read(chatUnreadCountProvider.future), 2);
     });
 
     test('an unread count shows the dot, and a failed first read shows none', () async {

@@ -1,8 +1,11 @@
 import 'package:mocktail/mocktail.dart';
 import 'package:valuex_mobile/features/chat/data/chat_repository.dart';
 import 'package:valuex_mobile/features/chat/domain/chat.dart';
+import 'package:valuex_mobile/features/listing_view/data/listing_view_repository.dart';
 
 class MockChatRepository extends Mock implements ChatRepository {}
+
+class MockListingViewRepository extends Mock implements ListingViewRepository {}
 
 Map<String, dynamic> threadJson({
   String id = 't1',

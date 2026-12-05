@@ -18,6 +18,7 @@ import '../domain/chat.dart';
 import 'chat_error_messages.dart';
 import 'providers/chat_thread_controller.dart';
 import 'widgets/blocked_message_sheet.dart';
+import 'widgets/chat_offer_bar.dart';
 import 'widgets/chat_time.dart';
 import 'widgets/composer.dart';
 import 'widgets/message_bubble.dart';
@@ -240,6 +241,8 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
         const RealtimeReconnectingBanner(),
         Expanded(child: _messages(context, data)),
         if (data.typing && thread.canSend) _TypingIndicator(name: thread.counterpart.displayName),
+        if (thread.isBuyer && thread.canSend)
+          ChatOfferBar(threadId: thread.threadId, listingId: thread.listing.listingId),
         if (thread.canSend)
           ChatComposer(controller: _text, onSend: _send, onAttach: _attach)
         else

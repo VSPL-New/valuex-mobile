@@ -59,8 +59,12 @@ class ChatListController extends AsyncNotifier<ChatListState> {
         unawaited(_refreshQuietly(role));
       }
     });
+    // An offer step is written into a conversation as a card without a chat event.
+    final negotiations =
+        ref.watch(negotiationEventsProvider).listen((_) => unawaited(_refreshQuietly(role)));
     ref.onDispose(() {
       events.cancel();
+      negotiations.cancel();
       _pollTimer?.cancel();
     });
     final page = await ref.watch(chatRepositoryProvider).threads(role: role);

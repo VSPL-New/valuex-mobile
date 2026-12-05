@@ -141,8 +141,10 @@ class ChatThreadController extends AsyncNotifier<ChatThreadState> {
     );
     ref.listen<int>(realtimeResyncProvider, (previous, next) => unawaited(_poll()));
     final events = ref.watch(chatEventsProvider).listen(_onEvent);
+    final negotiations = ref.watch(negotiationEventsProvider).listen(_onNegotiationEvent);
     ref.onDispose(() {
       events.cancel();
+      negotiations.cancel();
       for (final timer in [_pollTimer, _typingHide, _typingStop, _typingThrottle, _unreadRefresh]) {
         timer?.cancel();
       }
@@ -189,6 +191,9 @@ class ChatThreadController extends AsyncNotifier<ChatThreadState> {
     _pollTimer?.cancel();
     _pollTimer = interval == null ? null : Timer.periodic(interval, (_) => unawaited(_poll()));
   }
+
+  /// Reads what is new in the thread now, for a caller that knows the server wrote something.
+  Future<void> refresh() => _poll();
 
   /// Sends a text message. [clientMessageId] and [agreed] are used to deliver a message the server
   /// blocked after the user agreed (decision D13).
@@ -376,6 +381,14 @@ class ChatThreadController extends AsyncNotifier<ChatThreadState> {
     } on Object {
       // The cursor moves with the next successful poll.
     }
+  }
+
+  /// An offer, answer or agreement on this thread's listing writes a card into the thread without a
+  /// chat event, so the thread is read again (the event names the listing, not the thread).
+  void _onNegotiationEvent(RealtimeEvent event) {
+    final listingId = state.value?.thread.listing.listingId;
+    if (listingId == null || event.data['listingId'] != listingId) return;
+    unawaited(_poll());
   }
 
   void _onEvent(RealtimeEvent event) {
