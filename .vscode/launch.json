@@ -5,7 +5,7 @@
       "name": "ValueX (dev, Android emulator)",
       "request": "launch",
       "type": "dart",
-      "args": ["--dart-define-from-file=config/dev_android.json"]
+      "args": ["--flavor", "dev", "--dart-define-from-file=config/dev_android.json"]
     },
     {
       "name": "ValueX (dev, iOS simulator)",
@@ -14,16 +14,16 @@
       "args": ["--dart-define-from-file=config/dev_ios.json"]
     },
     {
-      "name": "ValueX (dev, local device)",
+      "name": "ValueX (dev, local Android device)",
       "request": "launch",
       "type": "dart",
-      "args": ["--dart-define-from-file=config/dev_local.json"]
+      "args": ["--flavor", "dev", "--dart-define-from-file=config/dev_local.json"]
     },
     {
-      "name": "ValueX (staging)",
+      "name": "ValueX (staging, Android)",
       "request": "launch",
       "type": "dart",
-      "args": ["--dart-define-from-file=config/staging.json"]
+      "args": ["--flavor", "staging", "--dart-define-from-file=config/staging.json"]
     }
   ]
 }

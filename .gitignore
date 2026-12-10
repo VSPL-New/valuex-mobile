@@ -54,4 +54,5 @@ config/dev_local.json.android
 
 # Firebase files are per environment and are injected by CI (US-131)
 android/app/google-services.json
+android/app/src/*/google-services.json
 ios/Runner/GoogleService-Info.plist
