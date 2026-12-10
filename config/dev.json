@@ -1,0 +1,9 @@
+{
+  "ENV": "dev",
+  "ANDROID_PACKAGE": "com.justqlic.app.dev",
+  "API_BASE_URL": "https://api.dev.justqlic.com/api/v1",
+  "AADHAAR_FLOW": "sandbox",
+  "GOOGLE_SIGN_IN": "mock",
+  "ADDRESS_SEARCH": "mock",
+  "PAYMENT_PROVIDER": "mock"
+}

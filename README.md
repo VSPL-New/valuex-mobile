@@ -54,15 +54,18 @@ flutter run -d <device-id> --dart-define-from-file=config/dev_android.json   # A
 flutter run -d <device-id> --dart-define-from-file=config/dev_ios.json       # iOS simulator
 ```
 
+On Android `flutter run` uses the `dev` flavor (application id `com.justqlic.app.dev`); add `--flavor staging` or `--flavor prod` for the others, see Building.
+
 | File | Use | `API_BASE_URL` |
 |---|---|---|
 | `config/dev_android.json` | Android emulator | `http://10.0.2.2:8080/api/v1` |
 | `config/dev_ios.json` | iOS simulator | `http://localhost:8080/api/v1` |
 | `config/dev_local.json` | physical device (git-ignored, create it yourself) | `http://<your-LAN-IP>:8080/api/v1` |
-| `config/staging.json` | staging | placeholder host, replace before use |
-| `config/prod.json` | production | placeholder host, replace before use |
+| `config/dev.json` | the AWS Dev environment | `https://api.dev.justqlic.com/api/v1` |
+| `config/staging.json` | staging | `https://api.staging.justqlic.com/api/v1` |
+| `config/prod.json` | production | `https://api.justqlic.com/api/v1` |
 
-Keys: `ENV` (`dev`, `staging`, `prod`), `API_BASE_URL` (https outside dev), `AADHAAR_FLOW` (`sandbox` or `thirdparty`; `sandbox` is rejected in prod), `GOOGLE_SIGN_IN` (`mock` or `native`; `mock` is rejected in prod and is the default), `GOOGLE_SERVER_CLIENT_ID` (required for `native`) and `GOOGLE_IOS_CLIENT_ID` (optional), `ADDRESS_SEARCH` (`mock` or `google`; `mock` is the default and is rejected in prod) and `GOOGLE_PLACES_API_KEY` (required for `google`). The files hold public values only, never secrets. `OTP_PROVIDER` (`backend` by default, or `msg91`) makes the app send and verify OTPs through the MSG91 OTP widget SDK; `msg91` needs `MSG91_WIDGET_ID` and `MSG91_AUTH_TOKEN` (the widget token, not the MSG91 account authkey) and a backend running with `OTP_SMS_PROVIDER=msg91-widget`. These two values are visible in the app binary, so inject them at build time instead of committing them. The same flag works for `flutter build`. VS Code launch entries are in `.vscode/launch.json`.
+Keys: `ENV` (`dev`, `staging`, `prod`), `ANDROID_PACKAGE` (the application id of the flavor, sent to Google when a Places key is restricted to the app), `API_BASE_URL` (https outside dev), `AADHAAR_FLOW` (`sandbox` or `thirdparty`; `sandbox` is rejected in prod), `GOOGLE_SIGN_IN` (`mock` or `native`; `mock` is rejected in prod and is the default), `GOOGLE_SERVER_CLIENT_ID` (required for `native`) and `GOOGLE_IOS_CLIENT_ID` (optional), `ADDRESS_SEARCH` (`mock` or `google`; `mock` is the default and is rejected in prod) and `GOOGLE_PLACES_API_KEY` (required for `google`). The files hold public values only, never secrets. `OTP_PROVIDER` (`backend` by default, or `msg91`) makes the app send and verify OTPs through the MSG91 OTP widget SDK; `msg91` needs `MSG91_WIDGET_ID` and `MSG91_AUTH_TOKEN` (the widget token, not the MSG91 account authkey) and a backend running with `OTP_SMS_PROVIDER=msg91-widget`. These two values are visible in the app binary, so inject them at build time instead of committing them. The same flag works for `flutter build`. VS Code launch entries are in `.vscode/launch.json`.
 
 Hot reload: `r`, hot restart: `R`, quit: `q`.
 
@@ -72,7 +75,7 @@ With `GOOGLE_SIGN_IN=mock` (all dev configs) "Continue with Google" opens a deve
 
 With `native` the app shows the real Google account chooser (`google_sign_in`) and sends the ID token to the backend, which verifies it. One-time setup in Google Cloud Console:
 
-1. Create OAuth clients: **Web** (its ID is `GOOGLE_SERVER_CLIENT_ID`, the token audience the backend must list in `GOOGLE_CLIENT_ID_WEB`), **Android** (package `com.valuex.valuex_mobile` plus the SHA-1 of each signing key, debug and release) and **iOS** (bundle ID `com.valuex.valuexMobile`).
+1. Create OAuth clients: **Web** (its ID is `GOOGLE_SERVER_CLIENT_ID`, the token audience the backend must list in `GOOGLE_CLIENT_ID_WEB`), **Android** (one per flavor: `com.justqlic.app.dev`, `com.justqlic.app.staging` and `com.justqlic.app`, each with the SHA-1 of its signing keys, debug and release) and **iOS** (bundle ID `com.valuex.valuexMobile`).
 2. Put the iOS client ID in `GOOGLE_IOS_CLIENT_ID` and add its reversed form as a URL scheme in `ios/Runner/Info.plist` (`CFBundleURLTypes`, scheme `com.googleusercontent.apps.<id>`).
 3. Start the backend with `GOOGLE_OAUTH_PROVIDER=http` and all three client IDs.
 
@@ -435,16 +438,35 @@ CI adds `--dart-define=SKIP_PIXEL_CONTRAST=true` to `flutter test`: the framewor
 
 ## Building
 
-```bash
-# Android
-flutter build apk --release
-flutter build appbundle --release
+Android has three flavors, one per environment (US-136). They have different application ids, so all three install side by side, and each has its own API host (`config/<flavor>.json`) and Firebase project.
 
-# iOS (configure signing in ios/Runner.xcworkspace first)
+| Flavor | Application id | App name | Config |
+|---|---|---|---|
+| `dev` (default) | `com.justqlic.app.dev` | JustQlic Dev | `config/dev.json` (AWS Dev) |
+| `staging` | `com.justqlic.app.staging` | JustQlic Staging | `config/staging.json` |
+| `prod` | `com.justqlic.app` | JustQlic | `config/prod.json` |
+
+```bash
+# Android (debug, any flavor)
+flutter build apk --debug --flavor staging --dart-define-from-file=config/staging.json
+
+# Android release (needs the upload keystore, see below)
+flutter build apk --release --flavor prod --dart-define-from-file=config/prod.json
+flutter build appbundle --release --flavor prod --dart-define-from-file=config/prod.json
+
+# iOS (configure signing in ios/Runner.xcworkspace first; iOS flavors are not set up yet)
 flutter build ios --release
 ```
 
-Application ID / bundle ID: `com.valuex.valuex_mobile`. Version is set by `version:` in `pubspec.yaml` (`name+buildNumber`).
+Each config file sets `ANDROID_PACKAGE` to the application id of its flavor; keep the two in step (`test/config/environment_config_test.dart` checks it, and `tool/check_env_configs.sh` checks the files in CI).
+
+**Release signing.** A release build never uses the debug key. Put `storeFile`, `storePassword`, `keyAlias` and `keyPassword` in `android/key.properties`, or set `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Without them a release build stops with a message. The keystore and `key.properties` are git-ignored. The application id `com.justqlic.app` cannot change after the first store release.
+
+**Firebase.** Put the file of each environment at `android/app/src/<flavor>/google-services.json` (git-ignored). Without the file of the flavor being built, the app builds with push switched off.
+
+**CI.** Every pull request builds the three flavors in debug. On `main` and manual runs the `android-release` job builds signed APKs for the three flavors (and the app bundle for prod) when these repository secrets exist: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `GOOGLE_SERVICES_JSON_DEV`, `GOOGLE_SERVICES_JSON_STAGING`, `GOOGLE_SERVICES_JSON_PROD`. The APKs are kept as workflow artifacts; the Play Store release is a later story.
+
+Version is set by `version:` in `pubspec.yaml` (`name+buildNumber`).
 
 ## Troubleshooting
 

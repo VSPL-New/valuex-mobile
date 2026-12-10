@@ -1,6 +1,7 @@
 {
   "ENV": "staging",
-  "API_BASE_URL": "https://staging-api.example.invalid/api/v1",
+  "ANDROID_PACKAGE": "com.justqlic.app.staging",
+  "API_BASE_URL": "https://api.staging.justqlic.com/api/v1",
   "AADHAAR_FLOW": "sandbox",
   "GOOGLE_SIGN_IN": "mock",
   "ADDRESS_SEARCH": "google",

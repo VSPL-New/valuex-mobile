@@ -15,7 +15,7 @@ Rules:
 - When a page exists in both, take layout from the design file and tokens (colours, fonts, gradient) from Make.
 - When a page exists only in Make, follow Make.
 - Conflicts between a Figma frame and this document are handled with the protocol in section 6.1, never by guessing.
-- The product name is **JustQlic** and its domain is **justqlic.com**. ValueX remains the internal project name only. User-facing copy, consent, terms, notifications and logo labels use JustQlic. Make's "ValueX" text and wordmark are replaced by the JustQlic logo and name. Package and bundle IDs stay `valuex_mobile` / `com.valuex.valuex_mobile` (iOS: `com.valuex.valuexMobile`); changing them would affect installed apps and OAuth clients. Service subdomains require separate deployment configuration, not a branding-only replacement.
+- The product name is **JustQlic** and its domain is **justqlic.com**. ValueX remains the internal project name only. User-facing copy, consent, terms, notifications and logo labels use JustQlic. Make's "ValueX" text and wordmark are replaced by the JustQlic logo and name. The Dart package stays `valuex_mobile` and the Android code package stays `com.valuex.valuex_mobile`. The Android application ids are `com.justqlic.app` (prod), `.staging` and `.dev` (US-136); iOS keeps `com.valuex.valuexMobile`. Service subdomains require separate deployment configuration, not a branding-only replacement.
 
 ---
 

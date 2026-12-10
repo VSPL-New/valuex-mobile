@@ -1,6 +1,7 @@
 {
   "ENV": "prod",
-  "API_BASE_URL": "https://api.example.invalid/api/v1",
+  "ANDROID_PACKAGE": "com.justqlic.app",
+  "API_BASE_URL": "https://api.justqlic.com/api/v1",
   "AADHAAR_FLOW": "thirdparty",
   "GOOGLE_SIGN_IN": "native",
   "GOOGLE_SERVER_CLIENT_ID": "replace-before-use.invalid",
