@@ -75,8 +75,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
-  # `flutter run` and `flutter build` use the dev flavor unless --flavor says otherwise (US-136).
-  default-flavor: dev
 
   assets:
     - assets/images/

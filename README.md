@@ -50,11 +50,11 @@ The app reads its environment from a JSON file passed with `--dart-define-from-f
 
 ```bash
 flutter devices                                                    # list emulators/simulators/devices
-flutter run -d <device-id> --dart-define-from-file=config/dev_android.json   # Android emulator
+flutter run -d <device-id> --flavor dev --dart-define-from-file=config/dev_android.json   # Android emulator
 flutter run -d <device-id> --dart-define-from-file=config/dev_ios.json       # iOS simulator
 ```
 
-On Android `flutter run` uses the `dev` flavor (application id `com.justqlic.app.dev`); add `--flavor staging` or `--flavor prod` for the others, see Building.
+Android needs `--flavor dev`, `staging` or `prod` on every `flutter run` and `flutter build apk` (see Building). iOS has no flavors yet, so leave the option out there.
 
 | File | Use | `API_BASE_URL` |
 |---|---|---|
@@ -442,7 +442,7 @@ Android has three flavors, one per environment (US-136). They have different app
 
 | Flavor | Application id | App name | Config |
 |---|---|---|---|
-| `dev` (default) | `com.justqlic.app.dev` | JustQlic Dev | `config/dev.json` (AWS Dev) |
+| `dev` | `com.justqlic.app.dev` | JustQlic Dev | `config/dev.json` (AWS Dev) |
 | `staging` | `com.justqlic.app.staging` | JustQlic Staging | `config/staging.json` |
 | `prod` | `com.justqlic.app` | JustQlic | `config/prod.json` |
 

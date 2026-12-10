@@ -75,10 +75,10 @@ void main() {
       expect(gradle, contains('signingConfigs.getByName("release")'));
     });
 
-    test('dev is the default flavor', () {
+    test('no default flavor is set, because iOS has no flavor schemes', () {
       expect(
         File('pubspec.yaml').readAsStringSync(),
-        contains('default-flavor: dev'),
+        isNot(contains('default-flavor')),
       );
     });
   });
