@@ -53,7 +53,7 @@ dependencies:
   geocoding: ^5.0.1
   geolocator_platform_interface: ^4.4.1
   geolocator_android: ^5.2.1
-  geolocator_apple: ^2.4.3
+  geolocator_apple: ^2.5.0
   google_sign_in: ^7.2.0
   sendotp_flutter_sdk: ^0.0.2
   speech_to_text: ^7.3.0
